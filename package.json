@@ -12,7 +12,9 @@
     "api:dev": "powershell -ExecutionPolicy Bypass -File backend/start_backend.ps1",
     "api:check": ".venv/Scripts/python.exe -m pip check",
     "api:test": ".venv/Scripts/python.exe -m unittest discover -s backend/tests -v",
-    "scan": "bun run scripts/scan_coords.ts"
+    "scan": "bun run scripts/scan_coords.ts",
+    "benchmark:giza": ".venv/Scripts/python.exe scripts/benchmark_giza.py",
+    "benchmark:giza:scan": ".venv/Scripts/python.exe scripts/giza_scan.py"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",

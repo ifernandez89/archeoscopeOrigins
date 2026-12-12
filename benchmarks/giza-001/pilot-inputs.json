@@ -1,0 +1,90 @@
+{
+  "data": {
+    "scene": "Copernicus_DSM_COG_10_N29_00_E031_00_DEM",
+    "collection": "cop-dem-glo-30",
+    "date": "2021-04-22T00:00:00Z",
+    "crs": "EPSG:4326",
+    "spacing": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "sha256": "c8e10d0d7492c4673463ba7ff6ce4992f6ccd155a5373873cc8216a2c20e9d5a"
+  },
+  "B08": {
+    "scene": "S2B_MSIL2A_20250626T082559_R021_T36RUU_20250626T112545",
+    "collection": "sentinel-2-l2a",
+    "date": "2025-06-26T08:25:59.024000Z",
+    "crs": "EPSG:32636",
+    "spacing": [
+      10.0,
+      10.0
+    ],
+    "sha256": "0aeacce6ecbe9db32cd2af0f33e10442e2bbee90c6ecb2a1b06a19cfdb35c2ce"
+  },
+  "B11": {
+    "scene": "S2B_MSIL2A_20250626T082559_R021_T36RUU_20250626T112545",
+    "collection": "sentinel-2-l2a",
+    "date": "2025-06-26T08:25:59.024000Z",
+    "crs": "EPSG:32636",
+    "spacing": [
+      20.0,
+      20.0
+    ],
+    "sha256": "af77cb874466d689d3d57a6005831d55e08f159aacb3f1147641ce869a72ddff"
+  },
+  "SCL": {
+    "scene": "S2B_MSIL2A_20250626T082559_R021_T36RUU_20250626T112545",
+    "collection": "sentinel-2-l2a",
+    "date": "2025-06-26T08:25:59.024000Z",
+    "crs": "EPSG:32636",
+    "spacing": [
+      20.0,
+      20.0
+    ],
+    "sha256": "6ac1f0db7073de8867160908122006821e05de2c4351f6d6c0d778b0647d3dfd"
+  },
+  "vv": {
+    "scene": "S1A_IW_GRDH_1SDV_20250625T155657_20250625T155722_059805_076D72_rtc",
+    "collection": "sentinel-1-rtc",
+    "date": "2025-06-25T15:57:10.280662Z",
+    "crs": "EPSG:32636",
+    "spacing": [
+      10.0,
+      10.0
+    ],
+    "sha256": "254acab8eae252604333bc2631415445b7c9b80dfdd6a4fc8b9ffc62197f5cb9"
+  },
+  "vh": {
+    "scene": "S1A_IW_GRDH_1SDV_20250625T155657_20250625T155722_059805_076D72_rtc",
+    "collection": "sentinel-1-rtc",
+    "date": "2025-06-25T15:57:10.280662Z",
+    "crs": "EPSG:32636",
+    "spacing": [
+      10.0,
+      10.0
+    ],
+    "sha256": "6d7ef5610ab2c2e401eb71a50331b8e2c1f1467e810349b225ed0db2f3474862"
+  },
+  "lwir11": {
+    "scene": "LC09_L2SP_176039_20250625_02_T1",
+    "collection": "landsat-c2-l2",
+    "date": "2025-06-25T08:23:32.558473Z",
+    "crs": "EPSG:32636",
+    "spacing": [
+      30.0,
+      30.0
+    ],
+    "sha256": "3ebec9ceb214a7472bcb331353e825cf5ebbb08986a6cb93af74fff3fc988d4e"
+  },
+  "qa_pixel": {
+    "scene": "LC09_L2SP_176039_20250625_02_T1",
+    "collection": "landsat-c2-l2",
+    "date": "2025-06-25T08:23:32.558473Z",
+    "crs": "EPSG:32636",
+    "spacing": [
+      30.0,
+      30.0
+    ],
+    "sha256": "2f3e40b5b25d873b0e1e8b265c42111d7a1bf3e218e8ce0d10c28e7d384e388b"
+  }
+}

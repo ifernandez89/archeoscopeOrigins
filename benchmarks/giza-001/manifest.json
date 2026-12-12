@@ -1,0 +1,6 @@
+{
+  "cop-dem-glo-30": ["Copernicus_DSM_COG_10_N29_00_E031_00_DEM","data"],
+  "sentinel-2-l2a": ["S2B_MSIL2A_20250626T082559_R021_T36RUU_20250626T112545","B08","B11","SCL"],
+  "sentinel-1-rtc": ["S1A_IW_GRDH_1SDV_20250625T155657_20250625T155722_059805_076D72_rtc","vv","vh"],
+  "landsat-c2-l2": ["LC09_L2SP_176039_20250625_02_T1","lwir11","qa_pixel"]
+}

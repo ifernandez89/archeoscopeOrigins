@@ -5,6 +5,19 @@ All notable changes to ArcheoScope Origins will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- [GIZA-001](benchmarks/giza-001/README.md) compara cuatro zonas con recortes nativos, máscaras, huellas SHA-256 y cálculo previo a revelar etiquetas.
+- [GIZA-002](benchmarks/giza-002/README.md) contrasta el relieve de COP30 y Skadi, revisa cinco hipótesis geométricas y compara junio de 2024 y 2025.
+- [GIZA-003](benchmarks/giza-003/README.md) incorpora el barrido espacial, mapas, evaluación por traslaciones y pruebas de sensibilidad con `bun run benchmark:giza:scan`.
+- Nueve pruebas de cobertura, procedencia, contraste, ajuste de pendiente y comparación espacial.
+
+### Fixed
+
+- El conector SAR devuelve una medición ausente si falla la lectura de la ventana solicitada. Se eliminó la sustitución por una vista reducida de la escena completa.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

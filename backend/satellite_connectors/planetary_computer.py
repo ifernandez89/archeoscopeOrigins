@@ -498,7 +498,7 @@ class PlanetaryComputerConnector(SatelliteConnector):
                 # OPTIMIZACIÓN: Los COGs tienen overviews pre-calculados
                 # Esto es mucho más rápido que descargar el raster completo
                 
-                log(f"[SAR] Estrategia: Intentar full resolution, fallback a overview si falla")
+                log(f"[SAR] Estrategia: Solo ventana a resolucion nativa")
                 
                 # INTENTO 1: Full resolution con ventana específica
                 try:
@@ -536,54 +536,12 @@ class PlanetaryComputerConnector(SatelliteConnector):
                     log(f"[SAR] [OK] Full resolution exitoso")
                     
                 except Exception as e:
-                    # FALLBACK: Usar overview (menor resolución pero estable)
-                    log(f"[SAR] [WARN] Full-res fallo: {e}")
-                    log(f"[SAR] Fallback a overview level 2 (~30m)")
-                    
-                    try:
-                        with rasterio.open(vh_url) as src:
-                            # Leer overview level 2 (1/4 de resolución = ~40m)
-                            if src.overviews(1):
-                                overview_level = min(2, len(src.overviews(1)) - 1)
-                                vh = src.read(1, out_shape=(
-                                    src.height // (2 ** overview_level),
-                                    src.width // (2 ** overview_level)
-                                ))
-                                log(f"[SAR] Banda VH cargada: {vh.shape} (overview level {overview_level})")
-                            else:
-                                # Sin overviews, leer completo con reducción
-                                vh = src.read(1, out_shape=(
-                                    src.height // 3,
-                                    src.width // 3
-                                ))
-                                log(f"[SAR] Banda VH cargada: {vh.shape} (sin overviews)")
-                        
-                        with rasterio.open(vv_url) as src:
-                            if src.overviews(1):
-                                overview_level = min(2, len(src.overviews(1)) - 1)
-                                vv = src.read(1, out_shape=(
-                                    src.height // (2 ** overview_level),
-                                    src.width // (2 ** overview_level)
-                                ))
-                                log(f"[SAR] Banda VV cargada: {vv.shape} (overview level {overview_level})")
-                            else:
-                                vv = src.read(1, out_shape=(
-                                    src.height // 3,
-                                    src.width // 3
-                                ))
-                                log(f"[SAR] Banda VV cargada: {vv.shape} (sin overviews)")
-                        
-                        log(f"[SAR] [OK] Fallback a overview exitoso (confidence reducida a 0.6)")
-                        confidence = 0.6  # Reducir confianza por usar overview
-                        
-                    except Exception as e2:
-                        log(f"[SAR] [FAIL] Fallback tambien fallo: {e2}")
-                        import traceback
-                        log(f"[SAR] Traceback: {traceback.format_exc()}")
-                        if log_file:
-                            log_file.close()
-                        return None
-                
+                    # A full-scene overview would contaminate the requested area.
+                    log(f"[SAR] Recorte fallido ({type(e).__name__})")
+                    if log_file:
+                        log_file.close()
+                    return None
+
                 # Verificar que no estén vacías
                 if vh.size == 0 or vv.size == 0:
                     log(f"[SAR] ERROR: Bandas vacías (VH: {vh.shape}, VV: {vv.shape})")
