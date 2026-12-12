@@ -1,0 +1,35 @@
+{
+  "expediente": "GIZA-005",
+  "fecha_cierre": "2026-12-12",
+  "hipotesis": "Presunta segunda Esfinge de Giza (sector ONO de Keops)",
+  "localizacion_provisional": {
+    "lat": 29.98,
+    "lon": 31.1272,
+    "variantes_evaluadas": 5
+  },
+  "estado": "archivada_provisionalmente",
+  "prioridad": "baja",
+  "evidencia": {
+    "geometrica": "debil",
+    "topografica": "desfavorable",
+    "multisensor_superficial": "desfavorable",
+    "geofisica_profunda": "no_evaluada"
+  },
+  "metricas_clave_giza_004": {
+    "ref_p95": 1.261,
+    "ref_p98": 1.577,
+    "target_center_score": 0.19,
+    "predictions_above_p95": 0,
+    "predictions_total": 5,
+    "target_pct_above_p98": 0.42
+  },
+  "criterios_reapertura": [
+    "coordenadas_oficiales_precisas",
+    "datos_sar_slc_originales_con_metadatos",
+    "tomogramas_georreferenciados_reproducibles",
+    "dem_alta_resolucion_independiente",
+    "geofisica_terrestre_gpr_ert_microgravimetria",
+    "evidencia_arqueologica_de_campo",
+    "publicacion_reproducible"
+  ]
+}

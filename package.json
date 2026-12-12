@@ -16,7 +16,9 @@
     "benchmark:giza": ".venv/Scripts/python.exe scripts/benchmark_giza.py",
     "benchmark:giza:scan": ".venv/Scripts/python.exe scripts/giza_scan.py",
     "benchmark:giza:v4": ".venv/Scripts/python.exe scripts/giza_004.py",
-    "benchmark:validation": ".venv/Scripts/python.exe scripts/validation_001.py"
+    "benchmark:validation": ".venv/Scripts/python.exe scripts/validation_001.py",
+    "benchmark:validation:v2": ".venv/Scripts/python.exe scripts/validation_002.py",
+    "benchmark:pilot": ".venv/Scripts/python.exe scripts/pilot_exploratory.py"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",

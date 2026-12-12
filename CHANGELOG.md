@@ -1,9 +1,32 @@
-# Changelog
+﻿# Changelog
 
 All notable changes to ArcheoScope Origins will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.3.0] - 2026-12-12
+
+### Added
+
+- Cierre científico formal `GIZA-005` (`benchmarks/giza-005/README.md` y `closure.json`): archiva provisionalmente la hipótesis de la segunda Esfinge de Giza con matriz de afirmaciones verificadas y criterios objetivos de reapertura.
+- Capa independiente de exclusión de infraestructura moderna en `backend/anti_signals/modern_exclusion.py`: preserva las mediciones satelitales crudas y genera `modern_risk_score`, banderas de contexto y prioridad ajustada a partir de cobertura global 10 m (`ESA WorldCover 2021 v200` + soporte `IO-LULC`), anti-señales satelitales (NDVI de irrigación y saltos interanuales SWIR/SAR) y soporte opcional de vector OSM con exención de sitios históricos/arqueológicos.
+- Benchmark geográfico estricto `VALIDATION-002` (`scripts/validation_002.py`, `benchmarks/validation-002/`): **60 sitios**, **6 categorías balanceadas** y **6 regiones independientes** (sumando **Taş Tepeler / Anatolia SE** y **Tiwanaku / Altiplano**) con validación cruzada *Leave-One-Region-Out* (LORO), umbrales congelados fuera de región, intervalos de confianza bootstrap (95 %), desglose por profundidad y escala, ablación por sensor, clase explícita `insufficient_evidence` y exportación de `calibration_profile_v2.json`.
+- Piloto ejecutado con mapas y prueba de sensibilidad por familia de sensores `PILOT-ANATOLIA-TIWANAKU-001` (`benchmarks/pilot-anatolia-tiwanaku/`, `scripts/pilot_exploratory.py`) para **Göbekli Tepe**, **Karahan Tepe** y **Tiwanaku / Puma Punku** con controles locales propuestos y doble órbita SAR.
+- Scripts Bun `benchmark:validation:v2` y `benchmark:pilot` en `package.json`, más `backend/tests/test_validation_002_and_exclusion.py` (8 nuevas pruebas).
+
+### Changed
+
+- Actualizado `benchmarks/validation-001/README.md` con las tres aclaraciones metodológicas (solapamiento real entre rangos arqueológico y natural, generalización espacial pendiente y carácter exploratorio de los umbrales persistentes de V1).
+- Actualizado `backend/pipeline/universal_classifier_v2.py` para cargar prioritariamente `benchmarks/validation-002/calibration_profile_v2.json` (`validation-002-loro-v1`).
+- Actualizado `scripts/spatial_engine.py` con `ndvi_core` y adquisición/extracción de cobertura terrestre `ESA WorldCover 2021` a 10 m (`acquire_lulc_layers`, `extract_lulc_features`).
+
+### Validation
+
+- `bun run api:test`: 31/31 pruebas unitarias en verde.
+- VALIDATION-002 con WorldCover en 60/60 sitios, sin depender de IO opcional y conservando como ausente el par VV incompleto. AUC fuera de región frente a todos de 0,6256 crudo y 0,6211 ajustado (IC 95 % 0,4844–0,7611).
+- Comparación retrospectiva de dos revisiones por región. El relieve y la fusión cruda recuperaron 9 de 12 y la ajustada 8. Sin monumentos visibles los tres métodos recuperaron 6 de 12.
+- En el piloto, sólo el máximo 2 de Karahan supera P98 en las cuatro omisiones individuales. Presenta una alerta SWIR. La naturaleza arqueológica sigue abierta.
 
 ## [1.2.0] - 2026-12-12
 

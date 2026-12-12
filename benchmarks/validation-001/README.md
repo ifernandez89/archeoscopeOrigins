@@ -59,11 +59,12 @@ Evaluación ciega y reproducible de la capacidad real de **ArcheoScope Origins**
 | `VAL_017` | Supe Valley Modern Road/Agri Margin | Confusor | **Sí** | 5.637 | 5.717 | 0.875 | **4.933** | +0.856 |
 | `VAL_018` | Tadmor Modern Town/Quarry Edge | Confusor | **Sí** | 0.791 | 0.534 | 0.875 | 0.468 | −0.784 |
 
-## Conclusiones de calibración
+## Conclusiones de calibración y limitaciones metodológicas
 
-1. **Eliminar el sesgo de signo cambia radicalmente el rendimiento:** la regla fija de `GIZA-003` obtuvo sensibilidad `0 %` (`0/6`, AUC `0.19`) porque monumentos reales como la Gran Esfinge, Saqqara, Abusir o Caral tienen firmas de signo distinto según su morfología. El motor calibrado sin sesgo de signo alcanza **AUC `0.833` *out-of-time* (2025)** y **AUC `0.972` persistente (2024+2025)** frente a controles naturales.
-2. **Los confusores modernos son el principal origen de falsos positivos:** bordes agrícolas/canales (`VAL_016 = 1.221`) y carreteras/márgenes rurales modernos (`VAL_017 = 4.933`) producen anomalías persistentes intensas. Por eso el detector satelital debe operarse siempre junto con exclusión de infraestructura moderna (OSM / máscara agrícola NDVI / anti-señales) antes de priorizar un candidato arqueológico.
-3. **Tamaño muestral y alcance:** con `n = 18` sitios (6 por clase) estas métricas representan una calibración inicial para bioma árido; ampliar a `n ≥ 60` sitios en múltiples biomas permitirá reducir intervalos de confianza.
+1. **Eliminar el sesgo de signo mejora drásticamente el rendimiento, con solapamiento parcial:** la regla fija de `GIZA-003` obtuvo sensibilidad `0 %` (`0/6`, AUC `0.19`) porque monumentos reales tienen firmas de signo distinto según su morfología. El motor calibrado sin sesgo de signo alcanza **AUC `0.833` *out-of-time* (2025 con umbral congelado en 2024)** frente a controles naturales. Existe un **pequeño solapamiento** en los scores persistentes entre positivos arqueológicos (`0.7255–3.1454`) y controles naturales (`0.4075–0.7880`).
+2. **Métricas persistentes como resultado exploratorio:** en `validation_001.py`, las métricas de la fila *Persistente 2024+2025* (`AUC 0.972`) ajustan el umbral sobre la propia muestra evaluada; la referencia conservadora válida de este benchmark es la fila ***Held-out* 2025** (`AUC 0.833` vs naturales, `0.778` vs todos).
+3. **Generalización geográfica pendiente (abordada en `VALIDATION-002`):** el *split* temporal evalúa los mismos 18 sitios en un año reservado, pero no mide generalización a regiones geográficas nunca vistas. Tampoco deben compararse directamente scores absolutos entre `GIZA-004` y `VALIDATION-001` sin idéntica calibración y conjunto de variables.
+4. **Los confusores modernos son el principal origen de falsos positivos:** bordes agrícolas/canales (`VAL_016 = 1.221`) y carreteras/márgenes rurales modernos (`VAL_017 = 4.933`) producen anomalías persistentes intensas. Por eso el detector satelital debe combinarse siempre con la capa de exclusión de infraestructura moderna (`backend/anti_signals/modern_exclusion.py`), evaluada formalmente en [VALIDATION-002](../validation-002/README.md).
 
 ## Reproducción
 

@@ -1,0 +1,397 @@
+{
+  "site_key": "TIWANAKU_PUMA_PUNKU",
+  "name": "Tiwanaku Perimeter & Puma Punku Altiplano Sector (Bolivia)",
+  "orbits": {
+    "target": [
+      "ascending",
+      "descending"
+    ],
+    "natural_control": [
+      "ascending",
+      "descending"
+    ]
+  },
+  "valid_control_cells": 961,
+  "provenance": {
+    "target": {
+      "cop30_data": {
+        "scene": "Copernicus_DSM_COG_10_S17_00_W069_00_DEM",
+        "sha256": "7ed1b4f2eba1978095d7dfc7c328e27ea5349398180b34000c6cf9ba12950398"
+      },
+      "s1_ascending_vv_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240928T230825_20240928T230850_055871_06D433_rtc",
+        "sha256": "28380d2c18bd215726cf57b8e5860670ffa04835f857c1ccd3bcb4660b9e2fe8"
+      },
+      "s1_ascending_vh_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240928T230825_20240928T230850_055871_06D433_rtc",
+        "sha256": "2174e284519fa99e5fe54e76a0bc635417f99f662838429309beb750a6647774"
+      },
+      "s1_descending_vv_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240922T100808_20240922T100837_055776_06D069_rtc",
+        "sha256": "b218b4bce9ac420fcf379ba0643cb65dcab792c5dbc7d97144e831ed131e7bb3"
+      },
+      "s1_descending_vh_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240922T100808_20240922T100837_055776_06D069_rtc",
+        "sha256": "f3a388310fc1d21ebe720caba7d98b3a8dcb477dfee0281e1a7b272e62f690c3"
+      },
+      "s2_B04_2024": {
+        "scene": "S2B_MSIL2A_20240719T144739_R139_T19KEB_20240719T220749",
+        "sha256": "088917cd0d40a05ca93545d58b3c765be6b0e12446d702a1ec352cfaa00cafe3"
+      },
+      "s2_B08_2024": {
+        "scene": "S2B_MSIL2A_20240719T144739_R139_T19KEB_20240719T220749",
+        "sha256": "8f0250b8e15d1689167e72500b695a82049a9e4005fdcaea3f6a716185974644"
+      },
+      "s2_B11_2024": {
+        "scene": "S2B_MSIL2A_20240719T144739_R139_T19KEB_20240719T220749",
+        "sha256": "64e79a19633b6b073d0010ad909dbcfe19ba595b5833fce8f8b294e56fcad37f"
+      },
+      "s2_B12_2024": {
+        "scene": "S2B_MSIL2A_20240719T144739_R139_T19KEB_20240719T220749",
+        "sha256": "ce397f064847313366bccf4ab2142b63f0a49133921f69d4db9432c779db1c1e"
+      },
+      "s2_SCL_2024": {
+        "scene": "S2B_MSIL2A_20240719T144739_R139_T19KEB_20240719T220749",
+        "sha256": "7ae41f397bd3f6fd18e1e1b30af26d83395881547cec559a0884c60b9a05cbcc"
+      },
+      "ls_summer_lwir11_2024": {
+        "scene": "LC09_L2SP_001072_20240628_02_T1",
+        "sha256": "823d1f1c78a1d832afdacda8d58ee62d74d4dc80b0476d1ece5359bff18786b3"
+      },
+      "ls_summer_qa_pixel_2024": {
+        "scene": "LC09_L2SP_001072_20240628_02_T1",
+        "sha256": "288e674f0f82dab4e9462a06e26d9984c6c2406b348f78b65018b96327c998f6"
+      },
+      "ls_winter_lwir11_2024": {
+        "scene": "LC09_L2SP_001072_20240324_02_T1",
+        "sha256": "927b00d0fbfbd15923a2bf4462c688ee1ab7b94ab67234f8bdd33e2400ab93ff"
+      },
+      "ls_winter_qa_pixel_2024": {
+        "scene": "LC09_L2SP_001072_20240324_02_T1",
+        "sha256": "bea1a8a25fa89fd369f096b540db812887a38f090223a9e00bd9ebaf19a92f15"
+      },
+      "s1_ascending_vv_2025": {
+        "scene": "S1A_IW_GRDH_1SDV_20250930T230012_20250930T230028_061223_07A2B0_rtc",
+        "sha256": "98229bb63ede1cb950d8db21a2197650bfeed7e66fff7779945cdc02a5d67aca"
+      },
+      "s1_ascending_vh_2025": {
+        "scene": "S1A_IW_GRDH_1SDV_20250930T230012_20250930T230028_061223_07A2B0_rtc",
+        "sha256": "78ff06af2cdc82d95e8b6fd1931b0d67c12f1892af967557c57e3adbed6b0d5a"
+      },
+      "s1_descending_vv_2025": {
+        "scene": "S1A_IW_GRDH_1SDV_20250929T100759_20250929T100828_061201_07A1C1_rtc",
+        "sha256": "f10e20dbbde64790f27475a2e131b8344bcc3b733b438774304e94a042a1895d"
+      },
+      "s1_descending_vh_2025": {
+        "scene": "S1A_IW_GRDH_1SDV_20250929T100759_20250929T100828_061201_07A1C1_rtc",
+        "sha256": "e52a6c44605992761374455df47ea12bdaf7be7ef975825744c987895b547015"
+      },
+      "s2_B04_2025": {
+        "scene": "S2B_MSIL2A_20250813T144729_R139_T19KEB_20250813T182742",
+        "sha256": "f3d96eee0734bd2420d0bc2fe6f15f4f6f6ff2976fbc4b82d607975dca77c9cc"
+      },
+      "s2_B08_2025": {
+        "scene": "S2B_MSIL2A_20250813T144729_R139_T19KEB_20250813T182742",
+        "sha256": "f45e2cfc390c5ebf6a03967ca8fff29ccceb8a8afdc90efb14645bf0da5157f6"
+      },
+      "s2_B11_2025": {
+        "scene": "S2B_MSIL2A_20250813T144729_R139_T19KEB_20250813T182742",
+        "sha256": "9548ea2d9bb5472202d48f30f5f3c7cbebacd7943974942fac536c4044cfc86a"
+      },
+      "s2_B12_2025": {
+        "scene": "S2B_MSIL2A_20250813T144729_R139_T19KEB_20250813T182742",
+        "sha256": "b35d52a0a129c532007b53bf3d3b6f82370149422cdb003e083b8205a138a6ba"
+      },
+      "s2_SCL_2025": {
+        "scene": "S2B_MSIL2A_20250813T144729_R139_T19KEB_20250813T182742",
+        "sha256": "a518b81554bab7f2d181c84eae4ef6589accfaa7f988aec020d89289b62ce440"
+      },
+      "ls_summer_lwir11_2025": {
+        "scene": "LC09_L2SP_001072_20250530_02_T1",
+        "sha256": "887e26479c1a46ec1a0eab707782f50902c54f6faa7a751445af46e0b8b5c0d7"
+      },
+      "ls_summer_qa_pixel_2025": {
+        "scene": "LC09_L2SP_001072_20250530_02_T1",
+        "sha256": "4a14779083d382f894389d3848e354a8d8cf3c778823319ab9733520f5ef95c5"
+      },
+      "ls_winter_lwir11_2025": {
+        "scene": "LC08_L2SP_001072_20250114_02_T1",
+        "sha256": "5518b23878994884a4f3cbf35d8e4269c837fa9086b3b3e18230ff760efd56a9"
+      },
+      "ls_winter_qa_pixel_2025": {
+        "scene": "LC08_L2SP_001072_20250114_02_T1",
+        "sha256": "03de52df2b1b6b34282f02e8b97a409ff53d67da7fce1e269780b8359d707e9c"
+      },
+      "esa_worldcover_2021": {
+        "scene": "ESA_WorldCover_10m_2021_v200_S18W069",
+        "sha256": "8c6b6dadfc157020be407262176a5fa25fe5af575b049a450214127ffdcec298"
+      }
+    },
+    "natural_control": {
+      "cop30_data": {
+        "scene": "Copernicus_DSM_COG_10_S17_00_W069_00_DEM",
+        "sha256": "1b962553fe9361465b1fcc349ceedb089ccbeb7ff62366920c19b4e7a3567413"
+      },
+      "s1_ascending_vv_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240928T230825_20240928T230850_055871_06D433_rtc",
+        "sha256": "e43b42579fb71862ffa51989691af0337e91d6250f58396dd02722ba39d4f6be"
+      },
+      "s1_ascending_vh_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240928T230825_20240928T230850_055871_06D433_rtc",
+        "sha256": "5b9c12eb8a597bc836f6ee4f9e9d5faa40f1b88b1453fdcc45aa0b330a2a87d0"
+      },
+      "s1_descending_vv_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240922T100808_20240922T100837_055776_06D069_rtc",
+        "sha256": "a1382c00f1c1f318abff7bf0c24b6a8c8f919d225261db0179eb880c55fe34e1"
+      },
+      "s1_descending_vh_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240922T100808_20240922T100837_055776_06D069_rtc",
+        "sha256": "50ad0e3e089d17cb7174bb73e5b3d76bef1a661a08f1828e43a2505c2802f2dc"
+      },
+      "s2_B04_2024": {
+        "scene": "S2B_MSIL2A_20240719T144739_R139_T19KEB_20240719T220749",
+        "sha256": "87652f6b289d90a94a62daed8d3d5cb19d329771a794ca8951b4291e27b5cf29"
+      },
+      "s2_B08_2024": {
+        "scene": "S2B_MSIL2A_20240719T144739_R139_T19KEB_20240719T220749",
+        "sha256": "9a81f874893503cd09382751f36317afc7df7fafabc46c41a0864f999314ccc6"
+      },
+      "s2_B11_2024": {
+        "scene": "S2B_MSIL2A_20240719T144739_R139_T19KEB_20240719T220749",
+        "sha256": "4addfab2b3fc915f424de182a568d225e3dac74ab7e264df17f4b68a55051dfc"
+      },
+      "s2_B12_2024": {
+        "scene": "S2B_MSIL2A_20240719T144739_R139_T19KEB_20240719T220749",
+        "sha256": "92f01647a098c8b30dfa77dc2cb103d83b8ea78a7ed400eaf5f89ebfa383dd0f"
+      },
+      "s2_SCL_2024": {
+        "scene": "S2B_MSIL2A_20240719T144739_R139_T19KEB_20240719T220749",
+        "sha256": "0339fa8b3e51c986488a2231b9819a4cdb6ba68e1dd8e90423cefff72ff5abbf"
+      },
+      "ls_summer_lwir11_2024": {
+        "scene": "LC09_L2SP_001072_20240628_02_T1",
+        "sha256": "1439489d6537413c27646a2a4a4cf1cc2ce1ee4717e6cb76e8645ec3d0e942d9"
+      },
+      "ls_summer_qa_pixel_2024": {
+        "scene": "LC09_L2SP_001072_20240628_02_T1",
+        "sha256": "f24ffa5703b918130de558df23bbcea64793d525e36d5465f89743580edf3bbe"
+      },
+      "ls_winter_lwir11_2024": {
+        "scene": "LC09_L2SP_001072_20240324_02_T1",
+        "sha256": "8a0271febe7862f6f0d2363d6c94d5fb391858839e81e5e73b2a8dc2fa93a1d4"
+      },
+      "ls_winter_qa_pixel_2024": {
+        "scene": "LC09_L2SP_001072_20240324_02_T1",
+        "sha256": "f24ffa5703b918130de558df23bbcea64793d525e36d5465f89743580edf3bbe"
+      },
+      "s1_ascending_vv_2025": {
+        "scene": "S1A_IW_GRDH_1SDV_20250930T230012_20250930T230028_061223_07A2B0_rtc",
+        "sha256": "e473b2e9e7f4ab9a5ec382670bd7fc67f87828ffd35876b7140f2bbad7d41c7c"
+      },
+      "s1_ascending_vh_2025": {
+        "scene": "S1A_IW_GRDH_1SDV_20250930T230012_20250930T230028_061223_07A2B0_rtc",
+        "sha256": "392a68dac7edf1376527e941b85bec5d6285c013cb39aa748bc3c0062a48d6e0"
+      },
+      "s1_descending_vv_2025": {
+        "scene": "S1A_IW_GRDH_1SDV_20250929T100759_20250929T100828_061201_07A1C1_rtc",
+        "sha256": "ee6aa3d48794ced28a43a5f66edd537d726291ceb6f5077e7f953788c0ece789"
+      },
+      "s1_descending_vh_2025": {
+        "scene": "S1A_IW_GRDH_1SDV_20250929T100759_20250929T100828_061201_07A1C1_rtc",
+        "sha256": "c0281ae04fef8f9d4bac388e06cf9796e0295becd26a26b5892ce887841cbfd8"
+      },
+      "s2_B04_2025": {
+        "scene": "S2B_MSIL2A_20250813T144729_R139_T19KEB_20250813T182742",
+        "sha256": "abb5576cc1714df43193d0d2f34c0ecb2b7450bc7fcfb84e0e86def1fb8e6a66"
+      },
+      "s2_B08_2025": {
+        "scene": "S2B_MSIL2A_20250813T144729_R139_T19KEB_20250813T182742",
+        "sha256": "fc7afb8f7d2f78cd196ce896d2e30872209fc6608c927556eabf103b0fd6fcff"
+      },
+      "s2_B11_2025": {
+        "scene": "S2B_MSIL2A_20250813T144729_R139_T19KEB_20250813T182742",
+        "sha256": "915ffb7dad799e5e671d422be66151bd62f704fc6b99940a66cd592438510795"
+      },
+      "s2_B12_2025": {
+        "scene": "S2B_MSIL2A_20250813T144729_R139_T19KEB_20250813T182742",
+        "sha256": "aa62dc9db818ad6d171a6b2a56855a76b6b9c5b3e92ca27a5b78701c215a80ed"
+      },
+      "s2_SCL_2025": {
+        "scene": "S2B_MSIL2A_20250813T144729_R139_T19KEB_20250813T182742",
+        "sha256": "f2682b1e62c6d289d25838a5806e83b7711aa0cace6045c6f76700c4380071af"
+      },
+      "ls_summer_lwir11_2025": {
+        "scene": "LC09_L2SP_001072_20250530_02_T1",
+        "sha256": "ae52d5e1fd681e2db1b6496024a63708a777012048b35e9221be28bc72d8821e"
+      },
+      "ls_summer_qa_pixel_2025": {
+        "scene": "LC09_L2SP_001072_20250530_02_T1",
+        "sha256": "f24ffa5703b918130de558df23bbcea64793d525e36d5465f89743580edf3bbe"
+      },
+      "ls_winter_lwir11_2025": {
+        "scene": "LC08_L2SP_001072_20250114_02_T1",
+        "sha256": "81365610fd0d89acb688b5ce820d4091217286aa80fe0cd0623abc5c6a5fda86"
+      },
+      "ls_winter_qa_pixel_2025": {
+        "scene": "LC08_L2SP_001072_20250114_02_T1",
+        "sha256": "f24ffa5703b918130de558df23bbcea64793d525e36d5465f89743580edf3bbe"
+      },
+      "esa_worldcover_2021": {
+        "scene": "ESA_WorldCover_10m_2021_v200_S18W069",
+        "sha256": "e0e6e07ceecaebd8f79a97b2b803ec35f0c847dc02425967bda8986723a52480"
+      }
+    }
+  },
+  "natural_control_thresholds": {
+    "p95": 1.1479,
+    "p98": 1.3085
+  },
+  "target_stats": {
+    "valid_cells": 961,
+    "median_score": 0.6634,
+    "max_score": 2.6377,
+    "pct_above_ctrl_p95": 14.57,
+    "pct_above_ctrl_p98": 9.16
+  },
+  "top_hotspots_audited": [
+    {
+      "rank": 1,
+      "offset_east_m": -60.0,
+      "offset_north_m": 120.0,
+      "lat": -16.557116,
+      "lon": -68.677164,
+      "raw_persistent_score": 2.6377,
+      "exceeds_ctrl_p98": true,
+      "modern_risk_score": 0.85,
+      "modern_flags": [
+        "lulc_dense_built_up",
+        "lulc_partial_cropland"
+      ],
+      "contrast_b11_change_dn": 81.0,
+      "landcover": {
+        "esa_built_frac": 0.5255,
+        "esa_cropland_frac": 0.2354,
+        "esa_water_frac": 0.0,
+        "lulc_status": "live_ok"
+      },
+      "passes_p98_without": {
+        "sar": true,
+        "optical": false,
+        "thermal": true,
+        "terrain": true
+      },
+      "adjusted_priority_score": 0.956156
+    },
+    {
+      "rank": 2,
+      "offset_east_m": 280.0,
+      "offset_north_m": 200.0,
+      "lat": -16.556388,
+      "lon": -68.673979,
+      "raw_persistent_score": 2.1167,
+      "exceeds_ctrl_p98": true,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "contrast_b11_change_dn": 3.0,
+      "landcover": {
+        "esa_built_frac": 0.1029,
+        "esa_cropland_frac": 0.0162,
+        "esa_water_frac": 0.0,
+        "lulc_status": "live_ok"
+      },
+      "passes_p98_without": {
+        "sar": true,
+        "optical": false,
+        "thermal": true,
+        "terrain": true
+      },
+      "adjusted_priority_score": 2.116682
+    },
+    {
+      "rank": 3,
+      "offset_east_m": -220.0,
+      "offset_north_m": -100.0,
+      "lat": -16.559107,
+      "lon": -68.678661,
+      "raw_persistent_score": 1.9157,
+      "exceeds_ctrl_p98": true,
+      "modern_risk_score": 1.0,
+      "modern_flags": [
+        "lulc_dense_built_up",
+        "lulc_modern_cropland"
+      ],
+      "contrast_b11_change_dn": 299.0,
+      "landcover": {
+        "esa_built_frac": 0.3612,
+        "esa_cropland_frac": 0.5136,
+        "esa_water_frac": 0.0,
+        "lulc_status": "live_ok"
+      },
+      "passes_p98_without": {
+        "sar": true,
+        "optical": false,
+        "thermal": true,
+        "terrain": true
+      },
+      "adjusted_priority_score": 0.478927
+    },
+    {
+      "rank": 4,
+      "offset_east_m": -140.0,
+      "offset_north_m": 20.0,
+      "lat": -16.558021,
+      "lon": -68.677912,
+      "raw_persistent_score": 1.8975,
+      "exceeds_ctrl_p98": true,
+      "modern_risk_score": 1.0,
+      "modern_flags": [
+        "lulc_moderate_built_up",
+        "lulc_modern_cropland",
+        "sat_moderate_vegetation",
+        "sat_rapid_swir_earthmoving"
+      ],
+      "contrast_b11_change_dn": 477.0,
+      "landcover": {
+        "esa_built_frac": 0.1703,
+        "esa_cropland_frac": 0.5688,
+        "esa_water_frac": 0.0,
+        "lulc_status": "live_ok"
+      },
+      "passes_p98_without": {
+        "sar": true,
+        "optical": false,
+        "thermal": true,
+        "terrain": true
+      },
+      "adjusted_priority_score": 0.474384
+    },
+    {
+      "rank": 5,
+      "offset_east_m": -180.0,
+      "offset_north_m": 140.0,
+      "lat": -16.556937,
+      "lon": -68.678289,
+      "raw_persistent_score": 1.8528,
+      "exceeds_ctrl_p98": true,
+      "modern_risk_score": 1.0,
+      "modern_flags": [
+        "lulc_dense_built_up",
+        "lulc_modern_cropland"
+      ],
+      "contrast_b11_change_dn": 53.0,
+      "landcover": {
+        "esa_built_frac": 0.461,
+        "esa_cropland_frac": 0.3666,
+        "esa_water_frac": 0.0,
+        "lulc_status": "live_ok"
+      },
+      "passes_p98_without": {
+        "sar": true,
+        "optical": false,
+        "thermal": true,
+        "terrain": true
+      },
+      "adjusted_priority_score": 0.463193
+    }
+  ]
+}

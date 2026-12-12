@@ -295,6 +295,90 @@ def acquire_multitemporal_region(
     return index
 
 
+def acquire_lulc_layers(
+    out_dir: Path,
+    utm_crs: str,
+    utm_bbox: Tuple[float, float, float, float],
+) -> Dict[str, Any]:
+    """Acquire globally uniform 10 m ESA WorldCover 2021 v200 COG raster."""
+    import planetary_computer as pc
+    import pystac_client
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    index_path = out_dir / "index.json"
+    index: Dict[str, Any] = read_json(index_path) if index_path.exists() else {}
+
+    esa_path = out_dir / "esa_worldcover_2021.tif"
+    if "esa_worldcover_2021" in index and esa_path.exists():
+        return index
+
+    west, south, east, north = transform_bounds(utm_crs, WGS, *utm_bbox)
+    bbox_wgs = [west, south, east, north]
+    catalog = pystac_client.Client.open(STAC_API)
+
+    items = list(catalog.search(collections=["esa-worldcover"], bbox=bbox_wgs, max_items=6).items())
+    items.sort(key=lambda it: ("2021" in it.id, it.id), reverse=True)
+    for it in items:
+        try:
+            index["esa_worldcover_2021"] = _download_asset(
+                pc, it, "map", esa_path, utm_crs, utm_bbox, index.get("esa_worldcover_2021")
+            )
+            break
+        except Exception:
+            continue
+
+    write_json(index_path, index)
+    return index
+
+
+def extract_lulc_features(
+    out_dir: Path,
+    utm_crs: str,
+    cx: float,
+    cy: float,
+    radius_m: float = 150.0,
+) -> Dict[str, Any]:
+    """Compute blind 10 m ESA WorldCover land-cover fractions inside radius_m around (cx, cy)."""
+    out: Dict[str, Any] = {}
+    ok_layers = 0
+
+    def sample_classes(fname: str) -> Optional[np.ndarray]:
+        p = out_dir / fname
+        if not p.exists():
+            return None
+        with rio.open(p) as src:
+            arr = src.read(1)
+            vals, xs, ys = _raster_points(src, arr, utm_crs)
+        dist = np.hypot(xs - cx, ys - cy)
+        sel = vals[dist <= radius_m]
+        sel = sel[np.isfinite(sel) & (sel > 0)]
+        return sel if sel.size > 0 else None
+
+    esa = sample_classes("esa_worldcover_2021.tif")
+    if esa is not None:
+        ok_layers += 1
+        out["esa_built_frac"] = round(float(np.mean(esa == 50)), 4)
+        out["esa_cropland_frac"] = round(float(np.mean(esa == 40)), 4)
+        out["esa_water_frac"] = round(float(np.mean(esa == 80)), 4)
+
+    io18 = sample_classes("io_lulc_2018.tif")
+    if io18 is not None:
+        ok_layers += 1
+        out["io_built_2018_frac"] = round(float(np.mean(io18 == 7)), 4)
+
+    io23 = sample_classes("io_lulc_2023.tif")
+    if io23 is not None:
+        ok_layers += 1
+        out["io_built_2023_frac"] = round(float(np.mean(io23 == 7)), 4)
+        out["io_crops_2023_frac"] = round(float(np.mean(io23 == 5)), 4)
+        out["io_water_2023_frac"] = round(float(np.mean(io23 == 1)), 4)
+        if "io_built_2018_frac" in out:
+            out["io_built_growth_frac"] = round(out["io_built_2023_frac"] - out["io_built_2018_frac"], 4)
+
+    out["lulc_status"] = "live_ok" if ok_layers >= 1 else "missing"
+    return out
+
+
 def _raster_points(src: rio.DatasetReader, arr: np.ndarray, utm_crs: str) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     rows, cols = np.indices(arr.shape)
     xs, ys = src.transform * (cols.ravel() + 0.5, rows.ravel() + 0.5)
@@ -523,6 +607,8 @@ def measure_points_for_year(
             measured[name] = local_contrast(vals, xs, ys, points, radius=thermal_radius, plane=False, min_pixels=6)
         else:
             measured[name] = local_contrast(vals, xs, ys, points, radius=radius, plane=False, min_pixels=9)
+            if name == "ndvi":
+                measured["ndvi_core"] = local_disk_median(vals, xs, ys, points, radius=radius, min_pixels=5)
 
     # Derived seasonal thermal inertia contrast (summer contrast minus winter contrast)
     if "lwir_summer" in measured and "lwir_winter" in measured:
@@ -536,7 +622,9 @@ def measure_points_for_year(
         measured["sar_dual_vv_db"] = np.where(
             same_sign, np.sign(asc_vv) * np.minimum(np.abs(asc_vv), np.abs(desc_vv)), 0.0
         )
-        measured["sar_orbit_agreement"] = same_sign.astype(np.float64)
+        missing = ~np.isfinite(asc_vv) | ~np.isfinite(desc_vv)
+        measured["sar_dual_vv_db"][missing] = np.nan
+        measured["sar_orbit_agreement"] = np.where(missing, np.nan, same_sign.astype(np.float64))
     if "sar_asc_vh_vv_db" in measured and "sar_desc_vh_vv_db" in measured:
         measured["sar_dual_vh_vv_db"] = 0.5 * (measured["sar_asc_vh_vv_db"] + measured["sar_desc_vh_vv_db"])
 

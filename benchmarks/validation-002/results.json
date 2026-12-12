@@ -1,0 +1,1338 @@
+{
+  "benchmark": "VALIDATION-002",
+  "protocol": "strict_geographic_leave_one_region_out_frozen_thresholds",
+  "blind_sha256": "c11dd6d34de66ae49865017446e25f56f80d88281bbae8db704acff9e87064b9",
+  "n_sites": 60,
+  "n_regions": 6,
+  "features": [
+    "sar_vv_db",
+    "sar_vh_vv_db",
+    "B08",
+    "B11",
+    "B12",
+    "swir_ratio",
+    "lwir_summer",
+    "relief"
+  ],
+  "loro_raw_satellite": {
+    "vs_natural_persistent": {
+      "n_samples": 40,
+      "n_pos": 30,
+      "n_neg": 10,
+      "roc_auc": 0.61,
+      "roc_auc_ci95": [
+        0.4067,
+        0.7968
+      ],
+      "pr_auc": 0.8533,
+      "sensitivity": 0.6,
+      "specificity": 0.4,
+      "fpr": 0.6,
+      "precision": 0.75,
+      "f1": 0.6667,
+      "confusion": {
+        "tp": 18,
+        "fp": 6,
+        "tn": 4,
+        "fn": 12
+      }
+    },
+    "vs_all_persistent": {
+      "n_samples": 60,
+      "n_pos": 30,
+      "n_neg": 30,
+      "roc_auc": 0.6256,
+      "roc_auc_ci95": [
+        0.4888,
+        0.7645
+      ],
+      "pr_auc": 0.6892,
+      "sensitivity": 0.5,
+      "specificity": 0.5667,
+      "fpr": 0.4333,
+      "precision": 0.5357,
+      "f1": 0.5172,
+      "confusion": {
+        "tp": 15,
+        "fp": 13,
+        "tn": 17,
+        "fn": 15
+      }
+    },
+    "vs_all_2025_only": {
+      "n_samples": 60,
+      "n_pos": 30,
+      "n_neg": 30,
+      "roc_auc": 0.6211,
+      "roc_auc_ci95": [
+        0.4789,
+        0.7622
+      ],
+      "pr_auc": 0.668,
+      "sensitivity": 0.6,
+      "specificity": 0.4667,
+      "fpr": 0.5333,
+      "precision": 0.5294,
+      "f1": 0.5625,
+      "confusion": {
+        "tp": 18,
+        "fp": 16,
+        "tn": 14,
+        "fn": 12
+      }
+    },
+    "per_region": {
+      "caral_supe_peru": {
+        "n_test": 10,
+        "frozen_thr_pers_all": 1.2789,
+        "roc_auc": 0.64,
+        "sensitivity": 0.4,
+        "specificity": 0.8,
+        "fpr": 0.2
+      },
+      "giza_plateau": {
+        "n_test": 10,
+        "frozen_thr_pers_all": 0.9763,
+        "roc_auc": 0.64,
+        "sensitivity": 0.6,
+        "specificity": 0.4,
+        "fpr": 0.6
+      },
+      "palmyra_syria": {
+        "n_test": 10,
+        "frozen_thr_pers_all": 1.1025,
+        "roc_auc": 0.68,
+        "sensitivity": 0.4,
+        "specificity": 0.8,
+        "fpr": 0.2
+      },
+      "saqqara_dahshur": {
+        "n_test": 10,
+        "frozen_thr_pers_all": 0.7692,
+        "roc_auc": 0.88,
+        "sensitivity": 0.8,
+        "specificity": 0.4,
+        "fpr": 0.6
+      },
+      "tas_tepeler_anatolia": {
+        "n_test": 10,
+        "frozen_thr_pers_all": 0.8795,
+        "roc_auc": 0.48,
+        "sensitivity": 0.4,
+        "specificity": 0.4,
+        "fpr": 0.6
+      },
+      "tiwanaku_altiplano": {
+        "n_test": 10,
+        "frozen_thr_pers_all": 1.346,
+        "roc_auc": 0.48,
+        "sensitivity": 0.4,
+        "specificity": 0.6,
+        "fpr": 0.4
+      }
+    }
+  },
+  "loro_with_modern_exclusion": {
+    "vs_natural_persistent": {
+      "n_samples": 40,
+      "n_pos": 30,
+      "n_neg": 10,
+      "roc_auc": 0.54,
+      "roc_auc_ci95": [
+        0.3366,
+        0.7467
+      ],
+      "pr_auc": 0.8163,
+      "sensitivity": 0.5667,
+      "specificity": 0.4,
+      "fpr": 0.6,
+      "precision": 0.7391,
+      "f1": 0.6415,
+      "confusion": {
+        "tp": 17,
+        "fp": 6,
+        "tn": 4,
+        "fn": 13
+      }
+    },
+    "vs_all_persistent": {
+      "n_samples": 60,
+      "n_pos": 30,
+      "n_neg": 30,
+      "roc_auc": 0.6211,
+      "roc_auc_ci95": [
+        0.4844,
+        0.7611
+      ],
+      "pr_auc": 0.6766,
+      "sensitivity": 0.4667,
+      "specificity": 0.6333,
+      "fpr": 0.3667,
+      "precision": 0.56,
+      "f1": 0.5091,
+      "confusion": {
+        "tp": 14,
+        "fp": 11,
+        "tn": 19,
+        "fn": 16
+      }
+    },
+    "vs_all_2025_only": {
+      "n_samples": 60,
+      "n_pos": 30,
+      "n_neg": 30,
+      "roc_auc": 0.62,
+      "roc_auc_ci95": [
+        0.48,
+        0.7633
+      ],
+      "pr_auc": 0.6639,
+      "sensitivity": 0.5333,
+      "specificity": 0.6333,
+      "fpr": 0.3667,
+      "precision": 0.5926,
+      "f1": 0.5614,
+      "confusion": {
+        "tp": 16,
+        "fp": 11,
+        "tn": 19,
+        "fn": 14
+      }
+    },
+    "per_region": {
+      "caral_supe_peru": {
+        "n_test": 10,
+        "frozen_thr_pers_all": 0.8911,
+        "roc_auc": 0.64,
+        "sensitivity": 0.6,
+        "specificity": 0.4,
+        "fpr": 0.6
+      },
+      "giza_plateau": {
+        "n_test": 10,
+        "frozen_thr_pers_all": 0.9593,
+        "roc_auc": 0.68,
+        "sensitivity": 0.6,
+        "specificity": 0.6,
+        "fpr": 0.4
+      },
+      "palmyra_syria": {
+        "n_test": 10,
+        "frozen_thr_pers_all": 1.1714,
+        "roc_auc": 0.72,
+        "sensitivity": 0.4,
+        "specificity": 0.8,
+        "fpr": 0.2
+      },
+      "saqqara_dahshur": {
+        "n_test": 10,
+        "frozen_thr_pers_all": 0.6387,
+        "roc_auc": 0.92,
+        "sensitivity": 0.8,
+        "specificity": 0.8,
+        "fpr": 0.2
+      },
+      "tas_tepeler_anatolia": {
+        "n_test": 10,
+        "frozen_thr_pers_all": 0.8795,
+        "roc_auc": 0.36,
+        "sensitivity": 0.4,
+        "specificity": 0.4,
+        "fpr": 0.6
+      },
+      "tiwanaku_altiplano": {
+        "n_test": 10,
+        "frozen_thr_pers_all": 1.346,
+        "roc_auc": 0.4,
+        "sensitivity": 0.0,
+        "specificity": 0.8,
+        "fpr": 0.2
+      }
+    }
+  },
+  "by_category": {
+    "visible_monument": {
+      "n": 10,
+      "median_raw_loro": 1.6858,
+      "median_adj_loro": 1.037,
+      "modern_flagged_count": 3,
+      "detected_raw": 7,
+      "detected_after_modern_exclusion": 5,
+      "insufficient_evidence_count": 2
+    },
+    "partially_buried": {
+      "n": 10,
+      "median_raw_loro": 0.9055,
+      "median_adj_loro": 0.9055,
+      "modern_flagged_count": 1,
+      "detected_raw": 4,
+      "detected_after_modern_exclusion": 5,
+      "insufficient_evidence_count": 1
+    },
+    "documented_buried": {
+      "n": 10,
+      "median_raw_loro": 1.1682,
+      "median_adj_loro": 0.8919,
+      "modern_flagged_count": 2,
+      "detected_raw": 4,
+      "detected_after_modern_exclusion": 4,
+      "insufficient_evidence_count": 2
+    },
+    "natural_formation": {
+      "n": 10,
+      "median_raw_loro": 1.1451,
+      "median_adj_loro": 1.0717,
+      "modern_flagged_count": 2,
+      "detected_raw": 5,
+      "detected_after_modern_exclusion": 6,
+      "insufficient_evidence_count": 1
+    },
+    "quarry_or_spoil": {
+      "n": 10,
+      "median_raw_loro": 0.9332,
+      "median_adj_loro": 0.7835,
+      "modern_flagged_count": 2,
+      "detected_raw": 4,
+      "detected_after_modern_exclusion": 2,
+      "insufficient_evidence_count": 4
+    },
+    "modern_infrastructure": {
+      "n": 10,
+      "median_raw_loro": 0.9283,
+      "median_adj_loro": 0.5994,
+      "modern_flagged_count": 5,
+      "detected_raw": 4,
+      "detected_after_modern_exclusion": 3,
+      "insufficient_evidence_count": 0
+    }
+  },
+  "by_depth_band": {
+    "0m": {
+      "n": 10,
+      "median_adj_loro": 1.037,
+      "detection_rate": 0.5,
+      "detected": 5
+    },
+    "0.2-1m": {
+      "n": 10,
+      "median_adj_loro": 0.9055,
+      "detection_rate": 0.5,
+      "detected": 5
+    },
+    "0.5-2m": {
+      "n": 7,
+      "median_adj_loro": 0.9529,
+      "detection_rate": 0.4286,
+      "detected": 3
+    },
+    "1-3m": {
+      "n": 3,
+      "median_adj_loro": 0.8309,
+      "detection_rate": 0.3333,
+      "detected": 1
+    }
+  },
+  "by_size_band": {
+    "<60m": {
+      "n": 2,
+      "median_adj_loro": 0.5047,
+      "detection_rate": 0.0,
+      "detected": 0
+    },
+    "60-150m": {
+      "n": 18,
+      "median_adj_loro": 1.1268,
+      "detection_rate": 0.5,
+      "detected": 9
+    },
+    ">150m": {
+      "n": 10,
+      "median_adj_loro": 0.7308,
+      "detection_rate": 0.5,
+      "detected": 5
+    }
+  },
+  "sensor_ablation": {
+    "SAR (VV + VH/VV)": {
+      "dropped_features": [
+        "sar_vv_db",
+        "sar_vh_vv_db"
+      ],
+      "roc_auc_vs_all": 0.6079,
+      "roc_auc_vs_natural": 0.5556,
+      "f1_vs_all": 0.6032
+    },
+    "Optical/SWIR (B08, B11, B12, ratio)": {
+      "dropped_features": [
+        "B08",
+        "B11",
+        "B12",
+        "swir_ratio"
+      ],
+      "roc_auc_vs_all": 0.6278,
+      "roc_auc_vs_natural": 0.5333,
+      "f1_vs_all": 0.5965
+    },
+    "Thermal (Landsat lwir11)": {
+      "dropped_features": [
+        "lwir_summer"
+      ],
+      "roc_auc_vs_all": 0.5428,
+      "roc_auc_vs_natural": 0.4815,
+      "f1_vs_all": 0.5714
+    },
+    "Topography (COP30 relief)": {
+      "dropped_features": [
+        "relief"
+      ],
+      "roc_auc_vs_all": 0.5837,
+      "roc_auc_vs_natural": 0.5519,
+      "f1_vs_all": 0.4615
+    }
+  },
+  "per_site": [
+    {
+      "site_id": "V2_001",
+      "name": "Great Pyramid of Khufu",
+      "region": "giza_plateau",
+      "category": "visible_monument",
+      "is_archaeological": 1,
+      "depth_band": "0m",
+      "size_band": ">150m",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 5.2288,
+      "modern_risk_score": 0.3,
+      "modern_flags": [
+        "lulc_moderate_built_up"
+      ],
+      "adj_loro_persistent": 4.0523,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_002",
+      "name": "Great Sphinx of Giza",
+      "region": "giza_plateau",
+      "category": "visible_monument",
+      "is_archaeological": 1,
+      "depth_band": "0m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 0.6743,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.6743,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_003",
+      "name": "Giza Western Cemetery Mastabas",
+      "region": "giza_plateau",
+      "category": "partially_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.2-1m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 0.5175,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.5175,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_004",
+      "name": "Giza Eastern Cemetery Buried Mastabas",
+      "region": "giza_plateau",
+      "category": "documented_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.5-2m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 2.711,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 2.711,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_005",
+      "name": "Heit el-Ghurab Pyramid Builders City",
+      "region": "giza_plateau",
+      "category": "documented_buried",
+      "is_archaeological": 1,
+      "depth_band": "1-3m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 1.1387,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.1387,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_006",
+      "name": "Giza Far-West Mokattam Limestone Ridge",
+      "region": "giza_plateau",
+      "category": "natural_formation",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 1.6508,
+      "modern_risk_score": 0.55,
+      "modern_flags": [
+        "lulc_dense_built_up"
+      ],
+      "adj_loro_persistent": 0.9699,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_007",
+      "name": "Abu Roash West Desert Outcrop",
+      "region": "giza_plateau",
+      "category": "natural_formation",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.211,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.211,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_008",
+      "name": "6th of October Desert Highway Compound",
+      "region": "giza_plateau",
+      "category": "modern_infrastructure",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 0.6595,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.6595,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_009",
+      "name": "Giza SW Disturbed Spoil Margin",
+      "region": "giza_plateau",
+      "category": "quarry_or_spoil",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 0.4951,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.4951,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_010",
+      "name": "West Giza Modern Extraction Pit",
+      "region": "giza_plateau",
+      "category": "quarry_or_spoil",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 0.9951,
+      "modern_risk_score": 0.3,
+      "modern_flags": [
+        "lulc_moderate_built_up"
+      ],
+      "adj_loro_persistent": 0.7712,
+      "triage_class": "insufficient_evidence"
+    },
+    {
+      "site_id": "V2_011",
+      "name": "Saqqara Step Pyramid of Djoser",
+      "region": "saqqara_dahshur",
+      "category": "visible_monument",
+      "is_archaeological": 1,
+      "depth_band": "0m",
+      "size_band": ">150m",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 3.1125,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 3.1125,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_012",
+      "name": "Dahshur Red Pyramid",
+      "region": "saqqara_dahshur",
+      "category": "visible_monument",
+      "is_archaeological": 1,
+      "depth_band": "0m",
+      "size_band": ">150m",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 1.6608,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.6608,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_013",
+      "name": "Abusir Pyramid Complex (Sahure)",
+      "region": "saqqara_dahshur",
+      "category": "partially_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.2-1m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 2.1024,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 2.1024,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_014",
+      "name": "Gisr el-Mudir Buried Stone Enclosure",
+      "region": "saqqara_dahshur",
+      "category": "partially_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.2-1m",
+      "size_band": ">150m",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 0.6735,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.6735,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_015",
+      "name": "Ahramat Paleo-Channel Abusir Margin",
+      "region": "saqqara_dahshur",
+      "category": "documented_buried",
+      "is_archaeological": 1,
+      "depth_band": "1-3m",
+      "size_band": ">150m",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 1.5161,
+      "modern_risk_score": 0.85,
+      "modern_flags": [
+        "lulc_dense_built_up",
+        "lulc_partial_cropland"
+      ],
+      "adj_loro_persistent": 0.5496,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_016",
+      "name": "Saqqara West Natural Sand Plain",
+      "region": "saqqara_dahshur",
+      "category": "natural_formation",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 0.4868,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.4868,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_017",
+      "name": "Dahshur West Natural Wadi Escarpment",
+      "region": "saqqara_dahshur",
+      "category": "natural_formation",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 1.2746,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.2746,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_018",
+      "name": "Saqqara East Modern Canal Agri Edge",
+      "region": "saqqara_dahshur",
+      "category": "modern_infrastructure",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 0.9098,
+      "modern_risk_score": 0.55,
+      "modern_flags": [
+        "lulc_dense_built_up"
+      ],
+      "adj_loro_persistent": 0.5345,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_019",
+      "name": "Dahshur East Modern Settlement Road",
+      "region": "saqqara_dahshur",
+      "category": "modern_infrastructure",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 0.9387,
+      "modern_risk_score": 1.0,
+      "modern_flags": [
+        "lulc_moderate_built_up",
+        "lulc_modern_cropland",
+        "sat_rapid_swir_earthmoving"
+      ],
+      "adj_loro_persistent": 0.2347,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_020",
+      "name": "Cairo-Fayoum Modern Desert Quarry",
+      "region": "saqqara_dahshur",
+      "category": "quarry_or_spoil",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": false,
+      "raw_loro_persistent": 0.3726,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.3726,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_021",
+      "name": "Caral-Supe Piramide Mayor",
+      "region": "caral_supe_peru",
+      "category": "visible_monument",
+      "is_archaeological": 1,
+      "depth_band": "0m",
+      "size_band": ">150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.5726,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.5726,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_022",
+      "name": "Chupacigarro Archaeological Zone",
+      "region": "caral_supe_peru",
+      "category": "partially_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.2-1m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.353,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.353,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_023",
+      "name": "Miraya Archaeological Complex",
+      "region": "caral_supe_peru",
+      "category": "partially_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.2-1m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.9738,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.9738,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_024",
+      "name": "Era de Pando Buried Mounds",
+      "region": "caral_supe_peru",
+      "category": "documented_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.5-2m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 2.2324,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 2.2324,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_025",
+      "name": "Allpacoto Buried Mound Sector",
+      "region": "caral_supe_peru",
+      "category": "documented_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.5-2m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.1978,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.1978,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_026",
+      "name": "Supe South Arid Alluvial Foothills",
+      "region": "caral_supe_peru",
+      "category": "natural_formation",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.3308,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.3308,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_027",
+      "name": "Supe North Arid Desert Slope",
+      "region": "caral_supe_peru",
+      "category": "natural_formation",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.0792,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.0792,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_028",
+      "name": "Supe Valley Modern Road Agri Margin",
+      "region": "caral_supe_peru",
+      "category": "modern_infrastructure",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.8673,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.8673,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_029",
+      "name": "Supe Modern Irrigated Valley Floor",
+      "region": "caral_supe_peru",
+      "category": "modern_infrastructure",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.9917,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.9917,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_030",
+      "name": "Supe Arid Gravel Extraction Margin",
+      "region": "caral_supe_peru",
+      "category": "quarry_or_spoil",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.7958,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.7958,
+      "triage_class": "insufficient_evidence"
+    },
+    {
+      "site_id": "V2_031",
+      "name": "Palmyra Temple of Bel Sanctuary",
+      "region": "palmyra_syria",
+      "category": "visible_monument",
+      "is_archaeological": 1,
+      "depth_band": "0m",
+      "size_band": ">150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.7109,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.7109,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_032",
+      "name": "Palmyra Great Colonnade and Theater",
+      "region": "palmyra_syria",
+      "category": "visible_monument",
+      "is_archaeological": 1,
+      "depth_band": "0m",
+      "size_band": ">150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.7151,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.7151,
+      "triage_class": "insufficient_evidence"
+    },
+    {
+      "site_id": "V2_033",
+      "name": "Palmyra Camp of Diocletian",
+      "region": "palmyra_syria",
+      "category": "partially_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.2-1m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.2004,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.2004,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_034",
+      "name": "Palmyra Valley of the Tombs Hypogea",
+      "region": "palmyra_syria",
+      "category": "documented_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.5-2m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.9529,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.9529,
+      "triage_class": "insufficient_evidence"
+    },
+    {
+      "site_id": "V2_035",
+      "name": "Palmyra Hellenistic South Unexcavated Grid",
+      "region": "palmyra_syria",
+      "category": "documented_buried",
+      "is_archaeological": 1,
+      "depth_band": "1-3m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.8309,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.8309,
+      "triage_class": "insufficient_evidence"
+    },
+    {
+      "site_id": "V2_036",
+      "name": "Syrian Desert Natural Steppe East",
+      "region": "palmyra_syria",
+      "category": "natural_formation",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.0643,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.0643,
+      "triage_class": "insufficient_evidence"
+    },
+    {
+      "site_id": "V2_037",
+      "name": "Tadmor Modern Urban Margin",
+      "region": "palmyra_syria",
+      "category": "modern_infrastructure",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.2948,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.2948,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_038",
+      "name": "Palmyra Oasis Modern Groves and Roads",
+      "region": "palmyra_syria",
+      "category": "modern_infrastructure",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.4443,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.4443,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_039",
+      "name": "Palmyra North Limestone Quarry",
+      "region": "palmyra_syria",
+      "category": "quarry_or_spoil",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.5444,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.5444,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_040",
+      "name": "Palmyra West Modern Earthwork Berm",
+      "region": "palmyra_syria",
+      "category": "quarry_or_spoil",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.9368,
+      "modern_risk_score": 0.25,
+      "modern_flags": [
+        "sat_moderate_vegetation"
+      ],
+      "adj_loro_persistent": 1.5737,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_041",
+      "name": "Gobekli Tepe Main Enclosures",
+      "region": "tas_tepeler_anatolia",
+      "category": "visible_monument",
+      "is_archaeological": 1,
+      "depth_band": "0m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 2.0167,
+      "modern_risk_score": 0.7,
+      "modern_flags": [
+        "lulc_partial_cropland",
+        "sat_rapid_swir_earthmoving"
+      ],
+      "adj_loro_persistent": 0.9579,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_042",
+      "name": "Karahan Tepe Neolithic Hilltop",
+      "region": "tas_tepeler_anatolia",
+      "category": "partially_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.2-1m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.4526,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.4526,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_043",
+      "name": "Harbetsuvan Tepesi Neolithic Site",
+      "region": "tas_tepeler_anatolia",
+      "category": "partially_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.2-1m",
+      "size_band": "<60m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.6269,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.6269,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_044",
+      "name": "Sefer Tepe Buried PPN Mound",
+      "region": "tas_tepeler_anatolia",
+      "category": "documented_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.5-2m",
+      "size_band": "<60m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.3824,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.3824,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_045",
+      "name": "Gobekli Tepe NW Unexcavated Mound",
+      "region": "tas_tepeler_anatolia",
+      "category": "documented_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.5-2m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.8716,
+      "modern_risk_score": 0.3,
+      "modern_flags": [
+        "lulc_partial_cropland"
+      ],
+      "adj_loro_persistent": 0.6755,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_046",
+      "name": "Germus Limestone Ridge Natural North",
+      "region": "tas_tepeler_anatolia",
+      "category": "natural_formation",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.2242,
+      "modern_risk_score": 0.55,
+      "modern_flags": [
+        "lulc_modern_cropland"
+      ],
+      "adj_loro_persistent": 0.1317,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_047",
+      "name": "Tek Tek Mountains Natural Limestone Ridge",
+      "region": "tas_tepeler_anatolia",
+      "category": "natural_formation",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.7095,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.7095,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_048",
+      "name": "Sanliurfa Highway Modern Agri Parcel",
+      "region": "tas_tepeler_anatolia",
+      "category": "modern_infrastructure",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.6789,
+      "modern_risk_score": 0.55,
+      "modern_flags": [
+        "lulc_modern_cropland"
+      ],
+      "adj_loro_persistent": 0.9863,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_049",
+      "name": "Sanliurfa East Modern Limestone Quarry",
+      "region": "tas_tepeler_anatolia",
+      "category": "quarry_or_spoil",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.8713,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.8713,
+      "triage_class": "insufficient_evidence"
+    },
+    {
+      "site_id": "V2_050",
+      "name": "Karahan West Modern Stone Disturbance",
+      "region": "tas_tepeler_anatolia",
+      "category": "quarry_or_spoil",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.9991,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 0.9991,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_051",
+      "name": "Tiwanaku Akapana and Kalasasaya Core",
+      "region": "tiwanaku_altiplano",
+      "category": "visible_monument",
+      "is_archaeological": 1,
+      "depth_band": "0m",
+      "size_band": ">150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.658,
+      "modern_risk_score": 0.85,
+      "modern_flags": [
+        "lulc_moderate_built_up",
+        "lulc_modern_cropland"
+      ],
+      "adj_loro_persistent": 0.601,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_052",
+      "name": "Puma Punku Terraced Platform",
+      "region": "tiwanaku_altiplano",
+      "category": "visible_monument",
+      "is_archaeological": 1,
+      "depth_band": "0m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.8998,
+      "modern_risk_score": 0.55,
+      "modern_flags": [
+        "lulc_modern_cropland"
+      ],
+      "adj_loro_persistent": 1.1161,
+      "triage_class": "insufficient_evidence"
+    },
+    {
+      "site_id": "V2_053",
+      "name": "Lukurmata Archaeological Ridge",
+      "region": "tiwanaku_altiplano",
+      "category": "partially_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.2-1m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.6663,
+      "modern_risk_score": 0.55,
+      "modern_flags": [
+        "lulc_modern_cropland"
+      ],
+      "adj_loro_persistent": 0.3914,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_054",
+      "name": "Khonkho Wankane Ceremonial Mound",
+      "region": "tiwanaku_altiplano",
+      "category": "partially_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.2-1m",
+      "size_band": "60-150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.1374,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.1374,
+      "triage_class": "insufficient_evidence"
+    },
+    {
+      "site_id": "V2_055",
+      "name": "Tiwanaku Buried Moat and Sukakollus North",
+      "region": "tiwanaku_altiplano",
+      "category": "documented_buried",
+      "is_archaeological": 1,
+      "depth_band": "0.5-2m",
+      "size_band": ">150m",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.2706,
+      "modern_risk_score": 0.55,
+      "modern_flags": [
+        "lulc_modern_cropland"
+      ],
+      "adj_loro_persistent": 0.7465,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_056",
+      "name": "Altiplano Natural Hill Ridge SE",
+      "region": "tiwanaku_altiplano",
+      "category": "natural_formation",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.5104,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "adj_loro_persistent": 1.5104,
+      "triage_class": "priority_candidate"
+    },
+    {
+      "site_id": "V2_057",
+      "name": "Tiwanaku East Modern Clay Extraction Pit",
+      "region": "tiwanaku_altiplano",
+      "category": "quarry_or_spoil",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.945,
+      "modern_risk_score": 0.55,
+      "modern_flags": [
+        "lulc_modern_cropland"
+      ],
+      "adj_loro_persistent": 1.1427,
+      "triage_class": "insufficient_evidence"
+    },
+    {
+      "site_id": "V2_058",
+      "name": "Tiwanaku Modern Town and Route 1",
+      "region": "tiwanaku_altiplano",
+      "category": "modern_infrastructure",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.2697,
+      "modern_risk_score": 0.55,
+      "modern_flags": [
+        "lulc_modern_cropland"
+      ],
+      "adj_loro_persistent": 0.746,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_059",
+      "name": "Guaqui Altiplano Modern Road and Plots",
+      "region": "tiwanaku_altiplano",
+      "category": "modern_infrastructure",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 0.9179,
+      "modern_risk_score": 0.55,
+      "modern_flags": [
+        "lulc_modern_cropland"
+      ],
+      "adj_loro_persistent": 0.5393,
+      "triage_class": "background_or_excluded"
+    },
+    {
+      "site_id": "V2_060",
+      "name": "Altiplano Modern Gravel Borrow Pit",
+      "region": "tiwanaku_altiplano",
+      "category": "quarry_or_spoil",
+      "is_archaeological": 0,
+      "depth_band": "none",
+      "size_band": "none",
+      "dual_orbit_2025": true,
+      "raw_loro_persistent": 1.1739,
+      "modern_risk_score": 0.55,
+      "modern_flags": [
+        "lulc_modern_cropland"
+      ],
+      "adj_loro_persistent": 0.6896,
+      "triage_class": "background_or_excluded"
+    }
+  ]
+}

@@ -35,6 +35,7 @@ cache/
 test_*.json
 *_test_*.json
 calibration_*.json
+!benchmarks/validation-002/calibration_profile_v2.json
 
 # IDE
 .vscode/

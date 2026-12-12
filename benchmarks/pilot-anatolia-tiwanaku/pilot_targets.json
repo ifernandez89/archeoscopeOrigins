@@ -1,0 +1,48 @@
+{
+  "pilot_id": "PILOT-ANATOLIA-TIWANAKU-001",
+  "grid_config": {
+    "half_width_m": 300,
+    "step_m": 20,
+    "disk_radius_m": 60,
+    "thermal_radius_m": 90,
+    "years": [2024, 2025]
+  },
+  "targets": {
+    "GOBEKLI_TEPE": {
+      "name": "Gobekli Tepe & NW Unexcavated Mound (Tas Tepeler, Turkey)",
+      "region": "tas_tepeler_anatolia",
+      "lat": 37.2233,
+      "lon": 38.9225,
+      "utm": "EPSG:32637",
+      "sar_orbits_expected": ["ascending", "descending"],
+      "expected_depth_m": "0.0 - 2.0",
+      "archaeological_objective": "Contrastar recintos excavados del tell principal contra el sector NO sin excavar y colinas calizas naturales vecinas.",
+      "natural_control": { "lat": 37.2550, "lon": 38.9400, "label": "Germus Limestone Ridge Natural North" },
+      "modern_watchpoints": ["visitor_shelter_roof", "access_road_south", "parking_lot"]
+    },
+    "KARAHAN_TEPE": {
+      "name": "Karahan Tepe Hilltop & Peripheral Ridges (Tas Tepeler, Turkey)",
+      "region": "tas_tepeler_anatolia",
+      "lat": 37.0906,
+      "lon": 39.3025,
+      "utm": "EPSG:32637",
+      "sar_orbits_expected": ["ascending", "descending"],
+      "expected_depth_m": "0.2 - 1.5",
+      "archaeological_objective": "Detectar sectores someros parcialmente enterrados y recintos circulares perifericos en la cresta de Tek Tek (menor intervencion moderna que Gobekli Tepe).",
+      "natural_control": { "lat": 37.1150, "lon": 39.2400, "label": "Tek Tek Natural Limestone Ridge" },
+      "modern_watchpoints": ["excavation_tents", "dirt_access_track"]
+    },
+    "TIWANAKU_PUMA_PUNKU": {
+      "name": "Tiwanaku Perimeter & Puma Punku Altiplano Sector (Bolivia)",
+      "region": "tiwanaku_altiplano",
+      "lat": -16.5582,
+      "lon": -68.6766,
+      "utm": "EPSG:32719",
+      "sar_orbits_expected": ["ascending", "descending"],
+      "expected_depth_m": "0.0 - 1.5 (sobre nivel freatico)",
+      "archaeological_objective": "Mapear el corredor entre Akapana/Kalasasaya y Puma Punku, foso perimetral y estructuras someras/sukakollus en terreno abierto no urbano, filtrando el pueblo moderno y Ruta 1.",
+      "natural_control": { "lat": -16.6150, "lon": -68.6100, "label": "Altiplano Natural Hill Ridge SE" },
+      "modern_watchpoints": ["tiwanaku_town_west", "route_1_highway_north", "modern_agricultural_plots"]
+    }
+  }
+}

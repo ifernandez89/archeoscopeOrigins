@@ -24,12 +24,17 @@ from typing import Any, Dict, Optional
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_CALIBRATION_PATH = (
+CALIBRATION_CANDIDATE_PATHS = (
+    Path(__file__).resolve().parents[2]
+    / "benchmarks"
+    / "validation-002"
+    / "calibration_profile_v2.json",
     Path(__file__).resolve().parents[2]
     / "benchmarks"
     / "validation-001"
-    / "calibration_profile.json"
+    / "calibration_profile.json",
 )
+DEFAULT_CALIBRATION_PATH = CALIBRATION_CANDIDATE_PATHS[0]
 
 
 class ArchaeologicalClassification(Enum):
@@ -69,19 +74,25 @@ class UniversalClassifierV2:
         self.THRESHOLDS = dict(self.DEFAULT_THRESHOLDS)
         self.calibration_source = "built_in_calibrated_v2.1"
 
-        profile_path = calibration_path if calibration_path is not None else DEFAULT_CALIBRATION_PATH
-        if profile_path and Path(profile_path).exists():
-            try:
-                profile = json.loads(Path(profile_path).read_text(encoding="utf8"))
-                rec = profile.get("recommended_thresholds", {})
-                for key in ("G1_GEOMETRY", "G2_PERSISTENCE", "G3_ANOMALY", "G4_MODULARITY"):
-                    if key in rec:
-                        self.THRESHOLDS[key] = rec[key]
-                if "min_real_instruments" in rec:
-                    self.THRESHOLDS["MIN_REAL_INSTRUMENTS"] = int(rec["min_real_instruments"])
-                self.calibration_source = profile.get("profile_version", "validation-001")
-            except Exception as exc:
-                logger.warning(f"No se pudo cargar perfil de calibración {profile_path}: {exc}")
+        if calibration_path is not None:
+            candidate_paths = (Path(calibration_path),)
+        else:
+            candidate_paths = CALIBRATION_CANDIDATE_PATHS
+
+        for profile_path in candidate_paths:
+            if profile_path.exists():
+                try:
+                    profile = json.loads(profile_path.read_text(encoding="utf8"))
+                    rec = profile.get("recommended_thresholds", {})
+                    for key in ("G1_GEOMETRY", "G2_PERSISTENCE", "G3_ANOMALY", "G4_MODULARITY"):
+                        if key in rec:
+                            self.THRESHOLDS[key] = rec[key]
+                    if "min_real_instruments" in rec:
+                        self.THRESHOLDS["MIN_REAL_INSTRUMENTS"] = int(rec["min_real_instruments"])
+                    self.calibration_source = profile.get("profile_version", profile_path.stem)
+                    break
+                except Exception as exc:
+                    logger.warning(f"No se pudo cargar perfil de calibración {profile_path}: {exc}")
 
     def classify(self, metrics: UniversalMetrics) -> Dict[str, Any]:
         """

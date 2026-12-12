@@ -1,0 +1,386 @@
+{
+  "site_key": "GOBEKLI_TEPE",
+  "name": "Gobekli Tepe & NW Unexcavated Mound (Tas Tepeler, Turkey)",
+  "orbits": {
+    "target": [
+      "ascending",
+      "descending"
+    ],
+    "natural_control": [
+      "ascending",
+      "descending"
+    ]
+  },
+  "valid_control_cells": 961,
+  "provenance": {
+    "target": {
+      "cop30_data": {
+        "scene": "Copernicus_DSM_COG_10_N37_00_E038_00_DEM",
+        "sha256": "16f48acd6bcacef84bb20d3dcb7391e14c603cb0d00d071e61938c65caad9386"
+      },
+      "s1_ascending_vv_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240926T152613_20240926T152638_055838_06D2E5_rtc",
+        "sha256": "f9e74c4320b0aa55d9213d5601dc482efa5e4ed79478b8435d7b8540e759e286"
+      },
+      "s1_ascending_vh_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240926T152613_20240926T152638_055838_06D2E5_rtc",
+        "sha256": "8b103d88ea59bb44619f974ae1184046cfb9c7e624cf0934dd44bff148162095"
+      },
+      "s1_descending_vv_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240927T032622_20240927T032647_055845_06D32B_rtc",
+        "sha256": "ef0853892374a4a4fdb3392d53dcd0d243da257b80fc0172260c3f2fb77f2175"
+      },
+      "s1_descending_vh_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240927T032622_20240927T032647_055845_06D32B_rtc",
+        "sha256": "038155beedeb4c3fda7f8e3d17e08a1273d027cc899dc527e419e8a20b5690c9"
+      },
+      "s2_B04_2024": {
+        "scene": "S2A_MSIL2A_20240730T080611_R078_T37SDB_20240730T121549",
+        "sha256": "e910a478225fbaee7e45313990ad278394d98f3068de0cdc87b522ddc9102687"
+      },
+      "s2_B08_2024": {
+        "scene": "S2A_MSIL2A_20240730T080611_R078_T37SDB_20240730T121549",
+        "sha256": "608e6d0ac9062db1315a50f01f2be6ce10b9838906a064d7ea53f4b2f3206246"
+      },
+      "s2_B11_2024": {
+        "scene": "S2A_MSIL2A_20240730T080611_R078_T37SDB_20240730T121549",
+        "sha256": "08b67a19f3124efc567fd45acdf0c3b832ff2c8872fd10e5db254e74b0321e2e"
+      },
+      "s2_B12_2024": {
+        "scene": "S2A_MSIL2A_20240730T080611_R078_T37SDB_20240730T121549",
+        "sha256": "3ca4b83c9996e291692a824b0f03f72883fb5026c221df656372626fb6ce044c"
+      },
+      "s2_SCL_2024": {
+        "scene": "S2A_MSIL2A_20240730T080611_R078_T37SDB_20240730T121549",
+        "sha256": "8c847eca7fec281bfc93f3ba475180b458f3032706bd9b044d8ca6c6b9862204"
+      },
+      "ls_summer_lwir11_2024": {
+        "scene": "LC08_L2SP_173034_20240625_02_T1",
+        "sha256": "abcd8a20da4c1ce8f382f1496473cae2f58d87a0dfc0ac0f4a598249535f26ac"
+      },
+      "ls_summer_qa_pixel_2024": {
+        "scene": "LC08_L2SP_173034_20240625_02_T1",
+        "sha256": "a2912e19816a89e45a59c87461658fda40617aa080b9a75d5e97d2ad4f0510b7"
+      },
+      "ls_winter_lwir11_2024": {
+        "scene": "LC08_L2SP_172034_20240227_02_T1",
+        "sha256": "f4a20977c260ecc679b6fd4183392478d53d68a512ec99f379ed421d138ea1d8"
+      },
+      "ls_winter_qa_pixel_2024": {
+        "scene": "LC08_L2SP_172034_20240227_02_T1",
+        "sha256": "97e9bcef2446b5676f0dc1e9c3680785a6fa4554071090145f19027710969044"
+      },
+      "s1_ascending_vv_2025": {
+        "scene": "S1A_IW_GRDH_1SDV_20250928T151752_20250928T151817_061190_07A144_rtc",
+        "sha256": "3f078132987d94d041955776410e838f993d9b42187698d3a223bde34397bd8f"
+      },
+      "s1_ascending_vh_2025": {
+        "scene": "S1A_IW_GRDH_1SDV_20250928T151752_20250928T151817_061190_07A144_rtc",
+        "sha256": "6151d72be468193a9debf279e748e3e8192cebf5d538edb245f2455e73148d0f"
+      },
+      "s1_descending_vv_2025": {
+        "scene": "S1C_IW_GRDH_1SDV_20250928T032515_20250928T032540_004319_008907_rtc",
+        "sha256": "b16cd7dc48b67420127f41dbd865d75f9fddcb771b66c60816c3ce77570e5ec4"
+      },
+      "s1_descending_vh_2025": {
+        "scene": "S1C_IW_GRDH_1SDV_20250928T032515_20250928T032540_004319_008907_rtc",
+        "sha256": "416d0a72b436e865797caa575d51f20b41c5be76670627e96fda3344b290daeb"
+      },
+      "s2_B04_2025": {
+        "scene": "S2B_MSIL2A_20250819T080609_R078_T37SDB_20250819T103130",
+        "sha256": "8e3bf1052f85ebe401bc0b11b4dfe2943a9b0b74535dd30be3e1e20331a26e76"
+      },
+      "s2_B08_2025": {
+        "scene": "S2B_MSIL2A_20250819T080609_R078_T37SDB_20250819T103130",
+        "sha256": "bccee6b78d587021691a4281cad80f224922b81ebb1fc2cbdecad3c43989436c"
+      },
+      "s2_B11_2025": {
+        "scene": "S2B_MSIL2A_20250819T080609_R078_T37SDB_20250819T103130",
+        "sha256": "6edd81e3ff2dfce888b95de50a7a68f0ac73b4866e1c5838ecc673d75bfce216"
+      },
+      "s2_B12_2025": {
+        "scene": "S2B_MSIL2A_20250819T080609_R078_T37SDB_20250819T103130",
+        "sha256": "8cb7fa3f1354089b93a1bfa4b3d9455bddbd10b7b770d0a614936087075d3de0"
+      },
+      "s2_SCL_2025": {
+        "scene": "S2B_MSIL2A_20250819T080609_R078_T37SDB_20250819T103130",
+        "sha256": "8c847eca7fec281bfc93f3ba475180b458f3032706bd9b044d8ca6c6b9862204"
+      },
+      "ls_summer_lwir11_2025": {
+        "scene": "LC08_L2SP_173034_20250815_02_T1",
+        "sha256": "323b197965854e8d438128437d178ab8aaab2bf51af548b4e133dcd34623926b"
+      },
+      "ls_summer_qa_pixel_2025": {
+        "scene": "LC08_L2SP_173034_20250815_02_T1",
+        "sha256": "a2912e19816a89e45a59c87461658fda40617aa080b9a75d5e97d2ad4f0510b7"
+      },
+      "ls_winter_lwir11_2025": {
+        "scene": "LC09_L2SP_173034_20250316_02_T1",
+        "sha256": "daa6c3858de74c58db4b2fe92fba2f255352409c781b802e4b0ea7e09d7c1b14"
+      },
+      "ls_winter_qa_pixel_2025": {
+        "scene": "LC09_L2SP_173034_20250316_02_T1",
+        "sha256": "a2912e19816a89e45a59c87461658fda40617aa080b9a75d5e97d2ad4f0510b7"
+      },
+      "esa_worldcover_2021": {
+        "scene": "ESA_WorldCover_10m_2021_v200_N36E036",
+        "sha256": "68c80bebe15e72613d6ed1090044dc8ef3684d457ba9310010cfc82eaa72fd3a"
+      }
+    },
+    "natural_control": {
+      "cop30_data": {
+        "scene": "Copernicus_DSM_COG_10_N37_00_E038_00_DEM",
+        "sha256": "63f027e91a81ee041dbe45650b2f6f5d9d4944fe857bbd7f87bd47c32575837c"
+      },
+      "s1_ascending_vv_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240926T152613_20240926T152638_055838_06D2E5_rtc",
+        "sha256": "6ef46ec90caa1c5114e452b82e28b6728e3c320f2acfca8dc9f3c794ea100a6f"
+      },
+      "s1_ascending_vh_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240926T152613_20240926T152638_055838_06D2E5_rtc",
+        "sha256": "7418645aa68f7c436718a9c41d536fa2034d657e650c5db2f45724496714ac95"
+      },
+      "s1_descending_vv_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240927T032622_20240927T032647_055845_06D32B_rtc",
+        "sha256": "4f2b5777c0da4a644264d5c7d11a83009ae927c06dba03ed6ca80c93a7a157c1"
+      },
+      "s1_descending_vh_2024": {
+        "scene": "S1A_IW_GRDH_1SDV_20240927T032622_20240927T032647_055845_06D32B_rtc",
+        "sha256": "fa86b92236809311895beeac4ab759a3ed71726f286a5d8a3ecd552ddcd387f6"
+      },
+      "s2_B04_2024": {
+        "scene": "S2A_MSIL2A_20240730T080611_R078_T37SDB_20240730T121549",
+        "sha256": "5a78ebdb03796b3ffbb4b4bedf407fc63cd9411e2ff93cc0cb274de6caf0e989"
+      },
+      "s2_B08_2024": {
+        "scene": "S2A_MSIL2A_20240730T080611_R078_T37SDB_20240730T121549",
+        "sha256": "9c61561bcfd5adb134ba72ae462947d6996e81e1f1a8fc09035937d3acc008e0"
+      },
+      "s2_B11_2024": {
+        "scene": "S2A_MSIL2A_20240730T080611_R078_T37SDB_20240730T121549",
+        "sha256": "e606ce7b578f8e0d8d4d8f4ee998dc8e774cdd453ce15742e0110fe4edef51e5"
+      },
+      "s2_B12_2024": {
+        "scene": "S2A_MSIL2A_20240730T080611_R078_T37SDB_20240730T121549",
+        "sha256": "21d58cac8f93fd3d5a85324beb8582af70866efa5d8e3624011cdd55f710e580"
+      },
+      "s2_SCL_2024": {
+        "scene": "S2A_MSIL2A_20240730T080611_R078_T37SDB_20240730T121549",
+        "sha256": "00bab9cff5593337ab511771b50b3492c620d49c5cabeb0d54bfd421d4561c73"
+      },
+      "ls_summer_lwir11_2024": {
+        "scene": "LC08_L2SP_173034_20240625_02_T1",
+        "sha256": "7820fa5a7f9d7ecfc8001b365b7959779889e99dbdf9dc3b7b9860de4b5a879e"
+      },
+      "ls_summer_qa_pixel_2024": {
+        "scene": "LC08_L2SP_173034_20240625_02_T1",
+        "sha256": "65b8d0c7f4da03197b65193b24fd8f1892201df37357962313dc1a3d72e2362b"
+      },
+      "ls_winter_lwir11_2024": {
+        "scene": "LC08_L2SP_172034_20240227_02_T1",
+        "sha256": "d0f0468507a580bcaff4f1f80c21ff3acb7a6101f02fb34821b0a13eb60c2cc9"
+      },
+      "ls_winter_qa_pixel_2024": {
+        "scene": "LC08_L2SP_172034_20240227_02_T1",
+        "sha256": "65b8d0c7f4da03197b65193b24fd8f1892201df37357962313dc1a3d72e2362b"
+      },
+      "s1_ascending_vv_2025": {
+        "scene": "S1A_IW_GRDH_1SDV_20250928T151752_20250928T151817_061190_07A144_rtc",
+        "sha256": "603a82a5d55ab55da64530c816543fcd7f85552c8be300c77d64981c105f3ed6"
+      },
+      "s1_ascending_vh_2025": {
+        "scene": "S1A_IW_GRDH_1SDV_20250928T151752_20250928T151817_061190_07A144_rtc",
+        "sha256": "b2f7a6b5bcf64b4450fea85c20e8b43143c527c4a54df996d976432e3e7028b7"
+      },
+      "s1_descending_vv_2025": {
+        "scene": "S1C_IW_GRDH_1SDV_20250928T032515_20250928T032540_004319_008907_rtc",
+        "sha256": "5dc8d374f52bc0df8526be96646dfd58194b41993604163406bf6064ce2da041"
+      },
+      "s1_descending_vh_2025": {
+        "scene": "S1C_IW_GRDH_1SDV_20250928T032515_20250928T032540_004319_008907_rtc",
+        "sha256": "247b86283cc49834f3012c28b5711e3e6ad03359e7158a527ba99e650c21edf3"
+      },
+      "s2_B04_2025": {
+        "scene": "S2B_MSIL2A_20250819T080609_R078_T37SDB_20250819T103130",
+        "sha256": "f1cc525c3f9da86613b50dc7b222e8586c4586646f946b159fe5a4d30f3d9250"
+      },
+      "s2_B08_2025": {
+        "scene": "S2B_MSIL2A_20250819T080609_R078_T37SDB_20250819T103130",
+        "sha256": "67146b25be13991bd3026dc7597b0f1fba7982b1288b5dd6849b95b4c399fc14"
+      },
+      "s2_B11_2025": {
+        "scene": "S2B_MSIL2A_20250819T080609_R078_T37SDB_20250819T103130",
+        "sha256": "0cf1052b58c1e13ab9c671647322192493fbe6c811be579b803c5126ebfd9bc1"
+      },
+      "s2_B12_2025": {
+        "scene": "S2B_MSIL2A_20250819T080609_R078_T37SDB_20250819T103130",
+        "sha256": "1c0dd1f8b84b44e04fbe2221492e32f14a5b59e39e7f8fd8381eabf8d63bb837"
+      },
+      "s2_SCL_2025": {
+        "scene": "S2B_MSIL2A_20250819T080609_R078_T37SDB_20250819T103130",
+        "sha256": "e70b10098955e954821758fcb1b7a31b11e2ef273c2224bd8ad40750f645783f"
+      },
+      "ls_summer_lwir11_2025": {
+        "scene": "LC08_L2SP_173034_20250815_02_T1",
+        "sha256": "f9d19ea0a89fce40306a61a998c507ad13348f83b540a44cc7ea78d663835e9f"
+      },
+      "ls_summer_qa_pixel_2025": {
+        "scene": "LC08_L2SP_173034_20250815_02_T1",
+        "sha256": "65b8d0c7f4da03197b65193b24fd8f1892201df37357962313dc1a3d72e2362b"
+      },
+      "ls_winter_lwir11_2025": {
+        "scene": "LC09_L2SP_173034_20250316_02_T1",
+        "sha256": "317b174d5d79ea5030947039c46cad8137d58fb5f92e72edc7c592dbc0a7a0a9"
+      },
+      "ls_winter_qa_pixel_2025": {
+        "scene": "LC09_L2SP_173034_20250316_02_T1",
+        "sha256": "65b8d0c7f4da03197b65193b24fd8f1892201df37357962313dc1a3d72e2362b"
+      },
+      "esa_worldcover_2021": {
+        "scene": "ESA_WorldCover_10m_2021_v200_N36E036",
+        "sha256": "2ba2fb1cee1d67a89394cd6bbb54008e522d8a910a3718e04cbbd4d85ca055e5"
+      }
+    }
+  },
+  "natural_control_thresholds": {
+    "p95": 1.0002,
+    "p98": 1.221
+  },
+  "target_stats": {
+    "valid_cells": 961,
+    "median_score": 1.4826,
+    "max_score": 2.892,
+    "pct_above_ctrl_p95": 68.47,
+    "pct_above_ctrl_p98": 60.87
+  },
+  "top_hotspots_audited": [
+    {
+      "rank": 1,
+      "offset_east_m": -20.0,
+      "offset_north_m": -20.0,
+      "lat": 37.22312,
+      "lon": 38.922275,
+      "raw_persistent_score": 2.892,
+      "exceeds_ctrl_p98": true,
+      "modern_risk_score": 0.7,
+      "modern_flags": [
+        "lulc_partial_cropland",
+        "sat_rapid_swir_earthmoving"
+      ],
+      "contrast_b11_change_dn": 544.5,
+      "landcover": {
+        "esa_built_frac": 0.085,
+        "esa_cropland_frac": 0.1548,
+        "esa_water_frac": 0.0,
+        "lulc_status": "live_ok"
+      },
+      "passes_p98_without": {
+        "sar": true,
+        "optical": true,
+        "thermal": true,
+        "terrain": false
+      },
+      "adjusted_priority_score": 1.37369
+    },
+    {
+      "rank": 2,
+      "offset_east_m": 100.0,
+      "offset_north_m": 300.0,
+      "lat": 37.226005,
+      "lon": 38.923624,
+      "raw_persistent_score": 2.7775,
+      "exceeds_ctrl_p98": true,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "contrast_b11_change_dn": 135.0,
+      "landcover": {
+        "esa_built_frac": 0.0,
+        "esa_cropland_frac": 0.0,
+        "esa_water_frac": 0.0,
+        "lulc_status": "live_ok"
+      },
+      "passes_p98_without": {
+        "sar": true,
+        "optical": true,
+        "thermal": true,
+        "terrain": false
+      },
+      "adjusted_priority_score": 2.777475
+    },
+    {
+      "rank": 3,
+      "offset_east_m": -300.0,
+      "offset_north_m": -80.0,
+      "lat": 37.222577,
+      "lon": 38.919119,
+      "raw_persistent_score": 2.7553,
+      "exceeds_ctrl_p98": true,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "contrast_b11_change_dn": 119.0,
+      "landcover": {
+        "esa_built_frac": 0.006,
+        "esa_cropland_frac": 0.015,
+        "esa_water_frac": 0.0,
+        "lulc_status": "live_ok"
+      },
+      "passes_p98_without": {
+        "sar": true,
+        "optical": true,
+        "thermal": true,
+        "terrain": false
+      },
+      "adjusted_priority_score": 2.755346
+    },
+    {
+      "rank": 4,
+      "offset_east_m": 260.0,
+      "offset_north_m": -220.0,
+      "lat": 37.221319,
+      "lon": 38.925433,
+      "raw_persistent_score": 2.7405,
+      "exceeds_ctrl_p98": true,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "contrast_b11_change_dn": 2.0,
+      "landcover": {
+        "esa_built_frac": 0.0,
+        "esa_cropland_frac": 0.0,
+        "esa_water_frac": 0.0,
+        "lulc_status": "live_ok"
+      },
+      "passes_p98_without": {
+        "sar": true,
+        "optical": true,
+        "thermal": true,
+        "terrain": false
+      },
+      "adjusted_priority_score": 2.740517
+    },
+    {
+      "rank": 5,
+      "offset_east_m": -300.0,
+      "offset_north_m": 120.0,
+      "lat": 37.224379,
+      "lon": 38.919117,
+      "raw_persistent_score": 2.7402,
+      "exceeds_ctrl_p98": true,
+      "modern_risk_score": 0.0,
+      "modern_flags": [],
+      "contrast_b11_change_dn": 56.5,
+      "landcover": {
+        "esa_built_frac": 0.0,
+        "esa_cropland_frac": 0.0,
+        "esa_water_frac": 0.0,
+        "lulc_status": "live_ok"
+      },
+      "passes_p98_without": {
+        "sar": true,
+        "optical": true,
+        "thermal": true,
+        "terrain": false
+      },
+      "adjusted_priority_score": 2.740202
+    }
+  ]
+}
