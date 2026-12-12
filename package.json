@@ -14,7 +14,9 @@
     "api:test": ".venv/Scripts/python.exe -m unittest discover -s backend/tests -v",
     "scan": "bun run scripts/scan_coords.ts",
     "benchmark:giza": ".venv/Scripts/python.exe scripts/benchmark_giza.py",
-    "benchmark:giza:scan": ".venv/Scripts/python.exe scripts/giza_scan.py"
+    "benchmark:giza:scan": ".venv/Scripts/python.exe scripts/giza_scan.py",
+    "benchmark:giza:v4": ".venv/Scripts/python.exe scripts/giza_004.py",
+    "benchmark:validation": ".venv/Scripts/python.exe scripts/validation_001.py"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",

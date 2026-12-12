@@ -8,12 +8,17 @@ Incluye una API FastAPI (36 endpoints), conectores satelitales en vivo (Microsof
 
 ## Estructura
 
-- `backend/`: API FastAPI, conectores satelitales, pipeline TIMT, generación de mapas de anomalías y pruebas unitarias (`unittest`).
-- `backend/README.md`: guía técnica detallada del backend Python, dependencias ML opcionales y alcance científico.
+- `backend/`: API FastAPI, conectores satelitales, pipeline TIMT recalibrado (`etp_generator.py`, `universal_classifier_v2.py`), mapas de anomalías y pruebas unitarias (`unittest`).
+- `backend/README.md`: guía técnica detallada del backend Python, calibración, dependencias ML opcionales y alcance científico.
+- `benchmarks/`: investigaciones y calibraciones reproducibles con trazabilidad SHA-256:
+  - `benchmarks/giza-001/` a `benchmarks/giza-003/`: piloto, relieve y barrido espacial sobre Giza.
+  - `benchmarks/giza-004/`: motor espacial calibrado v2 (sin sesgo de signo, `B12`/`B11/B12`, `lwir11` estacional, `SAR dB`/`VH/VV` + corrección de pendiente) y auditoría de sectores A, B y C.
+  - `benchmarks/validation-001/`: calibración arqueológica ciega multi-sitio *out-of-time* (18 sitios: positivos, controles naturales y confusores modernos) que exporta `calibration_profile.json` al clasificador del backend.
 - `prisma/`: esquema Prisma (`schema.prisma`) y script SQL idempotente (`init_archeoscopeorigins_bd.sql`) para la base de datos **`archeoscopeorigins_bd`**.
-- `scripts/`: scripts TypeScript ejecutados con **Bun**:
-  - `scripts/setup_db.ts`: crea e inicializa `archeoscopeorigins_bd` (Prisma + tablas TIMT/mediciones/credenciales).
-  - `scripts/scan_coords.ts`: CLI para disparar un escaneo de coordenadas contra `/api/scientific/analyze`.
+- `scripts/`: scripts en **Bun** y Python:
+  - `scripts/setup_db.ts`: crea e inicializa `archeoscopeorigins_bd`.
+  - `scripts/scan_coords.ts`: CLI para consultar `/api/scientific/analyze`.
+  - `scripts/spatial_engine.py`, `scripts/giza_004.py`, `scripts/validation_001.py`: motor espacial calibrado v2 y benchmarks reproducibles.
 - `.env.example`: plantilla de configuración y credenciales (sin secretos).
 
 ## Requisitos
@@ -76,12 +81,14 @@ Ejecutar un escaneo de coordenadas desde otra terminal con Bun:
 bun run scan -- --lat 29.9792 --lon 31.1342 --name "Giza Plateau" --delta 0.005
 ```
 
-## Pruebas y verificación
+## Pruebas y benchmarks reproducibles
 
 ```powershell
-bun run api:check     # pip check en .venv
-bun run api:test      # unittest en backend/tests
-bun run db:validate   # validación del esquema Prisma
+bun run api:check                              # pip check en .venv
+bun run api:test                               # 23 pruebas unitarias en backend/tests
+bun run db:validate                            # validación del esquema Prisma
+bun run benchmark:giza:v4 -- --acquire         # GIZA-004 (motor calibrado v2)
+bun run benchmark:validation -- --mode all     # VALIDATION-001 (calibración ciega 18 sitios)
 ```
 
 ## Conectores satelitales verificados en vivo

@@ -1,0 +1,20 @@
+{
+  "VAL_001": { "name": "Great Sphinx of Giza", "class": "archaeological_positive", "morphology": "rock_cut_pit" },
+  "VAL_002": { "name": "Giza Western Cemetery Mastabas", "class": "archaeological_positive", "morphology": "buried_masonry_grid" },
+  "VAL_003": { "name": "Saqqara Step Pyramid Complex", "class": "archaeological_positive", "morphology": "monumental_stone" },
+  "VAL_004": { "name": "Abusir Pyramid Complex", "class": "archaeological_positive", "morphology": "sand_buried_monument" },
+  "VAL_005": { "name": "Caral-Supe Monumental Zone", "class": "archaeological_positive", "morphology": "earthen_stone_pyramids" },
+  "VAL_006": { "name": "Palmyra Monumental Ruins", "class": "archaeological_positive", "morphology": "arid_stone_ruins" },
+  "VAL_007": { "name": "Giza Far-West Mokattam Limestone Ridge", "class": "natural_control", "morphology": "natural_limestone_ridge" },
+  "VAL_008": { "name": "Abu Roash West Desert Outcrop", "class": "natural_control", "morphology": "natural_desert_outcrop" },
+  "VAL_009": { "name": "Saqqara West Desert Sand Plain", "class": "natural_control", "morphology": "natural_sand_plain" },
+  "VAL_010": { "name": "Dahshur West Natural Wadi/Escarpment", "class": "natural_control", "morphology": "natural_wadi_escarpment" },
+  "VAL_011": { "name": "Supe South Arid Foothills Control", "class": "natural_control", "morphology": "natural_arid_foothills" },
+  "VAL_012": { "name": "Syrian Desert Natural Steppe Control", "class": "natural_control", "morphology": "natural_arid_steppe" },
+  "VAL_013": { "name": "Giza SW Disturbed Margin / Track", "class": "modern_confounder", "morphology": "modern_disturbed_earth" },
+  "VAL_014": { "name": "6th of October Desert Highway / Compound", "class": "modern_confounder", "morphology": "modern_infrastructure" },
+  "VAL_015": { "name": "Cairo-Fayoum Modern Desert Quarry", "class": "modern_confounder", "morphology": "modern_quarry" },
+  "VAL_016": { "name": "Saqqara East Modern Settlement / Canal Edge", "class": "modern_confounder", "morphology": "modern_settlement_edge" },
+  "VAL_017": { "name": "Supe Valley Modern Rural / Road Margin", "class": "modern_confounder", "morphology": "modern_rural_road" },
+  "VAL_018": { "name": "Tadmor Modern Town / Quarry Edge", "class": "modern_confounder", "morphology": "modern_urban_quarry" }
+}

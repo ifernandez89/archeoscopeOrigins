@@ -5,6 +5,28 @@ All notable changes to ArcheoScope Origins will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-12
+
+### Added
+
+- Motor espacial calibrado v2 compartido en `scripts/spatial_engine.py`: SAR en dB con soporte automático ascendente + descendente, ratio de despolarización `VH/VV`, corrección por pendiente orientada al haz radar (`COP30`), `Sentinel-2 B12` + ratio mineral `B11/B12`, contraste térmico estacional `Landsat lwir11` (verano vs invierno) y scoring multivariado robusto sin sesgo de signo (Mahalanobis regularizado sobre MAD + persistencia de signo interanual).
+- Benchmark `GIZA-004` (`scripts/giza_004.py`, `benchmarks/giza-004/`): re-evaluación calibrada de las 4 zonas de Giza (3.844 posiciones × 2 años) y auditoría física de los Sectores A, B y C y las 5 predicciones geométricas.
+- Benchmark ciego multi-sitio `VALIDATION-001` (`scripts/validation_001.py`, `benchmarks/validation-001/`): 18 sitios áridos (6 arqueológicos conocidos, 6 controles naturales, 6 confusores modernos) en Egipto, Perú y Siria con validación *out-of-time* (calibración en 2024 → evaluación ciega en 2025) y exportación de `calibration_profile.json`.
+- Scripts Bun `benchmark:giza:v4` y `benchmark:validation` en `package.json`.
+- Suite `backend/tests/test_calibration_v2.py` (8 nuevas pruebas cubriendo Mahalanobis sin sesgo de signo, métricas ROC/PR, normalización no saturante de `ETProfileGenerator`, exclusión de `DERIVED` y guardas de `UniversalClassifierV2`).
+
+### Changed
+
+- Recalibrado `backend/etp_generator.py`: excluye mediciones sintéticas/fallback (`DERIVED`) del cálculo de `ESS Superficial` y firmas de capa, y reemplaza `_normalize_instrument_value` para evitar saturar a `1.0` lecturas crudas de temperatura, altitud o SAR normal.
+- Recalibrado `backend/pipeline/universal_classifier_v2.py` y `backend/api/scientific_endpoint.py`: carga automática de `benchmarks/validation-001/calibration_profile.json`, guarda contra falsos positivos en desierto plano sin anomalía real (`G1+G2` sin soporte de anomalía), requisito mínimo de sensores reales y ajuste moderado de `estimate_msf`.
+
+### Validation
+
+- `bun run api:check`: sin conflictos de dependencias.
+- `bun run api:test`: 23/23 pruebas unitarias en verde.
+- `GIZA-004`: candidato `GIZA_003` obtuvo el menor score central (`0.190`) y menor tasa ≥ P98 (`0.42 %`), 0/5 predicciones geométricas superaron P95, el Sector A coincidió con pendiente `9.98°` (`1.070 < P95`), y los Sectores B y C colapsaron a fondo ordinario (`0.558`, `0.407`).
+- `VALIDATION-001` (ciego *out-of-time* 2025): `ROC-AUC = 0.8333` / `PR-AUC = 0.8965` (y `0.9722` / `0.9762` persistente 2024+2025) frente a controles naturales, contra `ROC-AUC = 0.1944` (`0/6` sensibilidad) de la regla fija de `GIZA-003`.
+
 ## [Unreleased]
 
 ### Added

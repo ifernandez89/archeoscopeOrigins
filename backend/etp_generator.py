@@ -434,13 +434,28 @@ class ETProfileGenerator:
                     
                     # FIX CRÍTICO: Comparar con Enum, no con strings
                     if result and hasattr(result, 'status') and result.status in [InstrumentStatus.SUCCESS, InstrumentStatus.DEGRADED]:
+                        reason_str = getattr(result, 'reason', None) or ''
+                        source_str = getattr(result, 'source', None) or ''
+                        is_derived = (
+                            'derived using' in reason_str.lower()
+                            or 'fallback' in reason_str.lower()
+                            or 'estimat' in reason_str.lower()
+                            or 'fallback' in source_str.lower()
+                        )
                         layer_data[instrument] = {
                             'value': getattr(result, 'value', 0.0),
                             'unit': getattr(result, 'unit', 'units'),
                             'confidence': getattr(result, 'confidence', 0.5),
-                            'status': result.status.value  # Guardar como string
+                            'status': result.status.value,  # Guardar como string
+                            'source': source_str,
+                            'reason': reason_str,
+                            'is_derived': is_derived,
+                            'data_mode': 'DERIVED' if is_derived else 'REAL',
                         }
-                        logger.info(f"    ✅ {instrument}: {layer_data[instrument]['value']:.3f} AGREGADO A LAYER_DATA")
+                        if is_derived:
+                            logger.info(f"    ⚠️ {instrument}: {layer_data[instrument]['value']:.3f} (DERIVED/estimado — excluido de score ESS real)")
+                        else:
+                            logger.info(f"    ✅ {instrument}: {layer_data[instrument]['value']:.3f} AGREGADO A LAYER_DATA")
                     else:
                         # FIX 3: Sensor fallido = NEUTRAL (no se agrega, no penaliza)
                         if self._is_optional_sensor(instrument):
@@ -629,6 +644,7 @@ class ETProfileGenerator:
             logger.debug(f"  📊 Calculando ESS Superficial con {len(surface_data)} instrumentos (quiet mode)")
         
         anomaly_scores = []
+        derived_skipped = 0
         
         for instrument, data in surface_data.items():
             # Validar según tipo de sensor
@@ -637,9 +653,16 @@ class ETProfileGenerator:
                 if self._is_optional_sensor(instrument):
                     continue
                 continue
+
+            # Calibración v2: excluir estimaciones/fallbacks sintéticos (DERIVED) del score ESS
+            if self._is_derived_measurement(data):
+                derived_skipped += 1
+                if not quiet:
+                    logger.info(f"    ⏭️ {instrument}: excluido de ESS (dato DERIVED/fallback, no medición directa)")
+                continue
             
-            # Normalizar valor según tipo de instrumento
-            normalized_score = self._normalize_instrument_value(instrument, data['value'])
+            # Normalizar valor según tipo de instrumento (calibrado por desviación física)
+            normalized_score = self._normalize_instrument_value(instrument, data['value'], data)
             confidence = data.get('confidence', 0.5)
             
             # Score ponderado por confianza
@@ -649,9 +672,9 @@ class ETProfileGenerator:
             if not quiet:
                 logger.info(f"    ✅ {instrument}: valor={data['value']:.3f}, norm={normalized_score:.3f}, conf={confidence:.2f}, score={weighted_score:.3f}")
         
-        result = np.mean(anomaly_scores) if anomaly_scores else 0.0
+        result = float(np.mean(anomaly_scores)) if anomaly_scores else 0.0
         if not quiet:
-            logger.info(f"  📊 ESS Superficial: {result:.3f} ({len(anomaly_scores)}/{len(surface_data)} sensores válidos)")
+            logger.info(f"  📊 ESS Superficial (calibrado): {result:.3f} ({len(anomaly_scores)} reales, {derived_skipped} DERIVED excluidos)")
         return result
     
     def _calculate_instrumental_coverage(self, layered_data: Dict[float, Dict[str, Any]]) -> Dict[str, Any]:
@@ -720,14 +743,16 @@ class ETProfileGenerator:
         for instrument, data in layer_data.items():
             if not self._validate_sensor_data(instrument, data):
                 continue
+            if self._is_derived_measurement(data):
+                continue
             
             # Normalizar valor según tipo de sensor
-            normalized = self._normalize_instrument_value(instrument, data['value'])
+            normalized = self._normalize_instrument_value(instrument, data['value'], data)
             confidence = data.get('confidence', 0.5)
             
             signatures.append(normalized * confidence)
         
-        return np.mean(signatures) if signatures else None
+        return float(np.mean(signatures)) if signatures else None
     
     def _calculate_volumetric_ess(self, layered_data: Dict[float, Dict[str, Any]]) -> float:
         """
@@ -1213,19 +1238,72 @@ class ETProfileGenerator:
         
         return np.mean(coherence_scores)
     
-    def _normalize_instrument_value(self, instrument: str, value: float) -> float:
-        """Normalizar valor de instrumento a [0,1]."""
-        # Normalización específica por tipo de instrumento
-        if 'thermal' in instrument or 'viirs' in instrument:
-            return min(1.0, abs(value) / 10.0)  # Valores térmicos
-        elif 'ndvi' in instrument:
-            return min(1.0, abs(value))  # NDVI ya normalizado
-        elif 'sar' in instrument or 'palsar' in instrument:
-            return min(1.0, abs(value) / 20.0)  # Valores SAR en dB
-        elif 'elevation' in instrument or 'srtm' in instrument:
-            return min(1.0, abs(value) / 100.0)  # Elevación en metros
-        else:
-            return min(1.0, abs(value))  # Normalización genérica
+    def _is_derived_measurement(self, data: Dict[str, Any]) -> bool:
+        """Detectar si una medición proviene de un fallback/estimación sintética (DERIVED)."""
+        if not isinstance(data, dict):
+            return False
+        if data.get('is_derived') is True:
+            return True
+        if str(data.get('data_mode', '')).upper() == 'DERIVED':
+            return True
+        reason = str(data.get('reason', '')).lower()
+        source = str(data.get('source', '')).lower()
+        return (
+            'derived using' in reason
+            or 'fallback' in reason
+            or 'estimat' in reason
+            or 'fallback' in source
+        )
+
+    def _normalize_instrument_value(
+        self,
+        instrument: str,
+        value: float,
+        data: Optional[Dict[str, Any]] = None,
+    ) -> float:
+        """
+        Normalizar valor de instrumento a [0,1] usando desviación física calibrada.
+
+        Evita saturar a 1.000 lecturas crudas de temperatura (K/°C) o altitud absoluta (m).
+        """
+        if value is None or not np.isfinite(value):
+            return 0.0
+        inst = instrument.lower()
+        unit = str((data or {}).get('unit', '')).lower()
+
+        if 'thermal' in inst or 'viirs' in inst or 'modis' in inst or 'lst' in inst:
+            # Kelvin absoluto (>150 K): desviación frente a referencia ambiente 298.15 K
+            if value > 150.0 or unit in ('k', 'kelvin'):
+                return float(min(1.0, abs(value - 298.15) / 25.0))
+            # Delta térmico pequeño (<10 K/°C)
+            if abs(value) < 10.0:
+                return float(min(1.0, abs(value) / 6.0))
+            # Temperatura superficial en °C: desviación frente a 20°C
+            return float(min(1.0, abs(value - 20.0) / 20.0))
+
+        if 'ndvi' in inst:
+            return float(min(1.0, abs(value)))
+
+        if 'sar' in inst or 'palsar' in inst:
+            # Backscatter SAR en dB: desviación respecto a suelo árido nominal (-12 dB)
+            if value < 0.0 or 'db' in unit:
+                return float(min(1.0, abs(value - (-12.0)) / 10.0))
+            # Escala lineal: desviación respecto a 0.08
+            return float(min(1.0, abs(value - 0.08) / 0.15))
+
+        if 'elevation' in inst or 'srtm' in inst or 'dem' in inst or 'icesat' in inst:
+            # Rugosidad/desviación estándar local sí es señal geométrica
+            if 'rugos' in unit or 'std' in inst or 'slope' in inst:
+                return float(min(1.0, abs(value) / 15.0))
+            # Altitud media absoluta sobre el nivel del mar NO es una anomalía arqueológica
+            elev_std = (data or {}).get('elevation_std')
+            if isinstance(elev_std, (int, float)) and np.isfinite(elev_std):
+                return float(min(1.0, abs(elev_std) / 25.0))
+            return 0.15
+
+        # Normalización suave acotada para otras magnitudes físicas
+        av = abs(float(value))
+        return float(av / (av + 1.0))
     
     def _classify_archaeological_type(self, depth: float, layer_data: Dict[str, Any]) -> str:
         """Clasificar tipo arqueológico basado en profundidad y datos."""

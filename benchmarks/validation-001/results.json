@@ -1,0 +1,433 @@
+{
+  "benchmark": "VALIDATION-001",
+  "blind_sha256": "9e0b96a5f10f86d042f0458e758504abf563ad3b14abcee8560743c9085c4c66",
+  "features": [
+    "sar_vv_db",
+    "sar_vh_vv_db",
+    "B08",
+    "B11",
+    "B12",
+    "swir_ratio",
+    "lwir_summer",
+    "relief"
+  ],
+  "calibration_2024": {
+    "vs_natural_control": {
+      "n_samples": 12,
+      "n_pos": 6,
+      "n_neg": 6,
+      "roc_auc": 0.9444,
+      "pr_auc": 0.9583,
+      "threshold": 1.0397,
+      "sensitivity": 0.8333,
+      "specificity": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9091,
+      "confusion": {
+        "tp": 5,
+        "fp": 0,
+        "tn": 6,
+        "fn": 1
+      }
+    },
+    "vs_all_non_archaeological": {
+      "n_samples": 18,
+      "n_pos": 6,
+      "n_neg": 12,
+      "roc_auc": 0.8194,
+      "pr_auc": 0.6329,
+      "threshold": 1.0397,
+      "sensitivity": 0.8333,
+      "specificity": 0.8333,
+      "fpr": 0.1667,
+      "precision": 0.7143,
+      "f1": 0.7692,
+      "confusion": {
+        "tp": 5,
+        "fp": 2,
+        "tn": 10,
+        "fn": 1
+      }
+    }
+  },
+  "held_out_2025": {
+    "vs_natural_control": {
+      "n_samples": 12,
+      "n_pos": 6,
+      "n_neg": 6,
+      "roc_auc": 0.8333,
+      "pr_auc": 0.8965,
+      "threshold": 1.0397,
+      "sensitivity": 0.8333,
+      "specificity": 0.6667,
+      "fpr": 0.3333,
+      "precision": 0.7143,
+      "f1": 0.7692,
+      "confusion": {
+        "tp": 5,
+        "fp": 2,
+        "tn": 4,
+        "fn": 1
+      }
+    },
+    "vs_all_non_archaeological": {
+      "n_samples": 18,
+      "n_pos": 6,
+      "n_neg": 12,
+      "roc_auc": 0.7778,
+      "pr_auc": 0.6236,
+      "threshold": 1.0397,
+      "sensitivity": 0.8333,
+      "specificity": 0.5,
+      "fpr": 0.5,
+      "precision": 0.4545,
+      "f1": 0.5882,
+      "confusion": {
+        "tp": 5,
+        "fp": 6,
+        "tn": 6,
+        "fn": 1
+      }
+    }
+  },
+  "multitemporal_2024_2025": {
+    "vs_natural_control": {
+      "n_samples": 12,
+      "n_pos": 6,
+      "n_neg": 6,
+      "roc_auc": 0.9722,
+      "pr_auc": 0.9762,
+      "threshold": 0.7255,
+      "sensitivity": 1.0,
+      "specificity": 0.8333,
+      "fpr": 0.1667,
+      "precision": 0.8571,
+      "f1": 0.9231,
+      "confusion": {
+        "tp": 6,
+        "fp": 1,
+        "tn": 5,
+        "fn": 0
+      }
+    },
+    "vs_all_non_archaeological": {
+      "n_samples": 18,
+      "n_pos": 6,
+      "n_neg": 12,
+      "roc_auc": 0.8472,
+      "pr_auc": 0.6496,
+      "threshold": 1.0397,
+      "sensitivity": 0.8333,
+      "specificity": 0.8333,
+      "fpr": 0.1667,
+      "precision": 0.7143,
+      "f1": 0.7692,
+      "confusion": {
+        "tp": 5,
+        "fp": 2,
+        "tn": 10,
+        "fn": 1
+      }
+    }
+  },
+  "legacy_giza003_fixed_sign_baseline": {
+    "vs_natural_control": {
+      "n_samples": 12,
+      "n_pos": 6,
+      "n_neg": 6,
+      "roc_auc": 0.1944,
+      "pr_auc": 0.3994,
+      "threshold": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 0.8333,
+      "fpr": 0.1667,
+      "precision": 0.0,
+      "f1": 0.0,
+      "confusion": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 5,
+        "fn": 6
+      }
+    },
+    "vs_all_non_archaeological": {
+      "n_samples": 18,
+      "n_pos": 6,
+      "n_neg": 12,
+      "roc_auc": 0.2639,
+      "pr_auc": 0.2725,
+      "threshold": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 0.8333,
+      "fpr": 0.1667,
+      "precision": 0.0,
+      "f1": 0.0,
+      "confusion": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 10,
+        "fn": 6
+      }
+    }
+  },
+  "class_summary": {
+    "archaeological_positive": {
+      "count": 6,
+      "median_2025": 1.7475,
+      "median_persistent": 1.2283,
+      "min_persistent": 0.7255,
+      "max_persistent": 3.1454
+    },
+    "modern_confounder": {
+      "count": 6,
+      "median_2025": 1.1783,
+      "median_persistent": 0.662,
+      "min_persistent": 0.3766,
+      "max_persistent": 4.9326
+    },
+    "natural_control": {
+      "count": 6,
+      "median_2025": 0.9904,
+      "median_persistent": 0.5834,
+      "min_persistent": 0.4075,
+      "max_persistent": 0.788
+    }
+  },
+  "per_site": [
+    {
+      "site_id": "VAL_001",
+      "name": "Great Sphinx of Giza",
+      "class": "archaeological_positive",
+      "morphology": "rock_cut_pit",
+      "region": "giza_plateau",
+      "dual_orbit_2025": false,
+      "score_2024": 2.7527,
+      "score_2025": 1.79,
+      "sign_agreement": 0.625,
+      "persistent_score": 1.1187,
+      "legacy_fixed_sign_score": -2.034
+    },
+    {
+      "site_id": "VAL_002",
+      "name": "Giza Western Cemetery Mastabas",
+      "class": "archaeological_positive",
+      "morphology": "buried_masonry_grid",
+      "region": "giza_plateau",
+      "dual_orbit_2025": false,
+      "score_2024": 0.9508,
+      "score_2025": 0.8292,
+      "sign_agreement": 0.875,
+      "persistent_score": 0.7255,
+      "legacy_fixed_sign_score": -3.0
+    },
+    {
+      "site_id": "VAL_003",
+      "name": "Saqqara Step Pyramid Complex",
+      "class": "archaeological_positive",
+      "morphology": "monumental_stone",
+      "region": "saqqara_dahshur",
+      "dual_orbit_2025": false,
+      "score_2024": 3.1454,
+      "score_2025": 3.9184,
+      "sign_agreement": 1.0,
+      "persistent_score": 3.1454,
+      "legacy_fixed_sign_score": -1.3993
+    },
+    {
+      "site_id": "VAL_004",
+      "name": "Abusir Pyramid Complex",
+      "class": "archaeological_positive",
+      "morphology": "sand_buried_monument",
+      "region": "saqqara_dahshur",
+      "dual_orbit_2025": false,
+      "score_2024": 2.7856,
+      "score_2025": 1.3379,
+      "sign_agreement": 1.0,
+      "persistent_score": 1.3379,
+      "legacy_fixed_sign_score": -3.0699
+    },
+    {
+      "site_id": "VAL_005",
+      "name": "Caral-Supe Monumental Zone",
+      "class": "archaeological_positive",
+      "morphology": "earthen_stone_pyramids",
+      "region": "caral_supe_peru",
+      "dual_orbit_2025": true,
+      "score_2024": 1.0397,
+      "score_2025": 1.7049,
+      "sign_agreement": 1.0,
+      "persistent_score": 1.0397,
+      "legacy_fixed_sign_score": -3.2857
+    },
+    {
+      "site_id": "VAL_006",
+      "name": "Palmyra Monumental Ruins",
+      "class": "archaeological_positive",
+      "morphology": "arid_stone_ruins",
+      "region": "palmyra_syria",
+      "dual_orbit_2025": true,
+      "score_2024": 2.1163,
+      "score_2025": 2.0456,
+      "sign_agreement": 0.875,
+      "persistent_score": 1.7899,
+      "legacy_fixed_sign_score": -0.5021
+    },
+    {
+      "site_id": "VAL_007",
+      "name": "Giza Far-West Mokattam Limestone Ridge",
+      "class": "natural_control",
+      "morphology": "natural_limestone_ridge",
+      "region": "giza_plateau",
+      "dual_orbit_2025": false,
+      "score_2024": 0.9006,
+      "score_2025": 1.3132,
+      "sign_agreement": 0.875,
+      "persistent_score": 0.788,
+      "legacy_fixed_sign_score": 0.4505
+    },
+    {
+      "site_id": "VAL_008",
+      "name": "Abu Roash West Desert Outcrop",
+      "class": "natural_control",
+      "morphology": "natural_desert_outcrop",
+      "region": "giza_plateau",
+      "dual_orbit_2025": true,
+      "score_2024": 0.9994,
+      "score_2025": 1.001,
+      "sign_agreement": 0.625,
+      "persistent_score": 0.6246,
+      "legacy_fixed_sign_score": -0.0853
+    },
+    {
+      "site_id": "VAL_009",
+      "name": "Saqqara West Desert Sand Plain",
+      "class": "natural_control",
+      "morphology": "natural_sand_plain",
+      "region": "saqqara_dahshur",
+      "dual_orbit_2025": false,
+      "score_2024": 0.8239,
+      "score_2025": 0.5433,
+      "sign_agreement": 0.75,
+      "persistent_score": 0.4075,
+      "legacy_fixed_sign_score": -0.9575
+    },
+    {
+      "site_id": "VAL_010",
+      "name": "Dahshur West Natural Wadi/Escarpment",
+      "class": "natural_control",
+      "morphology": "natural_wadi_escarpment",
+      "region": "saqqara_dahshur",
+      "dual_orbit_2025": false,
+      "score_2024": 0.6074,
+      "score_2025": 0.9798,
+      "sign_agreement": 0.875,
+      "persistent_score": 0.5314,
+      "legacy_fixed_sign_score": -2.1367
+    },
+    {
+      "site_id": "VAL_011",
+      "name": "Supe South Arid Foothills Control",
+      "class": "natural_control",
+      "morphology": "natural_arid_foothills",
+      "region": "caral_supe_peru",
+      "dual_orbit_2025": true,
+      "score_2024": 0.8675,
+      "score_2025": 0.9271,
+      "sign_agreement": 0.625,
+      "persistent_score": 0.5422,
+      "legacy_fixed_sign_score": -1.1494
+    },
+    {
+      "site_id": "VAL_012",
+      "name": "Syrian Desert Natural Steppe Control",
+      "class": "natural_control",
+      "morphology": "natural_arid_steppe",
+      "region": "palmyra_syria",
+      "dual_orbit_2025": true,
+      "score_2024": 1.028,
+      "score_2025": 1.5434,
+      "sign_agreement": 0.625,
+      "persistent_score": 0.6425,
+      "legacy_fixed_sign_score": -1.4444
+    },
+    {
+      "site_id": "VAL_013",
+      "name": "Giza SW Disturbed Margin / Track",
+      "class": "modern_confounder",
+      "morphology": "modern_disturbed_earth",
+      "region": "giza_plateau",
+      "dual_orbit_2025": false,
+      "score_2024": 0.6742,
+      "score_2025": 1.3746,
+      "sign_agreement": 0.625,
+      "persistent_score": 0.4214,
+      "legacy_fixed_sign_score": -1.8463
+    },
+    {
+      "site_id": "VAL_014",
+      "name": "6th of October Desert Highway / Compound",
+      "class": "modern_confounder",
+      "morphology": "modern_infrastructure",
+      "region": "giza_plateau",
+      "dual_orbit_2025": false,
+      "score_2024": 0.9789,
+      "score_2025": 1.1356,
+      "sign_agreement": 0.875,
+      "persistent_score": 0.8565,
+      "legacy_fixed_sign_score": -1.6124
+    },
+    {
+      "site_id": "VAL_015",
+      "name": "Cairo-Fayoum Modern Desert Quarry",
+      "class": "modern_confounder",
+      "morphology": "modern_quarry",
+      "region": "saqqara_dahshur",
+      "dual_orbit_2025": false,
+      "score_2024": 1.032,
+      "score_2025": 0.5022,
+      "sign_agreement": 0.75,
+      "persistent_score": 0.3766,
+      "legacy_fixed_sign_score": -1.1196
+    },
+    {
+      "site_id": "VAL_016",
+      "name": "Saqqara East Modern Settlement / Canal Edge",
+      "class": "modern_confounder",
+      "morphology": "modern_settlement_edge",
+      "region": "saqqara_dahshur",
+      "dual_orbit_2025": false,
+      "score_2024": 2.498,
+      "score_2025": 1.221,
+      "sign_agreement": 1.0,
+      "persistent_score": 1.221,
+      "legacy_fixed_sign_score": -4.8978
+    },
+    {
+      "site_id": "VAL_017",
+      "name": "Supe Valley Modern Rural / Road Margin",
+      "class": "modern_confounder",
+      "morphology": "modern_rural_road",
+      "region": "caral_supe_peru",
+      "dual_orbit_2025": true,
+      "score_2024": 5.6373,
+      "score_2025": 5.7171,
+      "sign_agreement": 0.875,
+      "persistent_score": 4.9326,
+      "legacy_fixed_sign_score": 0.8555
+    },
+    {
+      "site_id": "VAL_018",
+      "name": "Tadmor Modern Town / Quarry Edge",
+      "class": "modern_confounder",
+      "morphology": "modern_urban_quarry",
+      "region": "palmyra_syria",
+      "dual_orbit_2025": true,
+      "score_2024": 0.791,
+      "score_2025": 0.5342,
+      "sign_agreement": 0.875,
+      "persistent_score": 0.4675,
+      "legacy_fixed_sign_score": -0.784
+    }
+  ]
+}

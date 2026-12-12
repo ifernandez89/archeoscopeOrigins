@@ -1,0 +1,20 @@
+{
+  "VAL_001": { "region": "giza_plateau", "lat": 29.97527, "lon": 31.13757 },
+  "VAL_002": { "region": "giza_plateau", "lat": 29.97930, "lon": 31.13050 },
+  "VAL_003": { "region": "saqqara_dahshur", "lat": 29.87130, "lon": 31.21650 },
+  "VAL_004": { "region": "saqqara_dahshur", "lat": 29.89500, "lon": 31.20300 },
+  "VAL_005": { "region": "caral_supe_peru", "lat": -10.89390, "lon": -77.52080 },
+  "VAL_006": { "region": "palmyra_syria", "lat": 34.55060, "lon": 38.26860 },
+  "VAL_007": { "region": "giza_plateau", "lat": 29.98500, "lon": 31.10500 },
+  "VAL_008": { "region": "giza_plateau", "lat": 30.01000, "lon": 31.08000 },
+  "VAL_009": { "region": "saqqara_dahshur", "lat": 29.87000, "lon": 31.16000 },
+  "VAL_010": { "region": "saqqara_dahshur", "lat": 29.81000, "lon": 31.15500 },
+  "VAL_011": { "region": "caral_supe_peru", "lat": -10.92000, "lon": -77.49500 },
+  "VAL_012": { "region": "palmyra_syria", "lat": 34.58000, "lon": 38.33000 },
+  "VAL_013": { "region": "giza_plateau", "lat": 29.96800, "lon": 31.11600 },
+  "VAL_014": { "region": "giza_plateau", "lat": 29.96200, "lon": 31.08500 },
+  "VAL_015": { "region": "saqqara_dahshur", "lat": 29.91000, "lon": 31.12500 },
+  "VAL_016": { "region": "saqqara_dahshur", "lat": 29.87500, "lon": 31.25000 },
+  "VAL_017": { "region": "caral_supe_peru", "lat": -10.87800, "lon": -77.54500 },
+  "VAL_018": { "region": "palmyra_syria", "lat": 34.56500, "lon": 38.29500 }
+}

@@ -322,13 +322,27 @@ async def analyze_scientific(request: ScientificAnalysisRequest):
                 msf = 0.75
                 print("  🧱 MSF Ajustado para Material Blando (0.75)", flush=True)
             
-            # 3. Clasificar según Lógica Oficial
+            # Contar sensores reales vs estimaciones DERIVED para trazabilidad de calibración
+            real_sensor_names = set()
+            derived_sensor_names = set()
+            for layer in (etp.xz_profile.layers if etp.xz_profile else []):
+                for inst_name, inst_payload in (layer.instruments_data or {}).items():
+                    if isinstance(inst_payload, dict):
+                        if inst_payload.get('is_derived') or str(inst_payload.get('data_mode', '')).upper() == 'DERIVED':
+                            derived_sensor_names.add(inst_name)
+                        else:
+                            real_sensor_names.add(inst_name)
+
+            # 3. Clasificar según Lógica Oficial Calibrada v2.1
             metrics = UniversalMetrics(
                 g1_geometry=float(etp.coherencia_3d),
                 g2_stratigraphy=float(etp.persistencia_temporal),
                 g3_anomaly=float(etp.ess_volumetrico),
                 g4_modularity=hrm_peaks,
-                msf=msf
+                msf=msf,
+                surface_ess=float(etp.ess_superficial),
+                real_instruments_count=len(real_sensor_names),
+                derived_instruments_count=len(derived_sensor_names),
             )
             
             universal_classifier = UniversalClassifierV2()

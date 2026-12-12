@@ -1,0 +1,90 @@
+{
+  "Sector_A_SW": {
+    "xy_m": [
+      -260.0,
+      -140.0
+    ],
+    "persistent_score": 1.070334,
+    "exceeds_ref_p95": false,
+    "exceeds_ref_p98": false,
+    "sign_agreement": 0.875,
+    "relief_m": 5.498915,
+    "slope_deg": 9.982522,
+    "look_facing": -0.039119,
+    "sar_vv_raw_db_avg": 4.248304,
+    "sar_vv_slope_corr_db_avg": 4.263121,
+    "sar_vh_vv_db_avg": -1.275117,
+    "B11_avg": 44.75,
+    "B12_avg": -100.5,
+    "swir_ratio_avg": 0.016403,
+    "lwir_summer_K_avg": -0.738292,
+    "lwir_winter_K_avg": -1.056168,
+    "lwir_seasonal_delta_K_avg": 0.317876
+  },
+  "Sector_B_North": {
+    "xy_m": [
+      0.0,
+      200.0
+    ],
+    "persistent_score": 0.557758,
+    "exceeds_ref_p95": false,
+    "exceeds_ref_p98": false,
+    "sign_agreement": 0.75,
+    "relief_m": 3.537225,
+    "slope_deg": 4.760497,
+    "look_facing": -0.043485,
+    "sar_vv_raw_db_avg": -0.393049,
+    "sar_vv_slope_corr_db_avg": -0.367435,
+    "sar_vh_vv_db_avg": -0.433267,
+    "B11_avg": -446.0,
+    "B12_avg": -492.75,
+    "swir_ratio_avg": 0.00806,
+    "lwir_summer_K_avg": 0.166628,
+    "lwir_winter_K_avg": -0.011109,
+    "lwir_seasonal_delta_K_avg": 0.177737
+  },
+  "Sector_C_SE": {
+    "xy_m": [
+      180.0,
+      -100.0
+    ],
+    "persistent_score": 0.407313,
+    "exceeds_ref_p95": false,
+    "exceeds_ref_p98": false,
+    "sign_agreement": 0.75,
+    "relief_m": 0.791099,
+    "slope_deg": 3.149693,
+    "look_facing": -0.044087,
+    "sar_vv_raw_db_avg": 1.171943,
+    "sar_vv_slope_corr_db_avg": 1.199045,
+    "sar_vh_vv_db_avg": 0.155103,
+    "B11_avg": -172.75,
+    "B12_avg": -198.0,
+    "swir_ratio_avg": 0.000946,
+    "lwir_summer_K_avg": 0.434943,
+    "lwir_winter_K_avg": 0.252079,
+    "lwir_seasonal_delta_K_avg": 0.182864
+  },
+  "Target_Center": {
+    "xy_m": [
+      0.0,
+      0.0
+    ],
+    "persistent_score": 0.189587,
+    "exceeds_ref_p95": false,
+    "exceeds_ref_p98": false,
+    "sign_agreement": 0.625,
+    "relief_m": -2.087112,
+    "slope_deg": 4.998436,
+    "look_facing": -0.009396,
+    "sar_vv_raw_db_avg": -0.511516,
+    "sar_vv_slope_corr_db_avg": -0.570196,
+    "sar_vh_vv_db_avg": -0.41565,
+    "B11_avg": 5.25,
+    "B12_avg": 21.5,
+    "swir_ratio_avg": 0.001021,
+    "lwir_summer_K_avg": 0.332402,
+    "lwir_winter_K_avg": -0.031617,
+    "lwir_seasonal_delta_K_avg": 0.364019
+  }
+}

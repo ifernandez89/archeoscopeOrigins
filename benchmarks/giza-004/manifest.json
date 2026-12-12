@@ -1,0 +1,209 @@
+{
+  "cop30_data": {
+    "scene": "Copernicus_DSM_COG_10_N29_00_E031_00_DEM",
+    "collection": "cop-dem-glo-30",
+    "datetime": "2021-04-22T00:00:00Z",
+    "orbit_state": null,
+    "relative_orbit": null,
+    "cloud_cover": null,
+    "sha256": "cdd389e8cb72ddf0b0b201761883c6916260cdc1e4a8d4580b9e423947f66dce"
+  },
+  "s1_ascending_vv_2024": {
+    "scene": "S1A_IW_GRDH_1SDV_20240618T155706_20240618T155731_054380_069DB6_rtc",
+    "collection": "sentinel-1-rtc",
+    "datetime": "2024-06-18T15:57:18.975044Z",
+    "orbit_state": "ascending",
+    "relative_orbit": 58,
+    "cloud_cover": null,
+    "sha256": "2e01f86f195f9a5d58dc1857b9d5d11f9313932b6cfac7211fd596cbeee3e4b4"
+  },
+  "s1_ascending_vh_2024": {
+    "scene": "S1A_IW_GRDH_1SDV_20240618T155706_20240618T155731_054380_069DB6_rtc",
+    "collection": "sentinel-1-rtc",
+    "datetime": "2024-06-18T15:57:18.975044Z",
+    "orbit_state": "ascending",
+    "relative_orbit": 58,
+    "cloud_cover": null,
+    "sha256": "70117db4680ded448c52ba644fa475df66bcee9d56e9827d34de220227544a37"
+  },
+  "s2_B04_2024": {
+    "scene": "S2B_MSIL2A_20240621T082559_R021_T36RUU_20240621T124529",
+    "collection": "sentinel-2-l2a",
+    "datetime": "2024-06-21T08:25:59.024000Z",
+    "orbit_state": "descending",
+    "relative_orbit": 21,
+    "cloud_cover": 0.00218,
+    "sha256": "d0a279661de94aee42ab5c8900522491d8d7db8b382d6d2fa5e862941339b741"
+  },
+  "s2_B08_2024": {
+    "scene": "S2B_MSIL2A_20240621T082559_R021_T36RUU_20240621T124529",
+    "collection": "sentinel-2-l2a",
+    "datetime": "2024-06-21T08:25:59.024000Z",
+    "orbit_state": "descending",
+    "relative_orbit": 21,
+    "cloud_cover": 0.00218,
+    "sha256": "409f929389c284f8269222c4ebbd5f31f9ce50452c9f6a1c9bca38e8e750a8b8"
+  },
+  "s2_B11_2024": {
+    "scene": "S2B_MSIL2A_20240621T082559_R021_T36RUU_20240621T124529",
+    "collection": "sentinel-2-l2a",
+    "datetime": "2024-06-21T08:25:59.024000Z",
+    "orbit_state": "descending",
+    "relative_orbit": 21,
+    "cloud_cover": 0.00218,
+    "sha256": "5f328cdfbec2a3ef7a0fc5af25afdd89d4f7c9f3dff907b13b7947256532d2c2"
+  },
+  "s2_B12_2024": {
+    "scene": "S2B_MSIL2A_20240621T082559_R021_T36RUU_20240621T124529",
+    "collection": "sentinel-2-l2a",
+    "datetime": "2024-06-21T08:25:59.024000Z",
+    "orbit_state": "descending",
+    "relative_orbit": 21,
+    "cloud_cover": 0.00218,
+    "sha256": "6f21eebcaf8352fc8086c0c886500940fd024596755f0fc3fc266e6f560ae6af"
+  },
+  "s2_SCL_2024": {
+    "scene": "S2B_MSIL2A_20240621T082559_R021_T36RUU_20240621T124529",
+    "collection": "sentinel-2-l2a",
+    "datetime": "2024-06-21T08:25:59.024000Z",
+    "orbit_state": "descending",
+    "relative_orbit": 21,
+    "cloud_cover": 0.00218,
+    "sha256": "c20a48668e7f9a099e0a9931300d817cdeec81e722e95880f42e1386f8b4ccb7"
+  },
+  "ls_summer_lwir11_2024": {
+    "scene": "LC09_L2SP_176039_20240724_02_T1",
+    "collection": "landsat-c2-l2",
+    "datetime": "2024-07-24T08:23:17.131521Z",
+    "orbit_state": null,
+    "relative_orbit": null,
+    "cloud_cover": 0.29,
+    "sha256": "d554ad2c131a62a6d22d5e6397d959b5773b7a37626fb9bd79ea79ddcba88df6"
+  },
+  "ls_summer_qa_pixel_2024": {
+    "scene": "LC09_L2SP_176039_20240724_02_T1",
+    "collection": "landsat-c2-l2",
+    "datetime": "2024-07-24T08:23:17.131521Z",
+    "orbit_state": null,
+    "relative_orbit": null,
+    "cloud_cover": 0.29,
+    "sha256": "d67f56552d0d5b98131d510800879a5951e9be054cd61351d9b69159564b732b"
+  },
+  "ls_winter_lwir11_2024": {
+    "scene": "LC09_L2SP_177039_20240206_02_T1",
+    "collection": "landsat-c2-l2",
+    "datetime": "2024-02-06T08:30:21.473681Z",
+    "orbit_state": null,
+    "relative_orbit": null,
+    "cloud_cover": 2.31,
+    "sha256": "d2d02e2e0f96d9e43cbbfa786c6aeda11683b03e0f1d0a552cefc7f73fadc1b4"
+  },
+  "ls_winter_qa_pixel_2024": {
+    "scene": "LC09_L2SP_177039_20240206_02_T1",
+    "collection": "landsat-c2-l2",
+    "datetime": "2024-02-06T08:30:21.473681Z",
+    "orbit_state": null,
+    "relative_orbit": null,
+    "cloud_cover": 2.31,
+    "sha256": "7e35d53b04ce5ae3aaf50d90913352217c563c9dd343a70d13ab23a333c04601"
+  },
+  "s1_ascending_vv_2025": {
+    "scene": "S1A_IW_GRDH_1SDV_20250625T155657_20250625T155722_059805_076D72_rtc",
+    "collection": "sentinel-1-rtc",
+    "datetime": "2025-06-25T15:57:10.280662Z",
+    "orbit_state": "ascending",
+    "relative_orbit": 58,
+    "cloud_cover": null,
+    "sha256": "33bfc062b574e6da29e4bf497369a0bf864204b3b0faf34f0452457d78335f03"
+  },
+  "s1_ascending_vh_2025": {
+    "scene": "S1A_IW_GRDH_1SDV_20250625T155657_20250625T155722_059805_076D72_rtc",
+    "collection": "sentinel-1-rtc",
+    "datetime": "2025-06-25T15:57:10.280662Z",
+    "orbit_state": "ascending",
+    "relative_orbit": 58,
+    "cloud_cover": null,
+    "sha256": "f7e7d34f5af2548194d29bb835a015308c689be1ec7df09c059b3d709d5697df"
+  },
+  "s2_B04_2025": {
+    "scene": "S2B_MSIL2A_20250626T082559_R021_T36RUU_20250626T112545",
+    "collection": "sentinel-2-l2a",
+    "datetime": "2025-06-26T08:25:59.024000Z",
+    "orbit_state": "descending",
+    "relative_orbit": 21,
+    "cloud_cover": 0.449263,
+    "sha256": "f036c468b64c1983fabd53673bcfd539eb428183ab5ecb52dbe5577ef60b451d"
+  },
+  "s2_B08_2025": {
+    "scene": "S2B_MSIL2A_20250626T082559_R021_T36RUU_20250626T112545",
+    "collection": "sentinel-2-l2a",
+    "datetime": "2025-06-26T08:25:59.024000Z",
+    "orbit_state": "descending",
+    "relative_orbit": 21,
+    "cloud_cover": 0.449263,
+    "sha256": "32fec4d528f33694a37d6e70b168e4cb31b1b2f368c81f4dfd9ef0ce228cdb62"
+  },
+  "s2_B11_2025": {
+    "scene": "S2B_MSIL2A_20250626T082559_R021_T36RUU_20250626T112545",
+    "collection": "sentinel-2-l2a",
+    "datetime": "2025-06-26T08:25:59.024000Z",
+    "orbit_state": "descending",
+    "relative_orbit": 21,
+    "cloud_cover": 0.449263,
+    "sha256": "64b54b2a4272a51b37e3164e8d98e24bc59aadff93afac0bb652e77c676ee08c"
+  },
+  "s2_B12_2025": {
+    "scene": "S2B_MSIL2A_20250626T082559_R021_T36RUU_20250626T112545",
+    "collection": "sentinel-2-l2a",
+    "datetime": "2025-06-26T08:25:59.024000Z",
+    "orbit_state": "descending",
+    "relative_orbit": 21,
+    "cloud_cover": 0.449263,
+    "sha256": "fd6916d1bc1cca0795f8489be106bd43fd1de9b9892068ec9b4cf59ebe92aa53"
+  },
+  "s2_SCL_2025": {
+    "scene": "S2B_MSIL2A_20250626T082559_R021_T36RUU_20250626T112545",
+    "collection": "sentinel-2-l2a",
+    "datetime": "2025-06-26T08:25:59.024000Z",
+    "orbit_state": "descending",
+    "relative_orbit": 21,
+    "cloud_cover": 0.449263,
+    "sha256": "24779946e4e5c66802ba596b58ef20d05c0fe89b07f4c08c0169aa3337601344"
+  },
+  "ls_summer_lwir11_2025": {
+    "scene": "LC09_L2SP_176039_20250625_02_T1",
+    "collection": "landsat-c2-l2",
+    "datetime": "2025-06-25T08:23:32.558473Z",
+    "orbit_state": null,
+    "relative_orbit": null,
+    "cloud_cover": 4.47,
+    "sha256": "77e4a4ba753f87b8133ee7fbb864d2e07fab4a881d44ae9e38fd51a1ffed0c37"
+  },
+  "ls_summer_qa_pixel_2025": {
+    "scene": "LC09_L2SP_176039_20250625_02_T1",
+    "collection": "landsat-c2-l2",
+    "datetime": "2025-06-25T08:23:32.558473Z",
+    "orbit_state": null,
+    "relative_orbit": null,
+    "cloud_cover": 4.47,
+    "sha256": "d67f56552d0d5b98131d510800879a5951e9be054cd61351d9b69159564b732b"
+  },
+  "ls_winter_lwir11_2025": {
+    "scene": "LC09_L2SP_176039_20250217_02_T1",
+    "collection": "landsat-c2-l2",
+    "datetime": "2025-02-17T08:24:03.067122Z",
+    "orbit_state": null,
+    "relative_orbit": null,
+    "cloud_cover": 0.53,
+    "sha256": "b2e982f0d133579ed8ead0a755b0e6bac7c8b4b80bb68162ca7594d310872ef5"
+  },
+  "ls_winter_qa_pixel_2025": {
+    "scene": "LC09_L2SP_176039_20250217_02_T1",
+    "collection": "landsat-c2-l2",
+    "datetime": "2025-02-17T08:24:03.067122Z",
+    "orbit_state": null,
+    "relative_orbit": null,
+    "cloud_cover": 0.53,
+    "sha256": "d7ba91bb3c158a9ac05bdaa3afe40a030461bc4ab380c7416a0cdd6fbc9af78c"
+  }
+}
