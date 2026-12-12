@@ -1,3 +1,6 @@
+# Dependencies (Bun / JS tooling)
+node_modules/
+
 # Environment variables and secrets
 .env
 .env.*

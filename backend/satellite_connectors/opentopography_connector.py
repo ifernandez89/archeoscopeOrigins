@@ -41,19 +41,23 @@ class OpenTopographyConnector(SatelliteConnector):
         super().__init__(cache_enabled)
         self.name = "OpenTopography"
         
-        # Cargar API key desde BD encriptada o environment
+        # Cargar API key desde BD encriptada o .env
         if api_key:
             self.api_key = api_key
         else:
+            self.api_key = None
             try:
                 import sys
                 from pathlib import Path
                 sys.path.insert(0, str(Path(__file__).parent.parent))
                 from credentials_manager import CredentialsManager
                 creds_manager = CredentialsManager()
-                self.api_key = creds_manager.get_credential("opentopography", "api_key")
+                self.api_key = creds_manager.get_credential_or_env(
+                    "opentopography", "api_key", "OPENTOPOGRAPHY_API_KEY"
+                )
             except Exception as e:
                 logger.warning(f"⚠️ No se pudo cargar API key desde BD: {e}")
+            if not self.api_key:
                 self.api_key = os.getenv("OPENTOPOGRAPHY_API_KEY")
         
         if not self.api_key:

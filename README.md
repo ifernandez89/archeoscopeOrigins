@@ -1,19 +1,30 @@
 # ArcheoScope Origins
 
-Backend científico de teledetección satelital y análisis subsuperficial recuperado y rehabilitado como repositorio independiente (separado del proyecto 3D posterior `ArcheoScope`).
+Backend científico original de teledetección satelital y análisis subsuperficial de **ArcheoScope**, rehabilitado como repositorio independiente (separado del proyecto 3D posterior `ArcheoScope`).
 
-Incluye una API FastAPI, integraciones con proveedores satelitales (Earth Engine, NASA Earthdata, Copernicus, Planetary Computer, OpenTopography), procesamiento SAR/GPR, detección de vacíos subsuperficiales y generación de mapas de anomalías.
+Incluye una API FastAPI (36 endpoints), conectores satelitales en vivo (Microsoft Planetary Computer, OpenTopography, NASA Earthdata/AppEEARS, Copernicus Marine, Copernicus CDS/ERA5), tomografía inferencial territorial (TIMT), generación de mapas de anomalías y tooling de base de datos + CLI gestionado con **Bun**.
 
-> Esta recuperación es una base de trabajo para rehabilitación e investigación; no certifica la precisión científica de las inferencias ni confirma la existencia física de estructuras enterradas.
+> Esta recuperación es una base de trabajo para investigación y rehabilitación; las capas satelitales observan señales remotas indirectas y no confirman por sí solas la existencia física de estructuras enterradas.
 
 ## Estructura
 
-- `backend/`: API FastAPI, pipelines de análisis satelital/subsuperficial, conectores de datos, mapas de anomalías y pruebas unitarias.
-- `backend/README.md`: guía detallada de instalación, configuración, perfil ML opcional y alcance conocido.
+- `backend/`: API FastAPI, conectores satelitales, pipeline TIMT, generación de mapas de anomalías y pruebas unitarias (`unittest`).
+- `backend/README.md`: guía técnica detallada del backend Python, dependencias ML opcionales y alcance científico.
+- `prisma/`: esquema Prisma (`schema.prisma`) y script SQL idempotente (`init_archeoscopeorigins_bd.sql`) para la base de datos **`archeoscopeorigins_bd`**.
+- `scripts/`: scripts TypeScript ejecutados con **Bun**:
+  - `scripts/setup_db.ts`: crea e inicializa `archeoscopeorigins_bd` (Prisma + tablas TIMT/mediciones/credenciales).
+  - `scripts/scan_coords.ts`: CLI para disparar un escaneo de coordenadas contra `/api/scientific/analyze`.
+- `.env.example`: plantilla de configuración y credenciales (sin secretos).
 
-## Inicio rápido (Windows / PowerShell)
+## Requisitos
 
-Requiere Python 3.11 o superior. Desde la raíz del repositorio:
+- **Python 3.11+** (validado en Python 3.13)
+- **Bun 1.x** (validado en Bun 1.4.4)
+- **PostgreSQL 14–18** *(opcional para escanear coordenadas; requerido para persistir historial de escaneos y gestionar sitios/candidatos)*
+
+## Instalación y arranque (Windows / PowerShell)
+
+### 1. Entorno Python del backend
 
 ```powershell
 python -m venv .venv
@@ -21,24 +32,68 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
 ```
 
-Iniciar el servidor FastAPI en `http://127.0.0.1:8003` (documentación Swagger en `/docs`):
+### 2. Tooling Bun + Prisma
 
 ```powershell
+bun install
+bun run db:validate
+bun run db:generate
+```
+
+### 3. Variables de entorno (`.env`)
+
+Copiar `.env.example` a `.env` en la raíz del repositorio y completar tus claves locales (`.env` está ignorado por Git y nunca se versiona):
+
+- `DATABASE_URL="postgresql://postgres:TU_PASSWORD@localhost:5432/archeoscopeorigins_bd"`
+- `OPENTOPOGRAPHY_API_KEY`, `EARTHDATA_USERNAME`, `EARTHDATA_PASSWORD`, `COPERNICUS_MARINE_USERNAME`, `COPERNICUS_MARINE_PASSWORD`, `CDS_API_KEY`.
+- **Planetary Computer** (Sentinel-2, Sentinel-1 SAR, Landsat-9) funciona sin API key.
+
+> Todos los conectores consultan primero PostgreSQL (`api_credentials`) y hacen fallback automático a `.env` si la base de datos no está disponible o no tiene la clave cargada.
+
+### 4. Base de datos `archeoscopeorigins_bd` (opcional / persistencia)
+
+Con PostgreSQL corriendo y `DATABASE_URL` configurado en `.env`:
+
+```powershell
+bun run db:setup
+```
+
+Esto crea la base `archeoscopeorigins_bd` si no existe, aplica el esquema Prisma y ejecuta `prisma/init_archeoscopeorigins_bd.sql` (tablas TIMT, mediciones, candidatos, caché SAR, `api_credentials` y sitios ancla de referencia).
+
+### 5. Iniciar la API y escanear coordenadas
+
+Levantar el servidor FastAPI en `http://127.0.0.1:8003` (Swagger en `/docs`):
+
+```powershell
+bun run api:dev
+# o directamente:
 .\backend\start_backend.ps1
 ```
 
-## Pruebas locales
+Ejecutar un escaneo de coordenadas desde otra terminal con Bun:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m unittest discover -s backend\tests
+bun run scan -- --lat 29.9792 --lon 31.1342 --name "Giza Plateau" --delta 0.005
 ```
 
-## Configuración y credenciales
+## Pruebas y verificación
 
-- Las credenciales locales (como `DATABASE_URL` o claves de proveedores satelitales) deben colocarse en un archivo `.env` en la raíz del repositorio. `.env` está ignorado por Git y nunca se versiona.
-- La API puede iniciar en modo limitado sin PostgreSQL ni credenciales satelitales externas para pruebas básicas (`/`, `/status/detailed`, `/docs`).
-- Las dependencias opcionales de entrenamiento HRM/ML están separadas en `backend/requirements-ml.txt`.
+```powershell
+bun run api:check     # pip check en .venv
+bun run api:test      # unittest en backend/tests
+bun run db:validate   # validación del esquema Prisma
+```
+
+## Conectores satelitales verificados en vivo
+
+| Proveedor / Sensor | Estado | Notas |
+| --- | --- | --- |
+| Microsoft Planetary Computer (`Sentinel-2 L2A`) | Operativo | NDVI y bandas multiespectrales 10 m en vivo (sin API key) |
+| Microsoft Planetary Computer (`Sentinel-1 RTC SAR`) | Operativo | Backscatter VV/VH 10 m en vivo (sin API key) |
+| Microsoft Planetary Computer (`Landsat-9 C2 L2`) | Operativo | Banda térmica `lwir11` 30 m en vivo (sin API key) |
+| OpenTopography / SRTM (`SRTMGL1` 30 m) | Operativo | DEM GeoTIFF `HIGH_RES` vía `OPENTOPOGRAPHY_API_KEY` |
+| NASA Earthdata (`ICESat-2` / `NSIDC` / `VIIRS AppEEARS`) | Operativo | Autenticación usuario/clave desde `.env` o BD |
+| Copernicus CDS (`ERA5`) y Copernicus Marine | Configurados | Cargan `CDS_API_KEY` / credenciales desde `.env` o BD |
 
 ## Licencia
 

@@ -84,9 +84,12 @@ class RealDataIntegratorV2:
         # CRÍTICO: Inicializar credentials_manager si no se proporciona
         if credentials_manager is None:
             try:
-                from backend.credentials_manager import CredentialsManager
+                try:
+                    from credentials_manager import CredentialsManager
+                except ImportError:
+                    from backend.credentials_manager import CredentialsManager
                 self.credentials_manager = CredentialsManager()
-                logger.info("✅ CredentialsManager initialized from BD")
+                logger.info("✅ CredentialsManager initialized")
             except Exception as e:
                 logger.warning(f"⚠️ Could not initialize CredentialsManager: {e}")
                 self.credentials_manager = None
@@ -237,8 +240,9 @@ class RealDataIntegratorV2:
                 'sar_penetration_anomalies': ('planetary_computer', 'get_sar_data'),
                 'sar_structural_anomalies': ('planetary_computer', 'get_sar_data'),
                 
-                # Landsat (térmico)
+                # Landsat (térmico y NDVI multiespectral)
                 'landsat_thermal': ('planetary_computer', 'get_thermal_data'),
+                'landsat_ndvi': ('planetary_computer', 'get_multispectral_data'),
                 'thermal_anomalies': ('planetary_computer', 'get_thermal_data'),
                 
                 # ICESat-2 (elevación) - CON FILTROS ROBUSTOS

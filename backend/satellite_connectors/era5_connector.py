@@ -16,6 +16,7 @@ APLICACIONES ARQUEOLÓGICAS:
 - Análisis de accesibilidad estacional
 """
 
+import asyncio
 import cdsapi
 import numpy as np
 import logging
@@ -33,9 +34,26 @@ class ERA5Connector:
     def __init__(self):
         """Inicializar conector ERA5."""
         
-        # Inicializar cliente CDS (credenciales hasheadas en BD)
+        # Inicializar cliente CDS (desde ~/.cdsapirc o CDS_API_KEY en BD/.env)
         try:
-            self.cds_client = cdsapi.Client()
+            from pathlib import Path
+            cdsapirc = Path.home() / ".cdsapirc"
+            if cdsapirc.exists():
+                self.cds_client = cdsapi.Client(quiet=True)
+            else:
+                cds_key = None
+                try:
+                    import sys
+                    sys.path.insert(0, str(Path(__file__).parent.parent))
+                    from credentials_manager import CredentialsManager
+                    cds_key = CredentialsManager().get_credential_or_env("cds", "api_key", "CDS_API_KEY")
+                except Exception:
+                    cds_key = os.getenv("CDS_API_KEY")
+                if cds_key:
+                    cds_url = os.getenv("CDS_API_URL", "https://cds.climate.copernicus.eu/api")
+                    self.cds_client = cdsapi.Client(url=cds_url, key=cds_key, quiet=True)
+                else:
+                    raise FileNotFoundError(f"Missing {cdsapirc} and CDS_API_KEY not configured")
             logger.info("🌍 ERA5 CDS Client initialized")
         except Exception as e:
             logger.warning(f"⚠️ ERA5 CDS Client failed: {e}")

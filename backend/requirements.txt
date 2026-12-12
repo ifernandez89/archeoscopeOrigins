@@ -39,6 +39,7 @@ pyshp>=2.3,<3
 fiona>=1.10,<2
 rtree>=1.4,<2
 pystac-client>=0.8,<1
+planetary-computer>=1,<2
 stackstac>=0.5,<1
 earthaccess>=0.13,<1
 h5py>=3.13,<4

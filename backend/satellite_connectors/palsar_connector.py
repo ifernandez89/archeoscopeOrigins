@@ -42,19 +42,20 @@ class PALSARConnector:
             'interferometry': 'ALOS_PALSAR_INTERFEROMETRY'
         }
         
-        # Cargar credenciales Earthdata desde BD encriptada
+        # Cargar credenciales Earthdata desde BD encriptada con fallback a .env
+        import os
+        self.username = None
+        self.password = None
         try:
             import sys
             from pathlib import Path
             sys.path.insert(0, str(Path(__file__).parent.parent))
             from credentials_manager import CredentialsManager
             creds_manager = CredentialsManager()
-            self.username = creds_manager.get_credential("earthdata", "username")
-            self.password = creds_manager.get_credential("earthdata", "password")
+            self.username = creds_manager.get_credential_or_env("earthdata", "username", "EARTHDATA_USERNAME")
+            self.password = creds_manager.get_credential_or_env("earthdata", "password", "EARTHDATA_PASSWORD")
         except Exception as e:
             logger.warning(f"⚠️ No se pudieron cargar credenciales desde BD: {e}")
-            # Fallback a environment variables
-            import os
             self.username = os.getenv('EARTHDATA_USERNAME')
             self.password = os.getenv('EARTHDATA_PASSWORD')
         

@@ -53,12 +53,18 @@ class CopernicusMarineConnector:
     
     def __init__(self):
         """Inicializar conector Copernicus Marine."""
-        # Leer credenciales desde BD encriptada
-        from credentials_manager import CredentialsManager
-        cm = CredentialsManager()
-        
-        self.username = cm.get_credential("copernicus_marine", "username")
-        self.password = cm.get_credential("copernicus_marine", "password")
+        # Leer credenciales desde BD encriptada con fallback a .env
+        self.username = None
+        self.password = None
+        try:
+            from credentials_manager import CredentialsManager
+            cm = CredentialsManager()
+            self.username = cm.get_credential_or_env("copernicus_marine", "username", "COPERNICUS_MARINE_USERNAME")
+            self.password = cm.get_credential_or_env("copernicus_marine", "password", "COPERNICUS_MARINE_PASSWORD")
+        except Exception as e:
+            logger.warning(f"Error cargando credenciales Copernicus Marine desde BD: {e}")
+            self.username = os.getenv("COPERNICUS_MARINE_USERNAME")
+            self.password = os.getenv("COPERNICUS_MARINE_PASSWORD")
         
         # Timeouts optimizados para velocidad
         self.timeout = float(os.getenv("SATELLITE_API_TIMEOUT", "5"))

@@ -48,25 +48,31 @@ class SRTMConnector:
         self.earthdata_username = None
         self.earthdata_password = None
         
-        # Cargar credenciales de BD si está disponible
+        # Cargar credenciales de BD con fallback a .env
         if self.credentials_manager:
             try:
-                # OpenTopography
-                self.opentopography_key = self.credentials_manager.get_credential('opentopography', 'api_key')
-                
-                # Earthdata
-                self.earthdata_username = self.credentials_manager.get_credential('earthdata', 'username')
-                self.earthdata_password = self.credentials_manager.get_credential('earthdata', 'password')
-                
-                logger.info("🏔️ SRTM DEM Connector initialized with BD credentials")
-                if self.opentopography_key:
-                    logger.info("   ✅ OpenTopography API key loaded from BD")
-                if self.earthdata_username:
-                    logger.info("   ✅ Earthdata credentials loaded from BD")
+                if hasattr(self.credentials_manager, 'get_credential_or_env'):
+                    self.opentopography_key = self.credentials_manager.get_credential_or_env('opentopography', 'api_key', 'OPENTOPOGRAPHY_API_KEY')
+                    self.earthdata_username = self.credentials_manager.get_credential_or_env('earthdata', 'username', 'EARTHDATA_USERNAME')
+                    self.earthdata_password = self.credentials_manager.get_credential_or_env('earthdata', 'password', 'EARTHDATA_PASSWORD')
+                else:
+                    self.opentopography_key = self.credentials_manager.get_credential('opentopography', 'api_key')
+                    self.earthdata_username = self.credentials_manager.get_credential('earthdata', 'username')
+                    self.earthdata_password = self.credentials_manager.get_credential('earthdata', 'password')
             except Exception as e:
                 logger.warning(f"   ⚠️ Could not load credentials from BD: {e}")
-        else:
-            logger.warning("🏔️ SRTM DEM Connector initialized WITHOUT credentials manager")
+
+        if not self.opentopography_key:
+            self.opentopography_key = os.getenv('OPENTOPOGRAPHY_API_KEY')
+        if not self.earthdata_username:
+            self.earthdata_username = os.getenv('EARTHDATA_USERNAME')
+        if not self.earthdata_password:
+            self.earthdata_password = os.getenv('EARTHDATA_PASSWORD')
+
+        if self.opentopography_key:
+            logger.info("   ✅ OpenTopography API key configured for SRTM")
+        if self.earthdata_username:
+            logger.info("   ✅ Earthdata credentials configured for SRTM")
         
         logger.info("🏔️ SRTM DEM Connector initialized")
     
@@ -162,7 +168,7 @@ class SRTMConnector:
             
             logger.info("   Usando OpenTopographyConnector existente...")
             
-            ot_connector = OpenTopographyConnector()
+            ot_connector = OpenTopographyConnector(api_key=self.opentopography_key)
             if not ot_connector.available:
                 logger.warning("   OpenTopographyConnector no disponible")
                 return None
@@ -172,24 +178,38 @@ class SRTMConnector:
                 lat_min, lat_max, lon_min, lon_max
             )
             
-            if result and hasattr(result, 'indices'):
-                indices = result.indices
-                
-                return {
-                    'value': indices.get('elevation_mean'),
-                    'elevation_stats': {
-                        'mean_elevation': indices.get('elevation_mean'),
-                        'min_elevation': indices.get('elevation_min'),
-                        'max_elevation': indices.get('elevation_max'),
-                        'std_elevation': indices.get('elevation_std', 0),
-                        'elevation_range': indices.get('elevation_range', 0)
-                    },
-                    'unit': 'meters',
-                    'source': 'OpenTopography',
-                    'dem_status': 'HIGH_RES',  # Flag explícito
-                    'quality': 'high',
-                    'resolution_m': 30
-                }
+            if result:
+                indices = None
+                if hasattr(result, 'quality_flags') and isinstance(result.quality_flags, dict) and result.quality_flags:
+                    indices = result.quality_flags
+                elif hasattr(result, 'metadata') and isinstance(result.metadata, dict):
+                    indices = result.metadata
+                elif hasattr(result, 'indices') and isinstance(result.indices, dict):
+                    indices = result.indices
+                elif isinstance(result, dict):
+                    indices = result
+
+                if indices and indices.get('elevation_mean') is not None:
+                    elev_min = indices.get('elevation_min')
+                    elev_max = indices.get('elevation_max')
+                    elev_range = indices.get('elevation_range')
+                    if elev_range is None and elev_min is not None and elev_max is not None:
+                        elev_range = elev_max - elev_min
+                    return {
+                        'value': indices.get('elevation_mean'),
+                        'elevation_stats': {
+                            'mean_elevation': indices.get('elevation_mean'),
+                            'min_elevation': elev_min,
+                            'max_elevation': elev_max,
+                            'std_elevation': indices.get('elevation_std', 0),
+                            'elevation_range': elev_range or 0
+                        },
+                        'unit': 'meters',
+                        'source': 'OpenTopography',
+                        'dem_status': 'HIGH_RES',  # Flag explícito
+                        'quality': 'high',
+                        'resolution_m': indices.get('resolution_m', 30)
+                    }
             
             logger.warning("   OpenTopographyConnector devolvió None")
             return None

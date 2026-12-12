@@ -1,0 +1,25 @@
+{
+  "name": "archeoscope-origins",
+  "version": "1.0.0",
+  "description": "ArcheoScope Origins - Satellite Remote Sensing & Subsurface Analysis Backend + Database Tooling (Bun + Python)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:validate": "bunx prisma validate",
+    "db:generate": "bunx prisma generate",
+    "db:push": "bunx prisma db push",
+    "db:setup": "bun run scripts/setup_db.ts",
+    "api:dev": "powershell -ExecutionPolicy Bypass -File backend/start_backend.ps1",
+    "api:check": ".venv/Scripts/python.exe -m pip check",
+    "api:test": ".venv/Scripts/python.exe -m unittest discover -s backend/tests -v",
+    "scan": "bun run scripts/scan_coords.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.0",
+    "prisma": "^6.19.0"
+  }
+}

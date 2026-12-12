@@ -54,29 +54,31 @@ class NSIDCConnector:
     
     def __init__(self):
         """Inicializar conector NSIDC."""
-        # Cargar credenciales desde BD
+        # Cargar credenciales desde BD con fallback a .env
+        self.username = None
+        self.password = None
         try:
             sys.path.insert(0, str(Path(__file__).parent.parent))
             from credentials_manager import CredentialsManager
             
             creds_manager = CredentialsManager()
-            self.username = creds_manager.get_credential("earthdata", "username")
-            self.password = creds_manager.get_credential("earthdata", "password")
+            self.username = creds_manager.get_credential_or_env("earthdata", "username", "EARTHDATA_USERNAME")
+            self.password = creds_manager.get_credential_or_env("earthdata", "password", "EARTHDATA_PASSWORD")
         except Exception as e:
             logger.warning(f"Error cargando credenciales desde BD: {e}")
-            self.username = None
-            self.password = None
+            self.username = os.getenv("EARTHDATA_USERNAME")
+            self.password = os.getenv("EARTHDATA_PASSWORD")
         
         # Timeouts optimizados para velocidad
         self.timeout = float(os.getenv("SATELLITE_API_TIMEOUT", "5"))
         self.connect_timeout = float(os.getenv("SATELLITE_API_CONNECT_TIMEOUT", "3"))
         
         if not self.username or not self.password:
-            logger.warning("NSIDC: Credenciales Earthdata no configuradas en BD")
+            logger.warning("NSIDC: Credenciales Earthdata no configuradas en BD ni .env")
             self.available = False
         else:
             self.available = True
-            logger.info("NSIDC Connector inicializado desde BD")
+            logger.info("NSIDC Connector inicializado")
         
         # URLs base
         self.base_url = "https://n5eil01u.ecs.nsidc.org"

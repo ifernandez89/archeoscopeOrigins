@@ -383,6 +383,10 @@ class DataSourceTransparency:
         
         return str(record)
     
+    def get_all_sources(self) -> Dict[str, Any]:
+        """Return all registered public data sources for the /data-sources endpoint."""
+        return self.get_data_source_summary()
+
     def get_data_source_summary(self) -> Dict[str, Any]:
         """Get summary of available data sources"""
         return {

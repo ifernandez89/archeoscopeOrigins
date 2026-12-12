@@ -15,6 +15,7 @@ APLICACIONES ARQUEOLÓGICAS:
 - Detección de actividad humana (fuegos)
 """
 
+import os
 import requests
 import numpy as np
 import logging
@@ -38,7 +39,9 @@ class VIIRSConnector:
             'fire': 'VNP14A1.002'       # Thermal Anomalies/Fire Daily
         }
         
-        # CRÍTICO: Leer credenciales desde BD encriptada
+        # Leer credenciales desde BD encriptada con fallback a .env
+        self.username = None
+        self.password = None
         try:
             import sys
             from pathlib import Path
@@ -46,18 +49,19 @@ class VIIRSConnector:
             from credentials_manager import CredentialsManager
             
             cm = CredentialsManager()
-            self.username = cm.get_credential("earthdata", "username")
-            self.password = cm.get_credential("earthdata", "password")
-            
-            if self.username and self.password:
-                self.available = True
-                logger.info("✅ VIIRS Connector initialized (NASA Earthdata desde BD)")
-            else:
-                self.available = False
-                logger.warning("⚠️ VIIRS: Credenciales Earthdata no encontradas en BD")
+            self.username = cm.get_credential_or_env("earthdata", "username", "EARTHDATA_USERNAME")
+            self.password = cm.get_credential_or_env("earthdata", "password", "EARTHDATA_PASSWORD")
         except Exception as e:
+            logger.warning(f"⚠️ VIIRS: Error obteniendo credenciales desde BD: {e}")
+            self.username = os.getenv("EARTHDATA_USERNAME")
+            self.password = os.getenv("EARTHDATA_PASSWORD")
+
+        if self.username and self.password:
+            self.available = True
+            logger.info("✅ VIIRS Connector initialized (NASA Earthdata)")
+        else:
             self.available = False
-            logger.warning(f"⚠️ VIIRS: Error obteniendo credenciales: {e}")
+            logger.warning("⚠️ VIIRS: Credenciales Earthdata no encontradas en BD ni .env")
     
     async def _get_token(self, client: httpx.AsyncClient) -> Optional[str]:
         """Obtener token de portador (Bearer) de AppEEARS."""

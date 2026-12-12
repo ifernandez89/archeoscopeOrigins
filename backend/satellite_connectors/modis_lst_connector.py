@@ -56,15 +56,19 @@ class MODISLSTConnector:
     def __init__(self):
         """Inicializar conector MODIS LST."""
         
-        # Cargar credenciales desde BD encriptada
+        # Cargar credenciales desde BD encriptada con fallback a .env
+        self.username = None
+        self.password = None
         try:
-            from backend.credentials_manager import CredentialsManager
+            try:
+                from credentials_manager import CredentialsManager
+            except ImportError:
+                from backend.credentials_manager import CredentialsManager
             creds_manager = CredentialsManager()
-            self.username = creds_manager.get_credential("earthdata", "username")
-            self.password = creds_manager.get_credential("earthdata", "password")
+            self.username = creds_manager.get_credential_or_env("earthdata", "username", "EARTHDATA_USERNAME")
+            self.password = creds_manager.get_credential_or_env("earthdata", "password", "EARTHDATA_PASSWORD")
         except Exception as e:
             logger.warning(f"⚠️ No se pudieron cargar credenciales desde BD: {e}")
-            # Fallback a environment variables
             self.username = os.getenv("EARTHDATA_USERNAME")
             self.password = os.getenv("EARTHDATA_PASSWORD")
         

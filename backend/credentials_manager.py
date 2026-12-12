@@ -13,7 +13,8 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.backends import default_backend
 import base64
 import time
-from typing import Optional, Dict
+from typing import Optional, Dict, Tuple
+from pathlib import Path
 from dotenv import load_dotenv
 
 # Intentar import relativo, si falla usar import absoluto
@@ -22,9 +23,22 @@ try:
 except ImportError:
     from logger import info, error
 
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 load_dotenv()
 
 _DATABASE_RETRY_AFTER: Dict[str, float] = {}
+
+ENV_FALLBACK_MAP: Dict[Tuple[str, str], str] = {
+    ("opentopography", "api_key"): "OPENTOPOGRAPHY_API_KEY",
+    ("earthdata", "username"): "EARTHDATA_USERNAME",
+    ("earthdata", "password"): "EARTHDATA_PASSWORD",
+    ("earthdata", "token"): "EARTHDATA_TOKEN",
+    ("copernicus_marine", "username"): "COPERNICUS_MARINE_USERNAME",
+    ("copernicus_marine", "password"): "COPERNICUS_MARINE_PASSWORD",
+    ("cds", "api_key"): "CDS_API_KEY",
+    ("era5", "api_key"): "CDS_API_KEY",
+    ("openrouter", "api_key"): "OPENROUTER_API_KEY",
+}
 
 
 class CredentialsManager:
@@ -203,6 +217,23 @@ class CredentialsManager:
         except Exception as e:
             error(f"[ERROR] Obteniendo credencial {service_name}.{credential_key}: {e}")
             return None
+
+    def get_credential_or_env(
+        self,
+        service_name: str,
+        credential_key: str,
+        env_var: Optional[str] = None,
+    ) -> Optional[str]:
+        """Obtener credencial desde BD con fallback limpio a variables de entorno (.env)."""
+        value = self.get_credential(service_name, credential_key)
+        if value:
+            return value
+        target_env = env_var or ENV_FALLBACK_MAP.get((service_name, credential_key))
+        if target_env:
+            env_value = os.getenv(target_env)
+            if env_value:
+                return env_value.strip()
+        return None
     
     def get_all_credentials(self, service_name: str) -> Dict[str, str]:
         """

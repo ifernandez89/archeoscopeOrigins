@@ -46,7 +46,7 @@ class ICESat2Connector(SatelliteConnector):
             self.available = False
         else:
             self.available = True
-            # Autenticar con NASA Earthdata usando credenciales de BD
+            # Autenticar con NASA Earthdata usando credenciales de BD o .env
             try:
                 import sys
                 from pathlib import Path
@@ -55,24 +55,42 @@ class ICESat2Connector(SatelliteConnector):
                 
                 creds_manager = CredentialsManager()
                 
-                # Obtener credenciales desde BD
-                username = creds_manager.get_credential("earthdata", "username")
-                password = creds_manager.get_credential("earthdata", "password")
+                username = creds_manager.get_credential_or_env(
+                    "earthdata", "username", "EARTHDATA_USERNAME"
+                )
+                password = creds_manager.get_credential_or_env(
+                    "earthdata", "password", "EARTHDATA_PASSWORD"
+                )
+                token = creds_manager.get_credential_or_env(
+                    "earthdata", "token", "EARTHDATA_TOKEN"
+                )
                 
                 if username and password:
-                    # Configurar variables de entorno para earthaccess
-                    os.environ['EARTHDATA_USERNAME'] = username
-                    os.environ['EARTHDATA_PASSWORD'] = password
-                    
-                    earthaccess.login(strategy="environment")
-                    logger.info("ICESat-2 connector initialized (NASA Earthdata desde BD)")
+                    os.environ["EARTHDATA_USERNAME"] = username
+                    os.environ["EARTHDATA_PASSWORD"] = password
+                    # Evitar que un EARTHDATA_TOKEN JWT vencido en .env sobreescriba login usuario/clave
+                    os.environ.pop("EARTHDATA_TOKEN", None)
+                    auth = earthaccess.login(strategy="environment")
+                    if getattr(auth, "authenticated", False):
+                        logger.info("ICESat-2 connector initialized (NASA Earthdata)")
+                    else:
+                        logger.warning("ICESat-2: Earthdata login no autenticado")
+                        self.available = False
+                elif token:
+                    os.environ["EARTHDATA_TOKEN"] = token
+                    auth = earthaccess.login(strategy="environment")
+                    if getattr(auth, "authenticated", False):
+                        logger.info("ICESat-2 connector initialized (NASA Earthdata token)")
+                    else:
+                        logger.warning("ICESat-2: Earthdata token no autenticado")
+                        self.available = False
                 else:
-                    logger.warning("Credenciales Earthdata no encontradas en BD")
+                    logger.warning("Credenciales Earthdata no encontradas en BD ni .env")
                     self.available = False
                     
             except Exception as e:
                 logger.warning(f"ICESat-2 authentication failed: {e}")
-                logger.info("Configura credenciales con: python backend/credentials_manager.py")
+                logger.info("Configura EARTHDATA_USERNAME/EARTHDATA_PASSWORD en .env o BD")
                 self.available = False
     
     async def get_elevation_data(

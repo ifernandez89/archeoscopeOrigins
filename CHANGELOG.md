@@ -5,6 +5,37 @@ All notable changes to ArcheoScope Origins will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-12
+
+### Added
+
+- Tooling con **Bun** en `package.json` (`db:validate`, `db:generate`, `db:push`, `db:setup`, `api:dev`, `api:check`, `api:test`, `scan`).
+- Esquema de base de datos para **`archeoscopeorigins_bd`**: `prisma/schema.prisma` (recuperado y validado con Prisma 6), script SQL idempotente `prisma/init_archeoscopeorigins_bd.sql` (tablas TIMT, `measurements`, `instrument_measurements`, `archaeological_candidates`, `known_archaeological_sites`, `api_credentials`, `sar_cache` y vistas) y bootstrap automatizado en `scripts/setup_db.ts`.
+- CLI de escaneo de coordenadas en Bun (`scripts/scan_coords.ts`) para consultar `POST /api/scientific/analyze`.
+- Plantilla segura `.env.example` orientada a `archeoscopeorigins_bd`.
+- Dependencia `planetary-computer>=1,<2` en `backend/requirements.txt` (habilita Sentinel-2 L2A, Sentinel-1 RTC SAR y Landsat-9 en vivo).
+- Método `CredentialsManager.get_credential_or_env()` con mapeo de fallback limpio a variables de entorno sin romper el comportamiento BD-only de `get_credential()`.
+- Suite de pruebas `backend/tests/test_origins_readiness.py` (fallback `.env` en conectores, parser `HIGH_RES` de `SRTM`/`OpenTopography` y `/data-sources`).
+
+### Fixed
+
+- Corregido el fallback a `.env` en `opentopography_connector.py`, `icesat2_connector.py`, `nsidc_connector.py`, `viirs_connector.py`, `modis_lst_connector.py`, `copernicus_marine_connector.py`, `palsar_connector.py`, `srtm_connector.py` y `era5_connector.py` (incluyendo soporte de `CDS_API_KEY` sin exigir `~/.cdsapirc`).
+- Corregidos los imports `from backend.credentials_manager` en `modis_lst_connector.py` y `real_data_integrator_v2.py` que fallaban al ejecutar con `--app-dir backend`.
+- Corregida la carga explícita de `.env` desde la raíz del repositorio en `backend/api/main.py` y `backend/credentials_manager.py`.
+- Corregido `srtm_connector.py`: ahora extrae las estadísticas de elevación desde `InstrumentMeasurement.quality_flags` de `OpenTopographyConnector`, obteniendo DEM 30 m `HIGH_RES` real en lugar de caer al fallback sintético de 250 m.
+- Corregido `icesat2_connector.py`: cuando hay `EARTHDATA_USERNAME`/`EARTHDATA_PASSWORD`, limpia un `EARTHDATA_TOKEN` vencido antes de autenticar con `earthaccess`.
+- Corregido `era5_connector.py`: agregado `import asyncio` faltante.
+- Corregido `real_data_integrator_v2.py`: agregado mapeo faltante de `landsat_ndvi`.
+- Corregido `GET /data-sources` (HTTP 500) agregando `DataSourceTransparency.get_all_sources()` en `backend/validation/data_source_transparency.py`.
+
+### Validation
+
+- `bun run api:check` (`pip check`): sin conflictos de dependencias.
+- `bun run api:test`: 6/6 pruebas unitarias en verde.
+- `bun run db:validate` y `bun run db:generate`: esquema Prisma válido y cliente generado con Bun 1.4.4.
+- Endpoints `/`, `/status`, `/status/detailed`, `/data-sources`, `/docs` y `/test-analyze`: HTTP 200.
+- Escaneo real en vivo (`POST /api/scientific/analyze`) sobre Giza (`29.9742..29.9842, 31.1292..31.1392`): HTTP 200 con datos satelitales reales de Sentinel-2 L2A (`NDVI=0.095`), Sentinel-1 RTC SAR (`VV=-11.43 dB`), Landsat-9 térmico (`lwir11`), OpenTopography SRTMGL1 30 m (`50,79 m` media, `12–125 m`, `HIGH_RES`), autenticación Earthdata/AppEEARS activa y generación del mapa multifuente (`sar`, `thermal`, `slope`).
+
 ## [1.0.0] - 2026-12-12
 
 ### Added
