@@ -1,0 +1,8 @@
+# Optional HRM/ML experimentation. Install only when running those features.
+# TensorFlow 2.15 in the historical requirements has no native Windows wheel;
+# use WSL/Linux if a TensorFlow-dependent experiment specifically requires it.
+torch>=2.6,<3
+torchvision>=0.21,<1
+wandb>=0.19,<1
+hydra-core>=1.3,<2
+omegaconf>=2.3,<3
