@@ -1,0 +1,48 @@
+{
+  "simulations": 10000,
+  "seed": 88401,
+  "mean": 1.5871,
+  "at_least_one": 0.8024,
+  "quantiles": [
+    0.0,
+    1.0,
+    4.0
+  ],
+  "histogram": [
+    1976,
+    3263,
+    2637,
+    1401,
+    527,
+    160,
+    30,
+    5,
+    1
+  ],
+  "regions": {
+    "clare": {
+      "mean_hits": 0.1571,
+      "eligible_records": 8,
+      "usable_B11_centers": {
+        "2024": 9822,
+        "2025": 9835
+      }
+    },
+    "roscommon": {
+      "mean_hits": 0.7517,
+      "eligible_records": 20,
+      "usable_B11_centers": {
+        "2024": 5714,
+        "2025": 9829
+      }
+    },
+    "tipperary": {
+      "mean_hits": 0.6783,
+      "eligible_records": 37,
+      "usable_B11_centers": {
+        "2024": 10000,
+        "2025": 10000
+      }
+    }
+  }
+}

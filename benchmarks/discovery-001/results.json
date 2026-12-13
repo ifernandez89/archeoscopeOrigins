@@ -1,0 +1,119 @@
+{
+  "regions": {
+    "clare": {
+      "references": 8,
+      "reference_sha256": "6e3d1471060702c2e0eac7db407c98ec38a43045caaebca5310c9475e0a090f8",
+      "coverage": 0.9816,
+      "methods": {
+        "fusion": {
+          "hits": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "per_km2": 0.0,
+          "unmatched_context": {
+            "other": 20
+          }
+        },
+        "terrain": {
+          "hits": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "per_km2": 0.0,
+          "unmatched_context": {
+            "other": 20
+          }
+        },
+        "random": {
+          "hits": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "per_km2": 0.0,
+          "unmatched_context": {
+            "other": 20
+          }
+        }
+      }
+    },
+    "roscommon": {
+      "references": 66,
+      "reference_sha256": "ac625a9ff6782718aa7e16a3263feb962a9674f0b9c8676cb62406bc1b7f29f6",
+      "coverage": 0.5711,
+      "methods": {
+        "fusion": {
+          "hits": 1,
+          "precision": 0.05,
+          "recall": 0.015151515151515152,
+          "per_km2": 0.04,
+          "unmatched_context": {
+            "other": 19
+          }
+        },
+        "terrain": {
+          "hits": 1,
+          "precision": 0.05,
+          "recall": 0.015151515151515152,
+          "per_km2": 0.04,
+          "unmatched_context": {
+            "other": 19
+          }
+        },
+        "random": {
+          "hits": 1,
+          "precision": 0.05,
+          "recall": 0.015151515151515152,
+          "per_km2": 0.04,
+          "unmatched_context": {
+            "other": 19
+          }
+        }
+      }
+    },
+    "tipperary": {
+      "references": 37,
+      "reference_sha256": "3c9faa399febd539d99d06e69bbf7965974d66b695b4f66a9ad83068b93ffa8f",
+      "coverage": 1.0,
+      "methods": {
+        "fusion": {
+          "hits": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "per_km2": 0.0,
+          "unmatched_context": {
+            "other": 19,
+            "built": 1
+          }
+        },
+        "terrain": {
+          "hits": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "per_km2": 0.0,
+          "unmatched_context": {
+            "other": 20
+          }
+        },
+        "random": {
+          "hits": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "per_km2": 0.0,
+          "unmatched_context": {
+            "other": 20
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "hits": {
+      "fusion": 1,
+      "terrain": 1,
+      "random": 1
+    },
+    "records": 111,
+    "wins": 0,
+    "status": "incomplete",
+    "photo_included": false,
+    "modern_false_positives_verified": false
+  }
+}

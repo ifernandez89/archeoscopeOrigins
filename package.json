@@ -18,7 +18,15 @@
     "benchmark:giza:v4": ".venv/Scripts/python.exe scripts/giza_004.py",
     "benchmark:validation": ".venv/Scripts/python.exe scripts/validation_001.py",
     "benchmark:validation:v2": ".venv/Scripts/python.exe scripts/validation_002.py",
-    "benchmark:pilot": ".venv/Scripts/python.exe scripts/pilot_exploratory.py"
+    "benchmark:pilot": ".venv/Scripts/python.exe scripts/pilot_exploratory.py",
+    "benchmark:validation:v3": ".venv/Scripts/python.exe scripts/validation_003.py",
+    "benchmark:karahan": ".venv/Scripts/python.exe scripts/karahan_audit.py",
+    "discovery:acquire": ".venv/Scripts/python.exe scripts/discovery_acquire.py",
+    "discovery:freeze": ".venv/Scripts/python.exe scripts/discovery_freeze.py",
+    "discovery:evaluate": ".venv/Scripts/python.exe scripts/discovery_evaluate.py",
+    "discovery:review": ".venv/Scripts/python.exe scripts/discovery_review.py",
+    "discovery:null": ".venv/Scripts/python.exe scripts/discovery_null.py",
+    "retrospective": ".venv/Scripts/python.exe scripts/retrospective.py"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",

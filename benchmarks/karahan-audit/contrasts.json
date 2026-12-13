@@ -1,0 +1,218 @@
+[
+  {
+    "year": 2017,
+    "scene": "S2B_MSIL2A_20170831T080559_R078_T37SEB_20210201T161237",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "61158aefcbe2e686666ad1f8026c6325c4e11a2544c650f29f1eabda858f0321",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -367.0,
+    "control_median": 12.0,
+    "absolute_percentile": 97.5
+  },
+  {
+    "year": 2017,
+    "scene": "S2B_MSIL2A_20170821T080959_R078_T37SEB_20201019T223639",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "6db4dca8f97b3b913f12547c68877ccafdc815d163fb640890635dd9901efe30",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -332.0,
+    "control_median": 30.5,
+    "absolute_percentile": 95.0
+  },
+  {
+    "year": 2018,
+    "scene": "S2B_MSIL2A_20180816T080559_R078_T37SEB_20201011T023941",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "6c980e7ddaddd054213ebf53da845813d9e3f44f3e3dd36751fc81539a153ab5",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -158.0,
+    "control_median": 17.0,
+    "absolute_percentile": 65.0
+  },
+  {
+    "year": 2018,
+    "scene": "S2B_MSIL2A_20180826T080559_R078_T37SEB_20201027T042625",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "9411c46fb70d24b64cb992fa756c96edc316a2f9982a3476d59463b46cb57229",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -179.0,
+    "control_median": 1.0,
+    "absolute_percentile": 77.5
+  },
+  {
+    "year": 2019,
+    "scene": "S2B_MSIL2A_20190801T080619_R078_T37SEB_20201004T191538",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "7e0ac773175eccd8d93ce47967fc39e2601952182c79edb9dbdd696d3541d169",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": 465.0,
+    "control_median": -8.0,
+    "absolute_percentile": 100.0
+  },
+  {
+    "year": 2019,
+    "scene": "S2B_MSIL2A_20190831T080609_R078_T37SEB_20201005T072511",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "b1d69aafb63e3d0b8c7c44af1e0bc42d1f3fc9f7cc7c239b161a11c2c4de2d3f",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": 384.0,
+    "control_median": 9.0,
+    "absolute_percentile": 97.5
+  },
+  {
+    "year": 2020,
+    "scene": "S2B_MSIL2A_20200716T080609_R078_T37SEB_20200816T092802",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "695d492a4a1d7412116f7f7bb09b0c34782dc5574e27865ba1812cfeedf64bf1",
+      "SCL": "075c453afc8c85a45130b3c3dcc7830e3818289f16db9d997e37f67a32156cda"
+    },
+    "delta_dn": 18.0,
+    "control_median": 33.5,
+    "absolute_percentile": 12.5
+  },
+  {
+    "year": 2020,
+    "scene": "S2B_MSIL2A_20200815T080609_R078_T37SEB_20200818T111054",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "5753858a8997df49454215169dd48ac854081a5091b73b3f09a1e09dd7c7f4d5",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -37.0,
+    "control_median": 19.0,
+    "absolute_percentile": 30.0
+  },
+  {
+    "year": 2021,
+    "scene": "S2B_MSIL2A_20210830T080609_R078_T37SEB_20210830T162337",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "99be553b689fc0ec9577a2283f17b40de36b2abde5ec7be799fe4c684b5473a8",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -55.0,
+    "control_median": -2.0,
+    "absolute_percentile": 22.5
+  },
+  {
+    "year": 2021,
+    "scene": "S2A_MSIL2A_20210726T080611_R078_T37SEB_20210726T224817",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "952b29d517f40e59bb4a8cc2d029075acb9cb99d339cc7a6d068aa554cb5d673",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -92.0,
+    "control_median": 3.0,
+    "absolute_percentile": 55.0
+  },
+  {
+    "year": 2022,
+    "scene": "S2A_MSIL2A_20220721T080621_R078_T37SEB_20220723T160950",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "8795b204a2f072d2cf71f136827049b39ca0068ffe2d5278d9d50cb5c95483c6",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": 6.0,
+    "control_median": -0.5,
+    "absolute_percentile": 5.0
+  },
+  {
+    "year": 2022,
+    "scene": "S2B_MSIL2A_20220716T080609_R078_T37SEB_20240717T182422",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "19a7be599bdb4b9634aa27a63beec67447a8cbc3898e88b1be7cb3dc5fbb22eb",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": 27.0,
+    "control_median": 24.5,
+    "absolute_percentile": 12.5
+  },
+  {
+    "year": 2023,
+    "scene": "S2A_MSIL2A_20230825T080611_R078_T37SEB_20241015T091840",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "dc021822141593ec052d3972839746366709754598e2bab43231382543a663cc",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -554.0,
+    "control_median": 15.5,
+    "absolute_percentile": 97.5
+  },
+  {
+    "year": 2023,
+    "scene": "S2B_MSIL2A_20230721T080609_R078_T37SEB_20230721T142904",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "a0a3202b4e6af4d0982be7feb8934da8e1ac962d854b89359f9f5d0a52133950",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -548.0,
+    "control_median": 9.0,
+    "absolute_percentile": 100.0
+  },
+  {
+    "year": 2024,
+    "scene": "S2B_MSIL2A_20240824T080609_R078_T37SEB_20240824T111913",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "b36dc5b93a0abbf9ec13df4c8a6c7d807a55a363fe8496c49694ab1ff9d0a724",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -508.0,
+    "control_median": 16.0,
+    "absolute_percentile": 100.0
+  },
+  {
+    "year": 2024,
+    "scene": "S2A_MSIL2A_20240730T080611_R078_T37SEB_20240730T121549",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "0332e649f85ddd976a2abf3e82cb9f5b7818056ca0b673fa018a9e26479d9771",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -409.0,
+    "control_median": 26.5,
+    "absolute_percentile": 97.5
+  },
+  {
+    "year": 2025,
+    "scene": "S2A_MSIL2A_20250826T081641_R078_T37SEB_20250826T101414",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "f4060e4f8cef0b5860effcd636310c5d470b9962f70ac1b71ece81357b1531aa",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -39.0,
+    "control_median": 15.5,
+    "absolute_percentile": 22.5
+  },
+  {
+    "year": 2025,
+    "scene": "S2B_MSIL2A_20250819T080609_R078_T37SEB_20250819T103130",
+    "valid_controls": 40,
+    "sha256": {
+      "B11": "60674b48b51cc5c1b3ab7c5ef84b0f43dc9c24af05c308a02c122038dde6956a",
+      "SCL": "42d35a8732f79560fb533696916df4537f8549ff89fa0d38f9763f0a820c4b8b"
+    },
+    "delta_dn": -51.0,
+    "control_median": 19.5,
+    "absolute_percentile": 30.0
+  }
+]

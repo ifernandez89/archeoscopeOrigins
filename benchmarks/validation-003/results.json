@@ -1,0 +1,1028 @@
+{
+  "full": {
+    "M0": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.5,
+          "hits": [
+            0.5,
+            1.0,
+            1.5
+          ]
+        },
+        "giza_plateau": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.5,
+          "hits": [
+            0.5,
+            1.0,
+            1.5
+          ]
+        },
+        "palmyra_syria": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.5,
+          "hits": [
+            0.5,
+            1.0,
+            1.5
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.5,
+          "hits": [
+            0.5,
+            1.0,
+            1.5
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.5,
+          "hits": [
+            0.5,
+            1.0,
+            1.5
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.5,
+          "hits": [
+            0.5,
+            1.0,
+            1.5
+          ]
+        }
+      },
+      "macro_auc": 0.5,
+      "hits": [
+        3.0,
+        6.0,
+        9.0
+      ]
+    },
+    "M1": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.36,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "giza_plateau": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.8,
+          "hits": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "palmyra_syria": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.92,
+          "hits": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.76,
+          "hits": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.68,
+          "hits": [
+            0.0,
+            1.0,
+            2.0
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.64,
+          "hits": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        }
+      },
+      "macro_auc": 0.6933333333333334,
+      "hits": [
+        5.0,
+        9.0,
+        14.0
+      ]
+    },
+    "M2": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.3,
+          "hits": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "giza_plateau": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.82,
+          "hits": [
+            0.5,
+            1.0,
+            2.0
+          ]
+        },
+        "palmyra_syria": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.56,
+          "hits": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.68,
+          "hits": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.62,
+          "hits": [
+            1.0,
+            1.5,
+            2.0
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.36,
+          "hits": [
+            1.0,
+            1.0,
+            1.3333333333333333
+          ]
+        }
+      },
+      "macro_auc": 0.5566666666666666,
+      "hits": [
+        3.5,
+        5.5,
+        9.333333333333334
+      ]
+    },
+    "M3": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.28,
+          "hits": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "giza_plateau": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.5,
+          "hits": [
+            1.0,
+            1.0,
+            1.5
+          ]
+        },
+        "palmyra_syria": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.72,
+          "hits": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.74,
+          "hits": [
+            1.0,
+            1.6666666666666665,
+            2.333333333333333
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.54,
+          "hits": [
+            1.0,
+            1.5,
+            2.0
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.36,
+          "hits": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "macro_auc": 0.5233333333333333,
+      "hits": [
+        4.0,
+        8.166666666666666,
+        10.833333333333332
+      ]
+    },
+    "M4": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.64,
+          "hits": [
+            1.0,
+            2.0,
+            2.0
+          ]
+        },
+        "giza_plateau": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.64,
+          "hits": [
+            1.0,
+            2.0,
+            2.0
+          ]
+        },
+        "palmyra_syria": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.68,
+          "hits": [
+            0.0,
+            1.0,
+            2.0
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.88,
+          "hits": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.48,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.48,
+          "hits": [
+            0.0,
+            1.0,
+            2.0
+          ]
+        }
+      },
+      "macro_auc": 0.6333333333333333,
+      "hits": [
+        4.0,
+        9.0,
+        12.0
+      ]
+    },
+    "Shape": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.34,
+          "hits": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "giza_plateau": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.2,
+          "hits": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "palmyra_syria": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.84,
+          "hits": [
+            1.0,
+            2.0,
+            2.0
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.8,
+          "hits": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.28,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.64,
+          "hits": [
+            1.0,
+            2.0,
+            2.0
+          ]
+        }
+      },
+      "macro_auc": 0.5166666666666667,
+      "hits": [
+        4.0,
+        8.0,
+        9.0
+      ]
+    },
+    "M5": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.76,
+          "hits": [
+            1.0,
+            2.0,
+            2.0
+          ]
+        },
+        "giza_plateau": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.38,
+          "hits": [
+            0.3333333333333333,
+            0.6666666666666666,
+            1.0
+          ]
+        },
+        "palmyra_syria": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.92,
+          "hits": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.84,
+          "hits": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.38,
+          "hits": [
+            1.0,
+            1.5,
+            2.0
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 10,
+          "positives": 5,
+          "auc": 0.62,
+          "hits": [
+            1.0,
+            2.0,
+            2.0
+          ]
+        }
+      },
+      "macro_auc": 0.65,
+      "hits": [
+        5.333333333333333,
+        10.166666666666666,
+        13.0
+      ]
+    }
+  },
+  "without_visible": {
+    "M0": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.5,
+          "hits": [
+            0.4444444444444444,
+            0.8888888888888888,
+            1.3333333333333333
+          ]
+        },
+        "giza_plateau": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.5,
+          "hits": [
+            0.375,
+            0.75,
+            1.125
+          ]
+        },
+        "palmyra_syria": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.5,
+          "hits": [
+            0.375,
+            0.75,
+            1.125
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.5,
+          "hits": [
+            0.375,
+            0.75,
+            1.125
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.5,
+          "hits": [
+            0.4444444444444444,
+            0.8888888888888888,
+            1.3333333333333333
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.5,
+          "hits": [
+            0.375,
+            0.75,
+            1.125
+          ]
+        }
+      },
+      "macro_auc": 0.5,
+      "hits": [
+        2.388888888888889,
+        4.777777777777778,
+        7.166666666666666
+      ]
+    },
+    "M1": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.4,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "giza_plateau": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.6666666666666666,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "palmyra_syria": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.8666666666666667,
+          "hits": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.6,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.65,
+          "hits": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.5333333333333333,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "macro_auc": 0.6194444444444444,
+      "hits": [
+        5.0,
+        6.0,
+        7.0
+      ]
+    },
+    "M2": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.225,
+          "hits": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "giza_plateau": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.8,
+          "hits": [
+            0.0,
+            1.0,
+            2.0
+          ]
+        },
+        "palmyra_syria": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.4666666666666667,
+          "hits": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.6666666666666666,
+          "hits": [
+            0.0,
+            1.0,
+            2.0
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.525,
+          "hits": [
+            0.5,
+            1.0,
+            2.0
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.3333333333333333,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "macro_auc": 0.5027777777777778,
+      "hits": [
+        1.5,
+        4.0,
+        9.0
+      ]
+    },
+    "M3": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.35,
+          "hits": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "giza_plateau": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.36666666666666664,
+          "hits": [
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        "palmyra_syria": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.6666666666666666,
+          "hits": [
+            1.0,
+            2.0,
+            2.0
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.6,
+          "hits": [
+            0.5,
+            1.0,
+            2.0
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.45,
+          "hits": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.4,
+          "hits": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "macro_auc": 0.47222222222222227,
+      "hits": [
+        2.5,
+        6.5,
+        9.0
+      ]
+    },
+    "M4": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.75,
+          "hits": [
+            1.0,
+            2.0,
+            2.0
+          ]
+        },
+        "giza_plateau": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.6,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "palmyra_syria": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.6666666666666666,
+          "hits": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.8,
+          "hits": [
+            1.0,
+            2.0,
+            2.0
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.35,
+          "hits": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.26666666666666666,
+          "hits": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "macro_auc": 0.5722222222222222,
+      "hits": [
+        3.0,
+        6.0,
+        8.0
+      ]
+    },
+    "Shape": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.225,
+          "hits": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "giza_plateau": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.2,
+          "hits": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "palmyra_syria": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.8,
+          "hits": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.6666666666666666,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.25,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.8,
+          "hits": [
+            1.0,
+            2.0,
+            2.0
+          ]
+        }
+      },
+      "macro_auc": 0.49027777777777776,
+      "hits": [
+        4.0,
+        5.0,
+        7.0
+      ]
+    },
+    "M5": {
+      "regions": {
+        "caral_supe_peru": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.8,
+          "hits": [
+            1.0,
+            2.0,
+            2.0
+          ]
+        },
+        "giza_plateau": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.43333333333333335,
+          "hits": [
+            0.3333333333333333,
+            0.6666666666666666,
+            1.0
+          ]
+        },
+        "palmyra_syria": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.8666666666666667,
+          "hits": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        "saqqara_dahshur": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.7333333333333333,
+          "hits": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        "tas_tepeler_anatolia": {
+          "n": 9,
+          "positives": 4,
+          "auc": 0.25,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "tiwanaku_altiplano": {
+          "n": 8,
+          "positives": 3,
+          "auc": 0.5666666666666667,
+          "hits": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "macro_auc": 0.6083333333333334,
+      "hits": [
+        5.333333333333333,
+        6.666666666666666,
+        9.0
+      ]
+    }
+  },
+  "winning_regions": [],
+  "exploratory_sensitivity": {
+    "M1": {
+      "delta": 0.6666666666666666,
+      "paired_region_interval": [
+        -1.0,
+        3.0
+      ],
+      "leave_one_region_out": [
+        -0.33333333333333337,
+        1.0,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666
+      ]
+    },
+    "M4": {
+      "delta": 0.6666666666666665,
+      "paired_region_interval": [
+        -2.666666666666667,
+        4.0
+      ],
+      "leave_one_region_out": [
+        0.6666666666666665,
+        0.9999999999999999,
+        0.6666666666666665,
+        1.6666666666666665,
+        -0.3333333333333335,
+        -0.3333333333333335
+      ]
+    }
+  },
+  "passed": false,
+  "source_sha256": "c11dd6d34de66ae49865017446e25f56f80d88281bbae8db704acff9e87064b9",
+  "scores_sha256": "c5062c603b3b9a2a7e528e32a76fd7b3589db48be14e4bf27a52327aaeef989b",
+  "protocol_sha256": "1df04f16939095c3ab8b77316d7c14be4e4dc54e682fb9f34f635f1a3ef7ee3b",
+  "missing": {
+    "M2": 4,
+    "M3": 0,
+    "Shape": 4
+  }
+}

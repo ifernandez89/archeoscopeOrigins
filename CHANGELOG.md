@@ -5,6 +5,14 @@ All notable changes to ArcheoScope Origins will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- [DISCOVERY-001](benchmarks/discovery-001/README.md) con tres regiones irlandesas, predicciones congeladas antes de leer el SMR y 10.000 simulaciones aleatorias. Ensayo incompleto por cobertura de Roscommon. Los tres métodos automáticos recuperaron una ficha cada uno.
+- Paquete óptico local para fotointerpretación externa, cuatro pruebas adicionales y [biblioteca retrospectiva](benchmarks/retrospective/README.md) con Karahan como primer caso.
+- Motor experimental de morfología B08 y [VALIDATION-003](benchmarks/validation-003/README.md) con presupuesto de revisión, comparación contra relieve y sensibilidad por región. M5 no alcanzó el criterio previo de inversión.
+- [Auditoría de Karahan](benchmarks/karahan-audit/README.md) sobre 18 escenas de 2017–2025, con controles espaciales, trazabilidad y gráfico.
+- Siete pruebas de morfología, cobertura, empates y remuestreo. Se mantiene el clasificador de producción.
+
 ## [1.3.0] - 2026-12-12
 
 ### Added

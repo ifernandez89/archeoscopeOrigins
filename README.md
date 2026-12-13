@@ -11,6 +11,9 @@ Incluye una API FastAPI (36 endpoints), conectores satelitales en vivo (Microsof
 - `backend/`: API FastAPI, conectores satelitales, pipeline TIMT recalibrado (`etp_generator.py`, `universal_classifier_v2.py`), mapas de anomalías y pruebas unitarias (`unittest`).
 - `backend/README.md`: guía técnica detallada del backend Python, calibración, dependencias ML opcionales y alcance científico.
 - `benchmarks/`: investigaciones y calibraciones reproducibles con trazabilidad SHA-256:
+  - [DISCOVERY-001](benchmarks/discovery-001/README.md) — barrido territorial de 75 km² y comparación con el inventario irlandés.
+  - [VALIDATION-003](benchmarks/validation-003/README.md) — morfología y presupuesto de inspección.
+  - [Series retrospectivas](benchmarks/retrospective/README.md) — primer caso en Karahan Tepe.
   - `benchmarks/giza-001/` a `benchmarks/giza-004/`: piloto, relieve, barrido espacial y motor calibrado v2 sobre Giza.
   - `benchmarks/giza-005/`: informe científico formal de cierre provisional de la hipótesis de la segunda Esfinge (Biondi) con criterios explícitos de reapertura.
   - `benchmarks/validation-001/`: calibración arqueológica ciega multi-sitio *out-of-time* (18 sitios).
@@ -92,6 +95,14 @@ bun run db:validate                            # validación del esquema Prisma
 bun run benchmark:giza:v4 -- --acquire         # GIZA-004 (motor calibrado v2)
 bun run benchmark:validation -- --mode all     # VALIDATION-001 (calibración ciega 18 sitios)
 bun run benchmark:validation:v2 -- --mode all  # VALIDATION-002 (LORO geográfico 60 sitios / 6 regiones)
+bun run benchmark:validation:v3 -- --extract  # Morfología y evaluación sobre la caché de V2
+bun run benchmark:karahan -- --acquire  # Serie histórica B11 de 2017 a 2025
+bun run discovery:acquire              # Descarga física con escenas fijadas
+bun run discovery:freeze               # Selección y verificación de la huella
+bun run discovery:evaluate             # Cruce posterior con el SMR irlandés
+bun run discovery:null                 # Comparación aleatoria descriptiva
+bun run discovery:review               # Imágenes para lectura independiente
+bun run retrospective                  # Biblioteca de observaciones por campaña
 bun run benchmark:pilot -- --site all --acquire # Piloto exploratorio Göbekli Tepe / Karahan Tepe / Tiwanaku
 ```
 
