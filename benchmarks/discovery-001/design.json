@@ -1,0 +1,6 @@
+{
+  "centers": {"clare":[52.86,-9.21],"roscommon":[53.72,-8.27],"tipperary":[52.58,-7.82]},
+  "crs":"EPSG:32629", "side_m":5000,"step_m":50,"min_spacing_m":250,"match_m":100,
+  "budget":20,"seed":1729,"min_features":6,"minimum_coverage":0.70,
+  "years":[2024,2025],"improvement":1.25,"worldcover_built_fraction":0.25
+}

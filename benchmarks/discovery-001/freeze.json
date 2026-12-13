@@ -1,0 +1,8 @@
+{
+  "sha256": "76dd0c81a4c8074a7bec25e1cf937b9d1f1c78b4e0f45f1c6d58a74d16c98d6b",
+  "coverage": {
+    "clare": 0.9816,
+    "roscommon": 0.5711,
+    "tipperary": 1.0
+  }
+}
