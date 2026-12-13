@@ -11,6 +11,8 @@ Incluye una API FastAPI (36 endpoints), conectores satelitales en vivo (Microsof
 - `backend/`: API FastAPI, conectores satelitales, pipeline TIMT recalibrado (`etp_generator.py`, `universal_classifier_v2.py`), mapas de anomalías y pruebas unitarias (`unittest`).
 - `backend/README.md`: guía técnica detallada del backend Python, calibración, dependencias ML opcionales y alcance científico.
 - `benchmarks/`: investigaciones y calibraciones reproducibles con trazabilidad SHA-256:
+  - [TF-001](benchmarks/tf-001/README.md) — primer barrido multitemporal de Tenerife, mapa y candidatos.
+  - `cave-volcano-screening/`: shortlist preliminar de seis ventanas regionales y buffers GeoJSON para cuevas y volcanes. No inicia adquisicion satelital; las geometrías deben verificarse antes de congelar AOI.
   - [DISCOVERY-001](benchmarks/discovery-001/README.md) — barrido territorial de 75 km² y comparación con el inventario irlandés.
   - [VALIDATION-003](benchmarks/validation-003/README.md) — morfología y presupuesto de inspección.
   - [Series retrospectivas](benchmarks/retrospective/README.md) — primer caso en Karahan Tepe.

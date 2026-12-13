@@ -16,25 +16,31 @@ def center(name):
     return np.array(se.to_utm_centers(D["centers"],CRS)[name])
 
 
-def acquire(args):
+def acquire(args, *, design=D, cache=CACHE, out=OUT, optical_bands=None):
     import planetary_computer as pc
     import pystac_client
     name,kind,year = args
-    x,y = center(name)
-    r = D["side_m"]/2+300
+    CRS = design["crs"]
+    x,y = se.to_utm_centers(design["centers"], CRS)[name]
+    r = design["side_m"]/2+300
     bbox = (x-r,y-r,x+r,y+r)
-    zone = CACHE/name
-    path = zone/f"{kind}_{year}.json"
+    zone = cache/name
+    orbit = design.get("relative_orbit") if kind in ("ascending","descending") else None
+    suffix = f"_r{orbit}" if orbit else ""
+    row = design.get("landsat_row") if kind == "ls" else None
+    if row:
+        suffix = f"_row{row}"
+    path = zone/f"{kind}_{year}{suffix}.json"
     if path.exists():
         return se.read_json(path)
     collection,bands = {
         "dem":("cop-dem-glo-30",["data"]),
         "esa":("esa-worldcover",["map"]),
-        "s2":("sentinel-2-l2a",["B08","B11","B12","SCL"]),
+        "s2":("sentinel-2-l2a",optical_bands or ["B08","B11","B12","SCL"]),
         "ls":("landsat-c2-l2",["lwir11","qa_pixel"]),
         "ascending":("sentinel-1-rtc",["vv","vh"]),
         "descending":("sentinel-1-rtc",["vv","vh"])}[kind]
-    pin = OUT/"scenes.json"
+    pin = out/"scenes.json"
     locked = se.read_json(pin)[name].get(f"{kind}_{year}") if pin.exists() else None
     for attempt in range(3):
         try:
@@ -43,10 +49,14 @@ def acquire(args):
                 params["datetime"]=f"{year}-05-01/{year}-09-30"
             if kind in ("ascending","descending"):
                 params["query"]={"sat:orbit_state":{"eq":kind}}
+                if orbit:
+                    params["query"]["sat:relative_orbit"] = {"eq": orbit}
             if locked:
                 params=dict(collections=[collection],ids=[locked])
             cat = pystac_client.Client.open(se.STAC_API)
             items = list(cat.search(**params).items())
+            if row:
+                items = [it for it in items if int(it.properties["landsat:wrs_row"]) == row]
             if kind in ("ls","s2"):
                 items.sort(key=lambda it:(it.properties.get("eo:cloud_cover",100),it.id))
             else:
@@ -61,7 +71,7 @@ def acquire(args):
                     for band in bands:
                         key = {"dem":"cop30_data","esa":"esa_worldcover_2021","ls":f"ls_summer_{band}_{year}",
                                "s2":f"s2_{band}_{year}"}.get(kind,f"s1_{kind}_{band}_{year}")
-                        idx[key] = se._download_asset(pc,item,band,zone/f"{key}.tif",CRS,bbox)
+                        idx[key] = se._download_asset(pc,item,band,zone/f"{key}{suffix}.tif",CRS,bbox)
                     se.write_json(path,idx)
                     print(name,kind,year,item.id,flush=True)
                     return idx

@@ -1,0 +1,35 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 1,
+        "score": 2.109,
+        "dsm_m": 943,
+        "thermal_K": [
+          1.857,
+          4.363,
+          3.48
+        ],
+        "nir_DN": [
+          359.113,
+          364.018,
+          404.65
+        ],
+        "vv_dB": [
+          -1.033,
+          -0.656,
+          -1.068
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.663609,
+          28.343953
+        ]
+      }
+    }
+  ]
+}

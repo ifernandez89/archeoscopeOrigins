@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- [TF-001](benchmarks/tf-001/README.md) y [seis regiones preliminares](benchmarks/cave-volcano-screening/README.md). Primer barrido de Tenerife con Landsat, Sentinel-2 y Sentinel-1. Una celda para revisión entre 1.735 evaluables de 2.828.
+
 - [DISCOVERY-001](benchmarks/discovery-001/README.md) con tres regiones irlandesas, predicciones congeladas antes de leer el SMR y 10.000 simulaciones aleatorias. Ensayo incompleto por cobertura de Roscommon. Los tres métodos automáticos recuperaron una ficha cada uno.
 - Paquete óptico local para fotointerpretación externa, cuatro pruebas adicionales y [biblioteca retrospectiva](benchmarks/retrospective/README.md) con Karahan como primer caso.
 - Motor experimental de morfología B08 y [VALIDATION-003](benchmarks/validation-003/README.md) con presupuesto de revisión, comparación contra relieve y sensibilidad por región. M5 no alcanzó el criterio previo de inversión.

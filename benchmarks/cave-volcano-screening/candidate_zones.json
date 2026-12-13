@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "title": "Shortlist preliminar de cuevas extensas y sistemas volcanicos",
+  "status": "provisional",
+  "scan_started": false,
+  "selection_note": "Los centros y radios son envolventes regionales de gabinete, no geometria verificada de cuevas, tubos de lava o volcanes. No usar para navegacion ni como localizacion de entradas.",
+  "disappearance_data": {
+    "included": false,
+    "reason": "No hay una capa mundial comparable en el repositorio. Los registros publicos disponibles son desiguales y no permiten inferir causalidad.",
+    "future_use": "Solo estadisticas agregadas por region y periodo, normalizadas por visitantes/exposicion y calidad del registro."
+  },
+  "zones": [
+    {
+      "id": "hawaii-kilauea-kazumura",
+      "name": "Kilauea - Kazumura, Hawai'i",
+      "center": {"lat": 19.45, "lon": -155.12},
+      "radius_km": 18,
+      "phase": "cave_volcano",
+      "tier": "A1",
+      "cave_system": "Kazumura lava tube system",
+      "volcanic_context": "Kilauea / East Rift Zone",
+      "selection_basis": "Caso conjunto de tubo de lava extenso y volcanismo activo; permite evaluar señales superficiales con contexto volcanologico conocido.",
+      "remote_sensing_limits": "Nubosidad, relieve, vegetacion y actividad eruptiva pueden ocultar o imitar cambios. El satelite no observa el interior del tubo.",
+      "source_validation": "Verificar centro, extension cartografiada, estado del volcan y restricciones con inventarios oficiales antes de congelar el AOI."
+    },
+    {
+      "id": "tenerife-cueva-del-viento",
+      "name": "Cueva del Viento - Teide/Pico Viejo, Tenerife",
+      "center": {"lat": 28.33, "lon": -16.78},
+      "radius_km": 15,
+      "phase": "cave_volcano",
+      "tier": "A2",
+      "cave_system": "Cueva del Viento",
+      "volcanic_context": "Teide / Pico Viejo volcanic complex",
+      "selection_basis": "Sistema volcanico con tubo de lava conocido y relieve diverso; candidato para contrastar imagen optica, termica, SAR y modelo de elevacion.",
+      "remote_sensing_limits": "Nubes orograficas, laderas, cultivos e infraestructura pueden producir falsos cambios.",
+      "source_validation": "Verificar la traza publica de la cueva, su relacion con las coladas y el limite de proteccion."
+    },
+    {
+      "id": "jeju-geomunoreum",
+      "name": "Geomunoreum - Manjanggul, Jeju",
+      "center": {"lat": 33.53, "lon": 126.77},
+      "radius_km": 12,
+      "phase": "cave_volcano",
+      "tier": "A3",
+      "cave_system": "Geomunoreum lava tube system / Manjanggul",
+      "volcanic_context": "Geomunoreum volcanic cone and lava field",
+      "selection_basis": "Sistema volcanico y tubos de lava reconocidos; aporta un caso de referencia relativamente estable frente a Kilauea.",
+      "remote_sensing_limits": "Vegetacion y uso del suelo pueden reducir la observabilidad; tratar el sitio como entorno protegido y no publicar entradas.",
+      "source_validation": "Confirmar poligonos patrimoniales, inventario de tubos y restricciones de acceso con autoridades locales."
+    },
+    {
+      "id": "carlsbad-guadalupe",
+      "name": "Carlsbad - Guadalupe / Lechuguilla, Nuevo Mexico",
+      "center": {"lat": 32.17, "lon": -104.44},
+      "radius_km": 20,
+      "phase": "karst_control",
+      "tier": "C1",
+      "cave_system": "Carlsbad Caverns / Lechuguilla cave region",
+      "volcanic_context": "No se selecciona como caso de tubo volcanico",
+      "selection_basis": "Control karstico arido: vegetacion escasa y contraste superficial potencialmente favorable para evaluar limites del sensor.",
+      "remote_sensing_limits": "El relieve calizo, las dolinas y las coladas cercanas deben separarse; la geometria subterranea no es observable desde satelite.",
+      "source_validation": "Usar limites publicos del parque y mapas geologicos; no inferir ni divulgar entradas restringidas."
+    },
+    {
+      "id": "quintana-roo-sac-actun",
+      "name": "Sac Actun - Ox Bel Ha, Quintana Roo",
+      "center": {"lat": 20.23, "lon": -87.45},
+      "radius_km": 20,
+      "phase": "karst_control",
+      "tier": "C2",
+      "cave_system": "Sac Actun / Ox Bel Ha regional flooded cave systems",
+      "volcanic_context": "Karst carbonatado; no caso volcanico",
+      "selection_basis": "Control tropical con sistemas inundados extensos; ayuda a medir como vegetacion y humedad limitan la observacion remota.",
+      "remote_sensing_limits": "Cobertura forestal, agua subterranea y sensibilidad de entradas limitan deteccion y divulgacion de puntos precisos.",
+      "source_validation": "Verificar nomenclatura, conexiones y alcance en fuentes espeleologicas y geologicas autorizadas."
+    },
+    {
+      "id": "mammoth-cave",
+      "name": "Mammoth Cave, Kentucky",
+      "center": {"lat": 37.18, "lon": -86.10},
+      "radius_km": 20,
+      "phase": "karst_control",
+      "tier": "C3",
+      "cave_system": "Mammoth Cave system",
+      "volcanic_context": "No se selecciona como caso volcanico",
+      "selection_basis": "Control de karst extenso en un entorno forestado y templado, complementario al control arido y al tropical.",
+      "remote_sensing_limits": "Bosque, topografia y estacionalidad vegetal; las imagenes solo pueden evaluar superficie y cambios indirectos.",
+      "source_validation": "Cruzar limite del parque, geologia karstica y areas permitidas antes de congelar el AOI."
+    }
+  ]
+}
