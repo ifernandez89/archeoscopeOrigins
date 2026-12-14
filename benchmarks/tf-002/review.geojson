@@ -1,0 +1,745 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 1,
+        "score": 4.64,
+        "relief_m": 73,
+        "cover": 60,
+        "scores": [
+          4.64,
+          1.575,
+          4.831
+        ],
+        "dsm_m": 1972,
+        "thermal_K": [
+          7.297,
+          6.149,
+          5.339
+        ],
+        "nir_DN": [
+          369.199,
+          535.491,
+          278.599
+        ],
+        "vv_dB": [
+          -7.504,
+          -4.755,
+          -6.846
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.68927,
+          28.28949
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 2,
+        "score": 3.204,
+        "relief_m": 9,
+        "cover": 60,
+        "scores": [
+          3.613,
+          0.17,
+          3.204
+        ],
+        "dsm_m": 2038,
+        "thermal_K": [
+          5.995,
+          6.056,
+          3.904
+        ],
+        "nir_DN": [
+          164.321,
+          103.557,
+          30.041
+        ],
+        "vv_dB": [
+          -4.594,
+          -3.154,
+          -5.642
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.59377,
+          28.312298
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 3,
+        "score": 2.947,
+        "relief_m": 135,
+        "cover": 30,
+        "scores": [
+          2.947,
+          3.091,
+          0.319
+        ],
+        "dsm_m": 1929,
+        "thermal_K": [
+          -4.105,
+          -3.905,
+          -3.383
+        ],
+        "nir_DN": [
+          630.757,
+          676.655,
+          598.308
+        ],
+        "vv_dB": [
+          0.545,
+          0.985,
+          0.32
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.607147,
+          28.320263
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 4,
+        "score": 2.686,
+        "relief_m": 121,
+        "cover": 60,
+        "scores": [
+          4.443,
+          2.686,
+          1.221
+        ],
+        "dsm_m": 3637,
+        "thermal_K": [
+          5.106,
+          6.844,
+          6.555
+        ],
+        "nir_DN": [
+          541.632,
+          658.588,
+          475.275
+        ],
+        "vv_dB": [
+          -1.6,
+          -1.202,
+          -1.711
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.641096,
+          28.27293
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 5,
+        "score": 2.59,
+        "relief_m": 90,
+        "cover": 60,
+        "scores": [
+          2.59,
+          3.407,
+          0.137
+        ],
+        "dsm_m": 2768,
+        "thermal_K": [
+          -3.887,
+          -3.433,
+          -2.826
+        ],
+        "nir_DN": [
+          -755.193,
+          -745.753,
+          -637.495
+        ],
+        "vv_dB": [
+          0.138,
+          0.406,
+          1.029
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.619624,
+          28.268674
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 6,
+        "score": 2.547,
+        "relief_m": 97,
+        "cover": 30,
+        "scores": [
+          2.547,
+          0.566,
+          3.444
+        ],
+        "dsm_m": 1961,
+        "thermal_K": [
+          4.301,
+          3.375,
+          3.269
+        ],
+        "nir_DN": [
+          -109.233,
+          -125.898,
+          -100.077
+        ],
+        "vv_dB": [
+          -3.468,
+          -3.759,
+          -3.647
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.640603,
+          28.30723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 7,
+        "score": 2.541,
+        "relief_m": 99,
+        "cover": 60,
+        "scores": [
+          2.541,
+          2.877,
+          0.065
+        ],
+        "dsm_m": 2049,
+        "thermal_K": [
+          -2.92,
+          -3.856,
+          -3.153
+        ],
+        "nir_DN": [
+          547.57,
+          718.188,
+          765.018
+        ],
+        "vv_dB": [
+          2.962,
+          2.441,
+          0.065
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.605027,
+          28.314873
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 8,
+        "score": 2.511,
+        "relief_m": 55,
+        "cover": 20,
+        "scores": [
+          2.511,
+          0.849,
+          4.363
+        ],
+        "dsm_m": 1694,
+        "thermal_K": [
+          -4.384,
+          -3.571,
+          -2.713
+        ],
+        "nir_DN": [
+          183.69,
+          185.824,
+          257.358
+        ],
+        "vv_dB": [
+          5.829,
+          4.294,
+          5.796
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.731209,
+          28.297989
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 9,
+        "score": 2.489,
+        "relief_m": 42,
+        "cover": 20,
+        "scores": [
+          3.678,
+          1.093,
+          2.489
+        ],
+        "dsm_m": 1550,
+        "thermal_K": [
+          4.649,
+          4.995,
+          3.975
+        ],
+        "nir_DN": [
+          325.316,
+          293.97,
+          193.364
+        ],
+        "vv_dB": [
+          -3.465,
+          -2.45,
+          -3.452
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.665086,
+          28.307836
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 10,
+        "score": 2.431,
+        "relief_m": 35,
+        "cover": 10,
+        "scores": [
+          2.431,
+          5.408,
+          0.11
+        ],
+        "dsm_m": 773,
+        "thermal_K": [
+          -2.793,
+          -3.267,
+          -3.322
+        ],
+        "nir_DN": [
+          1029.39,
+          1448.452,
+          1137.743
+        ],
+        "vv_dB": [
+          0.88,
+          0.962,
+          0.111
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.75958,
+          28.349066
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 11,
+        "score": 2.4,
+        "relief_m": 64,
+        "cover": 60,
+        "scores": [
+          2.4,
+          4.929,
+          0.067
+        ],
+        "dsm_m": 1918,
+        "thermal_K": [
+          4.141,
+          3.25,
+          2.593
+        ],
+        "nir_DN": [
+          938.245,
+          1252.617,
+          1094.445
+        ],
+        "vv_dB": [
+          -1.666,
+          -0.066,
+          -2.242
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.631427,
+          28.30734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 12,
+        "score": 2.355,
+        "relief_m": 35,
+        "cover": 60,
+        "scores": [
+          2.355,
+          1.545,
+          4.195
+        ],
+        "dsm_m": 3057,
+        "thermal_K": [
+          2.707,
+          3.448,
+          3.072
+        ],
+        "nir_DN": [
+          294.049,
+          388.232,
+          358.191
+        ],
+        "vv_dB": [
+          -4.224,
+          -4.401,
+          -4.921
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.661369,
+          28.265465
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 13,
+        "score": 2.354,
+        "relief_m": 78,
+        "cover": 20,
+        "scores": [
+          2.536,
+          1.353,
+          2.354
+        ],
+        "dsm_m": 1634,
+        "thermal_K": [
+          -3.149,
+          -3.853,
+          -2.74
+        ],
+        "nir_DN": [
+          261.617,
+          296.143,
+          280.747
+        ],
+        "vv_dB": [
+          2.99,
+          2.317,
+          3.083
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.71599,
+          28.302694
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 14,
+        "score": 2.353,
+        "relief_m": 62,
+        "cover": 30,
+        "scores": [
+          0.231,
+          2.521,
+          2.353
+        ],
+        "dsm_m": 1060,
+        "thermal_K": [
+          -0.628,
+          -0.306,
+          -0.292
+        ],
+        "nir_DN": [
+          678.059,
+          551.924,
+          706.703
+        ],
+        "vv_dB": [
+          -2.369,
+          -4.988,
+          -3.09
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.616885,
+          28.35715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 15,
+        "score": 2.337,
+        "relief_m": 61,
+        "cover": 60,
+        "scores": [
+          2.337,
+          2.789,
+          1.999
+        ],
+        "dsm_m": 1861,
+        "thermal_K": [
+          3.594,
+          3.097,
+          2.548
+        ],
+        "nir_DN": [
+          530.909,
+          777.201,
+          611.408
+        ],
+        "vv_dB": [
+          -3.279,
+          -1.968,
+          -2.954
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.676089,
+          28.294165
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 16,
+        "score": 2.331,
+        "relief_m": 105,
+        "cover": 60,
+        "scores": [
+          2.247,
+          2.331,
+          2.505
+        ],
+        "dsm_m": 2120,
+        "thermal_K": [
+          -2.582,
+          -4.552,
+          -3.34
+        ],
+        "nir_DN": [
+          443.707,
+          877.24,
+          708.49
+        ],
+        "vv_dB": [
+          3.481,
+          3.053,
+          2.51
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.599915,
+          28.314031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 17,
+        "score": 2.299,
+        "relief_m": 81,
+        "cover": 60,
+        "scores": [
+          1.547,
+          2.391,
+          2.299
+        ],
+        "dsm_m": 3046,
+        "thermal_K": [
+          6.436,
+          2.051,
+          6.305
+        ],
+        "nir_DN": [
+          -486.672,
+          -546.732,
+          -422.968
+        ],
+        "vv_dB": [
+          -2.315,
+          -2.285,
+          -2.636
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.663323,
+          28.260026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 18,
+        "score": 2.241,
+        "relief_m": 26,
+        "cover": 10,
+        "scores": [
+          2.241,
+          2.443,
+          0.0
+        ],
+        "dsm_m": 1419,
+        "thermal_K": [
+          2.833,
+          3.494,
+          2.421
+        ],
+        "nir_DN": [
+          -686.956,
+          -631.122,
+          -432.152
+        ],
+        "vv_dB": [
+          0.659,
+          -0.153,
+          0.844
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.741667,
+          28.3141
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 19,
+        "score": 2.231,
+        "relief_m": 14,
+        "cover": 10,
+        "scores": [
+          2.456,
+          2.231,
+          1.258
+        ],
+        "dsm_m": 1510,
+        "thermal_K": [
+          2.822,
+          3.321,
+          2.795
+        ],
+        "nir_DN": [
+          -586.763,
+          -589.789,
+          -394.661
+        ],
+        "vv_dB": [
+          1.305,
+          1.238,
+          2.269
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.737486,
+          28.307836
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "rank": 20,
+        "score": 2.202,
+        "relief_m": 21,
+        "cover": 60,
+        "scores": [
+          2.202,
+          2.204,
+          0.894
+        ],
+        "dsm_m": 1498,
+        "thermal_K": [
+          2.695,
+          3.065,
+          2.379
+        ],
+        "nir_DN": [
+          -661.208,
+          -588.417,
+          -389.866
+        ],
+        "vv_dB": [
+          2.077,
+          0.88,
+          2.719
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.652977,
+          28.316106
+        ]
+      }
+    }
+  ]
+}

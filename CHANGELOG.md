@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- [TF-002](benchmarks/tf-002/README.md) cierra Tenerife con 10.395 celdas evaluables de 31.428. El filtro de persistencia térmica y radar dejó 0 de 61 para seguimiento. Incluye controles, contraste nocturno y revisión visual de TF-002-08.
+
 - [TF-001](benchmarks/tf-001/README.md) y [seis regiones preliminares](benchmarks/cave-volcano-screening/README.md). Primer barrido de Tenerife con Landsat, Sentinel-2 y Sentinel-1. Una celda para revisión entre 1.735 evaluables de 2.828.
 
 - [DISCOVERY-001](benchmarks/discovery-001/README.md) con tres regiones irlandesas, predicciones congeladas antes de leer el SMR y 10.000 simulaciones aleatorias. Ensayo incompleto por cobertura de Roscommon. Los tres métodos automáticos recuperaron una ficha cada uno.

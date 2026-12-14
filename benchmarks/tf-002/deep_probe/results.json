@@ -1,0 +1,351 @@
+{
+  "candidate": "TF-002-01",
+  "lat": 28.28949,
+  "lon": -16.68927,
+  "target_rc": [
+    151,
+    96
+  ],
+  "n_controls": 20,
+  "nighttime_ecostress_summary": {
+    "valid_nights": 5,
+    "median_target_contrast_K": -0.757,
+    "min_target_contrast_K": -1.581,
+    "max_target_contrast_K": -0.006,
+    "median_controls_contrast_K": -0.042,
+    "nights_target_warmer_than_ring": 0,
+    "nights_target_colder_than_ring": 5
+  },
+  "ecostress_nights": [
+    {
+      "datetime_utc": "2023-08-19T05:53:07",
+      "season": "summer_night",
+      "contrast_K": {
+        "target": -1.3129,
+        "n": 20,
+        "median": -0.1877,
+        "min": -1.3686,
+        "max": 0.8253,
+        "below": 1
+      },
+      "abs_temp_C": {
+        "target": 8.9989,
+        "n": 20,
+        "median": 16.5031,
+        "min": 8.5779,
+        "max": 19.5894,
+        "below": 1
+      },
+      "emis_wb_raw": {
+        "target": 0.9422,
+        "n": 20,
+        "median": 0.9526,
+        "min": 0.9082,
+        "max": 0.9682,
+        "below": 3
+      },
+      "emis_wb_contrast": {
+        "target": 0.0017,
+        "n": 20,
+        "median": -0.002,
+        "min": -0.0119,
+        "max": 0.0128,
+        "below": 13
+      }
+    },
+    {
+      "datetime_utc": "2024-06-18T05:41:34",
+      "season": "summer_night",
+      "contrast_K": {
+        "target": -1.5807,
+        "n": 20,
+        "median": -0.0096,
+        "min": -1.7808,
+        "max": 0.7876,
+        "below": 1
+      },
+      "abs_temp_C": {
+        "target": 9.4926,
+        "n": 20,
+        "median": 9.6187,
+        "min": 6.5025,
+        "max": 13.0654,
+        "below": 10
+      },
+      "emis_wb_raw": {
+        "target": 0.9586,
+        "n": 20,
+        "median": 0.9626,
+        "min": 0.9485,
+        "max": 0.9704,
+        "below": 4
+      },
+      "emis_wb_contrast": {
+        "target": -0.0018,
+        "n": 20,
+        "median": -0.0006,
+        "min": -0.0117,
+        "max": 0.0068,
+        "below": 8
+      }
+    },
+    {
+      "datetime_utc": "2025-06-16T05:42:50",
+      "season": "summer_night",
+      "contrast_K": {
+        "target": null,
+        "n": 8,
+        "median": null,
+        "min": null,
+        "max": null,
+        "below": null
+      },
+      "abs_temp_C": {
+        "target": null,
+        "n": 8,
+        "median": null,
+        "min": null,
+        "max": null,
+        "below": null
+      },
+      "emis_wb_raw": {
+        "target": null,
+        "n": 8,
+        "median": null,
+        "min": null,
+        "max": null,
+        "below": null
+      },
+      "emis_wb_contrast": {
+        "target": null,
+        "n": 8,
+        "median": null,
+        "min": null,
+        "max": null,
+        "below": null
+      }
+    },
+    {
+      "datetime_utc": "2023-01-02T00:44:22",
+      "season": "winter_night",
+      "contrast_K": {
+        "target": -0.0057,
+        "n": 20,
+        "median": -0.042,
+        "min": -0.4024,
+        "max": 0.887,
+        "below": 11
+      },
+      "abs_temp_C": {
+        "target": 3.0331,
+        "n": 20,
+        "median": 3.0359,
+        "min": -0.0365,
+        "max": 6.2105,
+        "below": 10
+      },
+      "emis_wb_raw": {
+        "target": 0.9613,
+        "n": 20,
+        "median": 0.9649,
+        "min": 0.9541,
+        "max": 0.9727,
+        "below": 2
+      },
+      "emis_wb_contrast": {
+        "target": -0.0008,
+        "n": 20,
+        "median": -0.0007,
+        "min": -0.0117,
+        "max": 0.0059,
+        "below": 9
+      }
+    },
+    {
+      "datetime_utc": "2024-01-22T01:08:41",
+      "season": "winter_night",
+      "contrast_K": {
+        "target": -0.7572,
+        "n": 20,
+        "median": -0.0281,
+        "min": -1.051,
+        "max": 1.0847,
+        "below": 2
+      },
+      "abs_temp_C": {
+        "target": 4.1466,
+        "n": 20,
+        "median": 5.9246,
+        "min": 2.1393,
+        "max": 10.0672,
+        "below": 3
+      },
+      "emis_wb_raw": {
+        "target": 0.9627,
+        "n": 20,
+        "median": 0.9632,
+        "min": 0.9473,
+        "max": 0.971,
+        "below": 10
+      },
+      "emis_wb_contrast": {
+        "target": -0.0007,
+        "n": 20,
+        "median": -0.0013,
+        "min": -0.0161,
+        "max": 0.009,
+        "below": 11
+      }
+    },
+    {
+      "datetime_utc": "2025-01-13T03:31:58",
+      "season": "winter_night",
+      "contrast_K": {
+        "target": -0.3059,
+        "n": 20,
+        "median": -0.0417,
+        "min": -0.5505,
+        "max": 1.286,
+        "below": 5
+      },
+      "abs_temp_C": {
+        "target": 4.1595,
+        "n": 20,
+        "median": 5.7065,
+        "min": 3.6385,
+        "max": 8.6817,
+        "below": 2
+      },
+      "emis_wb_raw": {
+        "target": 0.9646,
+        "n": 20,
+        "median": 0.9633,
+        "min": 0.9537,
+        "max": 0.9724,
+        "below": 12
+      },
+      "emis_wb_contrast": {
+        "target": 0.0028,
+        "n": 20,
+        "median": 0.0002,
+        "min": -0.0093,
+        "max": 0.0065,
+        "below": 14
+      }
+    }
+  ],
+  "s1_descending_track96": [
+    {
+      "year": 2023,
+      "scene": "S1A_IW_GRDH_1SDV_20230919T070305_20230919T070330_050393_061163_rtc",
+      "relative_orbit": 96,
+      "vv_contrast_dB": {
+        "target": -5.4392,
+        "n": 20,
+        "median": 0.1599,
+        "min": -4.3423,
+        "max": 2.6139,
+        "below": 0
+      },
+      "vh_contrast_dB": {
+        "target": -4.608,
+        "n": 20,
+        "median": -0.3692,
+        "min": -3.8505,
+        "max": 1.4175,
+        "below": 0
+      },
+      "vh_vv_raw_dB": {
+        "target": -5.6203,
+        "n": 20,
+        "median": -6.8518,
+        "min": -10.2568,
+        "max": -4.1754,
+        "below": 14
+      },
+      "vh_vv_contrast_dB": {
+        "target": 0.8313,
+        "n": 20,
+        "median": -0.5348,
+        "min": -3.1571,
+        "max": 1.8566,
+        "below": 15
+      },
+      "vv_raw_dB": {
+        "target": -13.4302,
+        "n": 20,
+        "median": -7.9328,
+        "min": -12.0753,
+        "max": -5.2975,
+        "below": 0
+      }
+    }
+  ],
+  "s2_mineralogy": {
+    "scene": "S2B_MSIL2A_20240718T115219_R123_T28RCS_20240718T155438",
+    "albedo_vis_raw": {
+      "target": 0.2586,
+      "n": 19,
+      "median": 0.2157,
+      "min": 0.169,
+      "max": 0.2882,
+      "below": 17
+    },
+    "albedo_vis_contrast": {
+      "target": 0.0547,
+      "n": 17,
+      "median": 0.0101,
+      "min": -0.0102,
+      "max": 0.0878,
+      "below": 16
+    },
+    "swir_mean_raw": {
+      "target": 0.3571,
+      "n": 19,
+      "median": 0.3087,
+      "min": 0.2382,
+      "max": 0.3937,
+      "below": 15
+    },
+    "ndvi_raw": {
+      "target": 0.0714,
+      "n": 19,
+      "median": 0.0695,
+      "min": 0.0348,
+      "max": 0.0898,
+      "below": 11
+    },
+    "ndmi_moisture_raw": {
+      "target": -0.0244,
+      "n": 19,
+      "median": -0.0664,
+      "min": -0.0898,
+      "max": -0.0047,
+      "below": 18
+    },
+    "clay_hydrothermal_B11_B12_raw": {
+      "target": 1.0237,
+      "n": 19,
+      "median": 1.0773,
+      "min": 1.0318,
+      "max": 1.1208,
+      "below": 0
+    },
+    "clay_hydrothermal_B11_B12_contrast": {
+      "target": -0.1442,
+      "n": 17,
+      "median": -0.0535,
+      "min": -0.1235,
+      "max": 0.0033,
+      "below": 0
+    },
+    "iron_oxide_B04_B02_raw": {
+      "target": 1.3841,
+      "n": 19,
+      "median": 1.2838,
+      "min": 1.1744,
+      "max": 1.4398,
+      "below": 17
+    }
+  }
+}
