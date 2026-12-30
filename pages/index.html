@@ -151,8 +151,17 @@
         <label class="scene-picker" for="sceneSelect">Pasada disponible
           <select id="sceneSelect"></select>
         </label>
+        <div id="hybridControls" class="hidden">
+          <label class="check-item"><input type="checkbox" id="hybridEnabled" checked /> Híbrido HD · Esri + agua Sentinel</label>
+          <div id="textureRow" class="opacity-row">
+            <label for="textureSlider">Textura Sentinel-2</label>
+            <input id="textureSlider" type="range" min="0" max="100" value="18" />
+            <span id="textureValue">18%</span>
+          </div>
+          <p id="hybridInfo" class="source-note"></p>
+        </div>
         <!-- View mode selector -->
-        <div class="mode-row">
+        <div class="mode-row" id="standardModes">
           <button class="mode-chip" type="button" data-mode="mask">Máscara de agua</button>
           <button id="btnModeSwipe" class="mode-chip" type="button" data-mode="swipe">Antes / Después RGB</button>
           <button id="btnModeSar" class="mode-chip" type="button" data-mode="sar">Imagen Radar VV</button>
@@ -212,8 +221,8 @@
         <p id="reliefModeNote" class="source-note hidden">En 3D se muestra la pasada seleccionada sobre el relieve. Volvé a 2D para usar el comparador Antes / Después.</p>
 
         <div class="opacity-row">
-          <label for="opacitySlider">Opacidad capas</label>
-          <input id="opacitySlider" type="range" min="15" max="100" value="82" />
+          <label for="opacitySlider">Opacidad máscaras</label>
+          <input id="opacitySlider" type="range" min="0" max="100" value="82" />
           <span id="opacityValue">82%</span>
         </div>
       </div>

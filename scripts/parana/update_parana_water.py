@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from hybrid_water import prepare_hybrid
 from snapshot_archive import load_archive, preserve_snapshot, refresh_archive
 
 import numpy as np
@@ -763,6 +764,7 @@ def main() -> None:
                 satellite_status[sensor] = "failed"
                 print(f"[{sensor}] WARNING: retaining prior scenes: {exc}")
     archive = refresh_archive(out_dir, archive, hydrometry["latest"], by_date)
+    prepare_hybrid(out_dir, archive)
     latest_sats = {sensor: (items[0] if items else None) for sensor, items in archive.items()}
     available = [sensor for sensor, meta in latest_sats.items() if meta]
     recommended_sensor = max(available, key=lambda sensor: latest_sats[sensor]["current"]["datetime"]) if available else None

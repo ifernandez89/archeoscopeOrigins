@@ -974,3 +974,9 @@ body.relief-active #map .leaflet-control-container { visibility: hidden; }
 .scene-picker select { width: 100%; background: #142033; border: 1px solid var(--border-strong); border-radius: 8px; color: var(--text); padding: 7px; font: inherit; }
 .swatch-unknown { background: #a3a3a3; }
 .hud-header { flex-wrap: wrap; }
+
+#hybridControls { display: grid; gap: 9px; padding: 10px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-card); }
+#hybridControls input[type=range] { min-width: 0; }
+#hybridControls .check-item { font-weight: 700; }
+.hybrid-active .swatch-flood { background: #d2a15e; box-shadow: none; }
+.hybrid-active .swatch-perm { background: #866e51; }

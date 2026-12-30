@@ -102,3 +102,12 @@ test('CSS protects #reliefMap against MapLibre position:relative collapse and ke
   assert.match(css, /#reliefMap\.relief-map\s*\{[^}]*position:\s*fixed[^}]*width:\s*100%[^}]*height:\s*100%/s);
   assert.match(css, /\.landmark-chip\s*\{[^}]*width:\s*max-content/s);
 });
+
+test('hybrid keeps texture and water opacity independent, including radar without RGB', () => {
+  const files = { current_rgb_png: 'rgb.png', hybrid_permanent_png: 'mud.png', hybrid_flood_png: 'ochre.png' };
+  const args = { ...payload, hybrid: true, textureOpacity: 0, scene: { files } };
+  assert.deepEqual(observationLayers(args).map(l => [l.id,l.opacity]), [['capture',0],['permanent',0.8],['flood',0.8]]);
+  assert.deepEqual(observationLayers({ ...args, textureOpacity: 1, opacity: 0 }).map(l => l.opacity), [1,0,0]);
+  delete files.current_rgb_png;
+  assert.deepEqual(observationLayers(args).map(l => l.id), ['permanent','flood']);
+});

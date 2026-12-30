@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Monitor Paraná — Híbrido HD en 3D (2026-12-30)
+
+- Híbrido activo por defecto con texturas disponibles. Esri como base, RGB Sentinel-2 al 18 % y máscaras al 82 %, con controles independientes. Se puede recuperar la paleta analítica desactivando Híbrido HD.
+- Agua óptica con textura de la pasada y expansión resaltada en ocre. Radar con colores ilustrativos. Se conservan la geometría, las métricas y la comparación 2D.
+- Fecha de pasada y referencia diferenciadas del mosaico Esri de fecha variable. Las capas derivadas se generan también para escenas en caché durante la actualización de Pages.
+
 ### Monitor Paraná — correcciones del visor 3D y etiquetas (2026-12-30)
 
 - Corregido el colapso a altura 0 del lienzo 3D (`#reliefMap.relief-map`): la hoja de estilos de MapLibre GL (`maplibre-gl.css`, cargada dinámicamente al final de `<head>`) sobrescribía `.relief-map { position: fixed }` con `.maplibregl-map { position: relative }`, dejando visible el mapa 2D detrás. Ahora se antepone `maplibre-gl.css` y se fija especificidad `#reliefMap.relief-map` con `width: 100%; height: 100%` y reajuste en `resize`.

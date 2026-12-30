@@ -66,6 +66,14 @@ export function observationLayers(payload) {
     if (files[key]) result.push({ id, url: files[key] + '?v=' + encodeURIComponent(version || ''),
       coordinates: imageCorners(bounds), opacity: alpha });
   };
+  if (payload.hybrid) {
+    add('capture', 'current_rgb_png', payload.textureOpacity ?? 0.18);
+    if (showPermanent) add('permanent', 'hybrid_permanent_png', opacity);
+    if (showFlood) add('flood', 'hybrid_flood_png', opacity);
+    if (showUnknown) add('unknown', 'unknown_png', opacity);
+    if (showReceded) add('receded', 'receded_png', opacity);
+    return result;
+  }
   const rgb = mode === 'swipe' && files.current_rgb_png;
   const sar = mode === 'sar' && files.sar_vv_png;
   const alpha = opacity * (rgb ? 0.65 : sar ? 0.72 : 1);

@@ -102,6 +102,23 @@
 
   // Optional 3D view: same selected observation, independent camera and DEM.
   let reliefView = null;
+  let preferHybrid = true;
+  let textureOpacity = 0.18;
+  function hybridAvailable(scene) {
+    return Boolean(scene?.files?.hybrid_permanent_png && scene.files.hybrid_flood_png);
+  }
+  function useHybrid(scene) {
+    return Boolean(reliefView && preferHybrid && hybridAvailable(scene));
+  }
+  document.getElementById('hybridEnabled').addEventListener('change', event => {
+    preferHybrid = event.target.checked;
+    renderSatelliteLayers();
+  });
+  document.getElementById('textureSlider').addEventListener('input', event => {
+    textureOpacity = Number(event.target.value) / 100;
+    document.getElementById('textureValue').textContent = event.target.value + '%';
+    updateRelief();
+  });
   let reliefLoading = false;
   const reliefButton = document.getElementById('btnRelief');
   const reliefMap = document.getElementById('reliefMap');
@@ -116,6 +133,7 @@
     if (!reliefView) return;
     const scene = sceneList()[state.sceneIndex];
     reliefView.sync({
+      hybrid: useHybrid(scene), textureOpacity,
       scene, bounds: state.data?.aoi?.leaflet_bounds, mode: state.mode,
       opacity: state.opacity, showFlood: state.showFlood, showPermanent: state.showPermanent,
       showReceded: state.showReceded, showUnknown: state.showUnknown,
@@ -124,7 +142,8 @@
     });
     const source = state.sensor === 'sentinel2' ? 'Sentinel-2' : 'Sentinel-1';
     document.getElementById('reliefSceneLabel').textContent = scene
-      ? 'Pasada ' + source + ' · ' + fmtLocalTime(scene.current.datetime) + ' ARG'
+      ? (useHybrid(scene) ? 'Híbrido HD · ' : '') + source + ' · ' + fmtLocalTime(scene.current.datetime) + ' ARG' +
+        (useHybrid(scene) ? ' · Esri sin fecha única verificada' : '')
       : 'Relieve DEM · sin pasada satelital válida';
   }
   function displayRelief(active) {
@@ -138,6 +157,7 @@
     document.getElementById('reliefCaption').classList.toggle('hidden', !active);
     document.getElementById('reliefModeNote').classList.toggle('hidden', !active);
     document.body.classList.toggle('relief-active', active);
+    renderSatelliteLayers();
     reliefButton.setAttribute('aria-pressed', String(active));
     reliefLabel.textContent = active ? 'Volver a 2D' : 'Relieve 3D';
     reliefButton.title = active ? 'Volver al mapa 2D y al comparador' : 'Ver el terreno en tres dimensiones';
@@ -167,7 +187,6 @@
         exaggeration: Number(document.getElementById('reliefExaggeration').value),
         onWarning: setReliefWarning,
       });
-      updateRelief();
       displayRelief(true);
       reliefView.resize();
     } catch (err) {
@@ -512,7 +531,19 @@
       : 'Cobertura comparable no registrada en esta escena.';
     // The RGB view intentionally only draws the new-water mask, so the
     // unmodified RGB is still readable. Retain the other toggles for mask/SAR.
-    const rgbMode = state.mode === 'swipe';
+    const hybrid = useHybrid(sat);
+    document.getElementById('hybridControls').classList.toggle('hidden', !reliefView);
+    document.getElementById('hybridEnabled').disabled = !hybridAvailable(sat);
+    document.getElementById('hybridEnabled').checked = hybrid;
+    document.getElementById('standardModes').classList.toggle('hidden', hybrid);
+    document.getElementById('textureRow').classList.toggle('hidden', !hybrid || !sat.files.current_rgb_png);
+    document.getElementById('hybridInfo').textContent = !hybridAvailable(sat)
+      ? 'Esta pasada aún no tiene texturas híbridas.'
+      : !hybrid ? '' : 'Esri · mosaico de fechas variables sin fecha local verificada. ' +
+        (sat.files.current_rgb_png ? 'Agua RGB de la pasada con tinte ocre en la expansión.' : 'Radar · tonos ilustrativos de agua.') +
+        ' El color no mide turbidez.';
+    document.getElementById('satControlsWrap').classList.toggle('hybrid-active', hybrid);
+    const rgbMode = !hybrid && state.mode === 'swipe';
     for (const [id, fileKey, enabled] of [
       ['chkPermanent', 'permanent_png', state.showPermanent],
       ['chkReceded', 'receded_png', state.showReceded],
