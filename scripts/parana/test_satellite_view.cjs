@@ -41,6 +41,7 @@ async function harness(data) {
     };
   }
   const elements = new Map();
+  const body = element();
   const get = id => { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); };
   const modes = { mask: get('modeMask'), swipe: get('btnModeSwipe'), sar: get('btnModeSar') };
   for (const [mode, node] of Object.entries(modes)) node.dataset.mode = mode;
@@ -57,7 +58,7 @@ async function harness(data) {
   vm.runInNewContext(app, {
     L: { map: () => map, control: { zoom: layer }, tileLayer: layer, layerGroup: layer,
       divIcon: () => ({}), marker: layer, rectangle: layer, imageOverlay: layer },
-    document: { getElementById: get, createElement: element,
+    document: { body, getElementById: get, createElement: element,
       querySelectorAll: selector => selector === '.mode-chip' ? Object.values(modes) : [] },
     window: { addEventListener() {} }, requestAnimationFrame: cb => cb(),
     setInterval: (cb, ms) => intervals.set(ms, cb),
@@ -65,7 +66,7 @@ async function harness(data) {
     console,
   });
   await new Promise(resolve => setImmediate(resolve));
-  return { get, modes, layers, refresh: async next => { current = next; await intervals.get(600000)(); } };
+  return { get, body, modes, layers, refresh: async next => { current = next; await intervals.get(600000)(); } };
 }
 
 test('RGB starts by default even when radar is recommended; sensor modes are restored', async () => {
@@ -103,4 +104,18 @@ test('refresh follows the newest pass but retains a historical selection', async
   await ui.refresh(report(s1, [o3, o2, o1], '2026-12-29T02:00:00Z'));
   assert.equal(ui.get('sceneSelect').value, '2');
   assert([...ui.layers].some(l => String(l.url).startsWith('o1-current.png')));
+});
+
+test('desktop HUD can be hidden to the left and restored without resetting the view', async () => {
+  const ui = await harness(report([], [scene('o1', 'sentinel2')]));
+  ui.get('panelToggleBtn').click();
+  assert(ui.get('hudPanel').classes.has('collapsed'));
+  assert(ui.body.classes.has('panel-collapsed'));
+  assert.equal(ui.get('hudPanel').inert, true);
+  assert.equal(ui.get('panelToggleLabel').textContent, 'Mostrar panel');
+  ui.get('panelToggleBtn').click();
+  assert(!ui.get('hudPanel').classes.has('collapsed'));
+  assert(!ui.body.classes.has('panel-collapsed'));
+  assert.equal(ui.get('hudPanel').inert, false);
+  assert(ui.modes.swipe.classes.has('active'));
 });

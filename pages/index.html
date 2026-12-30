@@ -12,6 +12,24 @@
 <body>
   <div id="map" aria-label="Mapa satelital interactivo del río Paraná frente a Paraná y Santa Fe"></div>
 
+  <div id="reliefMap" class="relief-map" aria-label="Relieve tridimensional interactivo" aria-hidden="true" inert></div>
+
+  <div class="map-tools">
+    <button id="btnRelief" class="map-tool" type="button" aria-pressed="false" aria-controls="reliefMap" title="Ver el terreno en tres dimensiones">
+      <span aria-hidden="true">⛰</span> <span id="reliefToggleLabel">Relieve 3D</span>
+    </button>
+    <label id="reliefSettings" class="relief-settings hidden">Relieve
+      <select id="reliefExaggeration" aria-label="Exageración vertical del terreno">
+        <option value="1">×1</option><option value="2" selected>×2</option><option value="3">×3</option>
+      </select>
+    </label>
+  </div>
+  <p id="reliefWarning" class="relief-warning hidden" role="status"></p>
+  <div id="reliefCaption" class="relief-caption hidden">
+    <strong id="reliefSceneLabel">Relieve DEM</strong>
+    <span>Elevaciones de referencia · no representa altura actual del agua.</span>
+  </div>
+
   <!-- Swipe curtain overlay handle (only visible in Antes/Despues RGB mode) -->
   <div id="swipeControl" class="swipe-control hidden" aria-label="Comparador antes y después">
     <div id="swipeDivider" class="swipe-divider">
@@ -23,18 +41,22 @@
     <div class="swipe-badge swipe-badge-right" id="swipeRightLabel">Última pasada</div>
   </div>
 
-  <!-- Mobile toggle button -->
-  <button id="panelToggleBtn" class="panel-toggle-btn" type="button" aria-expanded="true" aria-controls="hudPanel">
-    <span id="toggleSummary">Río Paraná</span>
-    <span class="toggle-chevron">▾</span>
+  <!-- Persistent panel control, accessible even while the HUD is collapsed. -->
+  <button id="panelToggleBtn" class="panel-toggle-btn" type="button" aria-expanded="true" aria-controls="hudPanel" title="Ocultar panel lateral">
+    <span class="toggle-chevron" aria-hidden="true">‹</span>
+    <span id="panelToggleLabel">Ocultar panel</span>
+    <span id="toggleSummary" class="toggle-summary">Río Paraná</span>
   </button>
 
   <!-- Main floating HUD Panel -->
   <aside id="hudPanel" class="hud-panel" aria-label="Panel de datos hidrométricos y capas satelitales">
     <header class="hud-header">
-      <div>
-        <div class="eyebrow">ARCHEOSCOPE ORIGINS · MONITOR HIDROLÓGICO</div>
-        <h1>Río Paraná <span class="sub-loc">Paraná · Isla Curupí · Santa Fe</span></h1>
+      <div class="hud-brand">
+        <img id="brandEmblem" class="brand-emblem hidden" alt="" width="44" height="44" />
+        <div>
+          <div class="eyebrow">ARCHEOSCOPE ORIGINS · MONITOR HIDROLÓGICO</div>
+          <h1>Río Paraná <span class="sub-loc">Paraná · Isla Curupí · Santa Fe</span></h1>
+        </div>
       </div>
       <span id="stageBadge" class="stage-badge stage-normal">Cargando…</span>
     </header>
@@ -187,6 +209,7 @@
         </div>
 
         <p id="rgbLayerNote" class="source-note hidden">En RGB solo se superpone el agua nueva; las demás capas están disponibles en Máscara de agua o Radar VV.</p>
+        <p id="reliefModeNote" class="source-note hidden">En 3D se muestra la pasada seleccionada sobre el relieve. Volvé a 2D para usar el comparador Antes / Después.</p>
 
         <div class="opacity-row">
           <label for="opacitySlider">Opacidad capas</label>
@@ -224,6 +247,7 @@
         </p>
         <ul>
           <li><strong>Desfase temporal:</strong> el archivo diario INA puede demorar respecto de las lecturas de Prefectura; Sentinel-2 pasa cada ~5 días (si no hay nubes) y Sentinel-1 cada ~6–12 días. El mapa no interpola inundación entre pasadas. La altura asociada a cada escena es la observación diaria del mismo día local, no una medición simultánea.</li>
+          <li><strong>Relieve 3D:</strong> elevaciones de referencia de <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles / AWS Open Data</a>, con exageración visual ajustable. No contiene edificios 3D, no recalcula la inundación y no permite inferir cotas de agua ni anegamientos actuales.</li>
           <li><strong>Monte denso / islas arboladas:</strong> bajo copas cerradas (interior de Isla Curupí o islas santafesinas) el agua puede quedar parcialmente oculta para óptico y radar banda C.</li>
           <li><strong>Zonas urbanas ribereñas (10 m/px):</strong> útil para el borde general (Costanera Baja, Puerto Viejo, Bajada Grande), no para determinar anegamiento calle por calle o casa por casa. Las áreas se comparan únicamente en píxeles válidos en ambas escenas. No reemplaza los avisos de Defensa Civil.</li>
         </ul>

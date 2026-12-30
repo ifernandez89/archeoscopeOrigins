@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Monitor Paraná — visor de relieve y panel plegable (2026-12-30)
+
+- Vista 3D opcional con MapLibre GL JS (carga bajo demanda), imagen satelital y elevaciones Terrarium de Mapzen/AWS Open Data; navegación inclinada, rotación, centrado y exageración visual ×1/×2/×3. No modifica la máscara observada ni constituye simulación hidrológica.
+- En 3D se proyecta la pasada seleccionada y sus capas de agua sobre el terreno, con fecha visible; el comparador RGB deslizante continúa disponible en 2D. Retorno al mapa original conservando el encuadre y la selección.
+- Panel lateral desplazable hacia la izquierda en escritorio y móvil, con control permanente accesible y restauración sin cambiar las capas.
+- Integración del emblema local `pages/archeoscope_origins_emblem_final_1798638349800.jpg` como logo y favicon al cargar correctamente. El JPG aún debe incorporarse al repositorio; si falta, la interfaz sigue funcionando sin logo.
+- Pruebas de geometría, selección de capas 3D, cámara y panel plegable.
+
 ### Monitor Paraná — fidelidad hidrológica y satelital (2026-12-30)
 
 - Vista inicial óptica Antes / Después RGB de Sentinel-2 cuando existe un par válido, con radar o máscara como alternativa. Conserva la preferencia de vista por sensor y en la actualización sigue la pasada más reciente si no se seleccionó una histórica. En RGB solo se ofrece la superposición de agua nueva; las otras capas quedan disponibles en los modos compatibles. Aclaración explícita: la altura corresponde al INA del día, no al sensor satelital.

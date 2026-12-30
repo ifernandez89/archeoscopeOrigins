@@ -1,0 +1,160 @@
+// Optional WebGL terrain view. The scientific observation layers stay unchanged.
+const SDK = 'https://unpkg.com/maplibre-gl@6.23.1/dist/';
+export const DEM_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+const IMAGERY_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const DEM_CREDIT = '<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen Terrain Tiles / AWS Open Data</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">fuentes DEM</a>';
+
+export function terrainStyle(exaggeration = 2) {
+  return {
+    version: 8,
+    sources: {
+      imagery: {
+        type: 'raster', tiles: [IMAGERY_TILES], tileSize: 256, maxzoom: 18,
+        attribution: 'Esri World Imagery',
+      },
+      elevation: {
+        type: 'raster-dem', tiles: [DEM_TILES], encoding: 'terrarium', tileSize: 256,
+        maxzoom: 14, attribution: DEM_CREDIT,
+      },
+    },
+    layers: [
+      { id: 'background', type: 'background', paint: { 'background-color': '#0a1220' } },
+      { id: 'imagery', type: 'raster', source: 'imagery' },
+    ],
+    terrain: { source: 'elevation', exaggeration },
+  };
+}
+
+export function imageCorners(bounds) {
+  const [[south, west], [north, east]] = bounds;
+  return [[west, north], [east, north], [east, south], [west, south]];
+}
+
+// Only reproduce the selected real observation. No simulated flood surface.
+export function observationLayers(payload) {
+  const { scene, bounds, mode, opacity, showFlood, showPermanent, showReceded, showUnknown, version } = payload;
+  if (!scene?.files || !bounds) return [];
+  const files = scene.files;
+  const result = [];
+  const add = (id, key, alpha) => {
+    if (files[key]) result.push({ id, url: files[key] + '?v=' + encodeURIComponent(version || ''),
+      coordinates: imageCorners(bounds), opacity: alpha });
+  };
+  const rgb = mode === 'swipe' && files.current_rgb_png;
+  const sar = mode === 'sar' && files.sar_vv_png;
+  const alpha = opacity * (rgb ? 0.65 : sar ? 0.72 : 1);
+  if (rgb) add('capture', 'current_rgb_png', 1);
+  else if (sar) add('capture', 'sar_vv_png', 0.94);
+  if (!rgb && showPermanent) add('permanent', 'permanent_png', alpha);
+  if (showFlood) add('flood', 'flood_png', alpha);
+  if (!rgb && showUnknown) add('unknown', 'unknown_png', alpha);
+  if (!rgb && showReceded) add('receded', 'receded_png', alpha);
+  return result;
+}
+
+function deadline(promise, message, ms = 25000) {
+  let timer;
+  return Promise.race([promise, new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(message)), ms);
+  })]).finally(() => clearTimeout(timer));
+}
+
+let sdkPromise;
+function loadSDK() {
+  if (!sdkPromise) {
+    // Defer the external SDK and stylesheet until the user actually requests 3D.
+    sdkPromise = Promise.all([
+      import('https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs'),
+      new Promise((resolve, reject) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = SDK + 'maplibre-gl.css';
+        link.onload = resolve;
+        link.onerror = () => { link.remove(); reject(new Error('No se pudo cargar el estilo 3D')); };
+        document.head.appendChild(link);
+      }),
+    ]).then(([lib]) => lib).catch(err => { sdkPromise = null; throw err; });
+  }
+  return deadline(sdkPromise, 'El motor 3D no respondió a tiempo');
+}
+
+export async function createReliefView({ container, camera, exaggeration = 2, onWarning = () => {}, load = loadSDK }) {
+  const lib = await load();
+  let map;
+  const markers = [];
+  let markerSignature = '';
+  let layerSignature = '';
+  let layerIds = [];
+
+  try {
+    // Leaflet uses 256 px zoom convention; MapLibre uses 512 px.
+    map = new lib.Map({
+      container, style: terrainStyle(exaggeration),
+      center: [camera.lng, camera.lat], zoom: camera.zoom - 1,
+      pitch: 58, bearing: 0, minZoom: 9, maxZoom: 17, maxPitch: 75,
+      renderWorldCopies: false,
+      attributionControl: { compact: false },
+    });
+    map.addControl(new lib.NavigationControl({ visualizePitch: true }), 'top-right');
+    const loaded = new Promise((resolve, reject) => {
+      map.once('load', resolve);
+      map.on('error', event => {
+        // Incomplete tiles must never silently be presented as fully loaded terrain.
+        onWarning('Carga parcial de cartografía o relieve; revisá la conexión.');
+        if (!map.isStyleLoaded() && !event.sourceId) reject(event.error || new Error('No se pudo iniciar el mapa 3D'));
+      });
+      map.on('webglcontextlost', () => onWarning('WebGL interrumpido. Volvé a 2D o recargá el relieve.'));
+    });
+    await deadline(loaded, 'No se pudo cargar el relieve 3D a tiempo');
+  } catch (err) {
+    map?.remove();
+    throw err;
+  }
+
+  function sync(payload) {
+    const next = observationLayers(payload);
+    const signature = JSON.stringify(next.map(({ id, url, coordinates }) => [id, url, coordinates]));
+    if (signature !== layerSignature) {
+      for (const id of layerIds) {
+        if (map.getLayer(id)) map.removeLayer(id);
+        if (map.getSource(id)) map.removeSource(id);
+      }
+      layerIds = [];
+      for (const layer of next) {
+        const id = 'observation-' + layer.id;
+        map.addSource(id, { type: 'image', url: layer.url, coordinates: layer.coordinates,
+          attribution: 'Sentinel / Copernicus · detección ArcheoScope Origins' });
+        map.addLayer({ id, type: 'raster', source: id, paint: { 'raster-opacity': layer.opacity, 'raster-fade-duration': 0 } });
+        layerIds.push(id);
+      }
+      layerSignature = signature;
+    } else {
+      next.forEach(layer => map.setPaintProperty('observation-' + layer.id, 'raster-opacity', layer.opacity));
+    }
+
+    const landmarks = payload.showLandmarks ? payload.landmarks : [];
+    const key = JSON.stringify(landmarks);
+    if (key !== markerSignature) {
+      markers.splice(0).forEach(marker => marker.remove());
+      landmarks.forEach(lm => {
+        const node = document.createElement('div');
+        node.className = 'terrain-marker';
+        const chip = document.createElement('span');
+        chip.className = 'landmark-chip ' + lm.cls;
+        chip.textContent = lm.name;
+        node.appendChild(chip);
+        markers.push(new lib.Marker({ element: node, anchor: 'center' }).setLngLat([lm.coords[1], lm.coords[0]]).addTo(map));
+      });
+      markerSignature = key;
+    }
+  }
+
+  return {
+    sync,
+    setExaggeration(value) { map.setTerrain({ source: 'elevation', exaggeration: value }); },
+    reset(camera) { map.jumpTo({ center: [camera.lng, camera.lat], zoom: camera.zoom - 1, pitch: 58, bearing: 0 }); },
+    camera() { const center = map.getCenter(); return { lat: center.lat, lng: center.lng, zoom: map.getZoom() + 1 }; },
+    resize() { map.resize(); },
+    close() { markers.splice(0).forEach(marker => marker.remove()); map.remove(); },
+  };
+}

@@ -13,6 +13,7 @@
   --green: #10b981;
   --shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
   --radius: 14px;
+  --hud-width: 374px;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -131,7 +132,7 @@ html, body {
   top: 14px;
   left: 14px;
   bottom: 14px;
-  width: 374px;
+  width: var(--hud-width);
   max-width: calc(100vw - 28px);
   z-index: 500;
   background: var(--bg-panel);
@@ -147,6 +148,29 @@ html, body {
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+  transition: transform 220ms ease, opacity 220ms ease, visibility 220ms;
+}
+
+.hud-panel.collapsed {
+  transform: translateX(calc(-100% - 28px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.brand-emblem {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 9px;
+  object-fit: contain;
 }
 
 .hud-header {
@@ -803,8 +827,9 @@ html, body {
 }
 
 .swipe-badge-left {
-  left: 404px;
+  left: calc(var(--hud-width) + 30px);
   color: #e2e8f0;
+  transition: left 220ms ease;
 }
 
 .swipe-badge-right {
@@ -813,36 +838,113 @@ html, body {
   border-color: rgba(0, 229, 255, 0.5);
 }
 
-/* Mobile Toggle Button */
+/* Persistent HUD toggle: desktop and mobile */
 .panel-toggle-btn {
-  display: none;
+  display: inline-flex;
   position: fixed;
-  top: 12px;
-  left: 12px;
+  top: 14px;
+  left: calc(var(--hud-width) + 24px);
   z-index: 600;
   background: var(--bg-panel);
   color: var(--text);
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-size: 13px;
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 12px;
   font-weight: 700;
   box-shadow: var(--shadow);
   backdrop-filter: blur(12px);
   cursor: pointer;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
+  transition: left 220ms ease;
 }
 
-.hidden {
-  display: none !important;
+.toggle-chevron { font-size: 23px; line-height: 16px; color: var(--cyan); }
+.toggle-summary { display: none; }
+.panel-toggle-btn.is-collapsed { left: 14px; }
+.panel-toggle-btn.is-collapsed .toggle-summary { display: inline; color: var(--text-muted); font-size: 11px; }
+body.panel-collapsed .swipe-badge-left { left: 14px; }
+
+.hidden { display: none !important; }
+
+/* Optional genuine WebGL terrain map. Keep Leaflet alive behind it. */
+.relief-map {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  pointer-events: none;
+  background: #0a1220;
+}
+.relief-map.is-active { visibility: visible; pointer-events: auto; }
+body.relief-active #swipeControl { display: none !important; }
+body.relief-active #map .leaflet-control-container { visibility: hidden; }
+.map-tools {
+  position: fixed;
+  top: 14px;
+  right: 65px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  z-index: 610;
+}
+.map-tool, .relief-settings {
+  appearance: none;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  color: var(--text);
+  font: 700 12px var(--font-sans);
+  padding: 9px 11px;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+.map-tool { cursor: pointer; }
+.map-tool[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); }
+.map-tool:disabled { opacity: 0.65; cursor: wait; }
+.relief-settings { display: flex; align-items: center; gap: 5px; padding: 5px 8px; }
+.relief-settings select {
+  background: #142033; color: var(--text); border: 1px solid var(--border-strong);
+  border-radius: 5px; font: inherit; padding: 2px;
+}
+.relief-warning {
+  position: fixed; top: 57px; right: 65px; z-index: 620;
+  max-width: 320px; margin: 0;
+  color: #fde68a; background: var(--bg-panel); border: 1px solid #b45309;
+  border-radius: 8px; padding: 8px 11px; font-size: 12px;
+}
+.relief-caption {
+  position: fixed; bottom: 37px; right: 14px; z-index: 410;
+  display: flex; flex-direction: column; gap: 3px;
+  max-width: min(340px, calc(100vw - 28px));
+  background: var(--bg-panel); border: 1px solid var(--border);
+  border-radius: 9px; padding: 8px 11px; pointer-events: none;
+  font-size: 11px; color: var(--text-muted);
+}
+.relief-caption strong { color: var(--text); font-size: 12px; }
+.terrain-marker { pointer-events: none; }
+.terrain-marker .landmark-chip { display: block; transform: none; }
+.relief-map .maplibregl-ctrl-top-right { top: 12px; right: 12px; }
+.relief-map .maplibregl-ctrl-attrib { background: rgba(11,17,27,.88); color: var(--text-muted); font-size: 10px; }
+.relief-map .maplibregl-ctrl-attrib a { color: #7dd3fc; }
+.map-tool:focus-visible, .panel-toggle-btn:focus-visible, .relief-settings select:focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: 3px;
 }
 
+@media (max-width: 1000px) {
+  .map-tools { right: 58px; }
+  .relief-settings { position: absolute; top: 43px; right: 0; }
+  .relief-warning { top: 98px; }
+  .panel-toggle-btn.is-collapsed .toggle-summary { display: none; }
+}
 @media (max-width: 760px) {
-  .panel-toggle-btn {
-    display: inline-flex;
-  }
-
+  .panel-toggle-btn, .panel-toggle-btn.is-collapsed { left: 10px; top: 12px; }
+  .map-tools { top: 12px; right: 10px; }
+  .relief-warning { right: 10px; max-width: calc(100vw - 20px); }
+  .relief-map .maplibregl-ctrl-top-right { top: 95px; right: 3px; }
+  .leaflet-top.leaflet-right { top: 56px; right: 3px; }
   .hud-panel {
     top: 56px;
     left: 10px;
@@ -851,20 +953,13 @@ html, body {
     width: auto;
     max-width: none;
     max-height: calc(100vh - 68px);
-    transition: transform 200ms ease, opacity 200ms ease;
   }
-
-  .hud-panel.collapsed {
-    transform: translateY(-16px);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .swipe-badge-left {
-    left: 14px;
-  }
+  .relief-settings { z-index: 611; }
+  .swipe-badge-left { left: 14px; }
 }
-
+@media (prefers-reduced-motion: reduce) {
+  .hud-panel, .panel-toggle-btn, .swipe-badge-left { transition: none; }
+}
 
 /* Independent latest reading, archive and satellite quality */
 .live-report { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; }

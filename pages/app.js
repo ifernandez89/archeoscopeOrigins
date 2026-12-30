@@ -38,6 +38,19 @@
     activeBasemap: 'satellite',
   };
 
+  // Load the user-supplied emblem if present. A missing local asset does not
+  // break the deployed HUD; the favicon is registered only after it loads.
+  const emblem = document.getElementById('brandEmblem');
+  emblem.addEventListener('load', () => {
+    emblem.classList.remove('hidden');
+    const favicon = document.createElement('link');
+    favicon.rel = 'icon';
+    favicon.type = 'image/jpeg';
+    favicon.href = emblem.src;
+    document.head.appendChild(favicon);
+  }, { once: true });
+  emblem.src = 'archeoscope_origins_emblem_final_1798638349800.jpg';
+
   // Initialize Leaflet map
   const map = L.map('map', {
     center: DEFAULT_CENTER,
@@ -85,6 +98,91 @@
       iconSize: [0, 0],
     });
     L.marker(lm.coords, { icon, interactive: false }).addTo(landmarkGroup);
+  });
+
+  // Optional 3D view: same selected observation, independent camera and DEM.
+  let reliefView = null;
+  let reliefLoading = false;
+  const reliefButton = document.getElementById('btnRelief');
+  const reliefMap = document.getElementById('reliefMap');
+  const reliefLabel = document.getElementById('reliefToggleLabel');
+  const reliefWarning = document.getElementById('reliefWarning');
+
+  function setReliefWarning(message = '') {
+    reliefWarning.textContent = message;
+    reliefWarning.classList.toggle('hidden', !message);
+  }
+  function updateRelief() {
+    if (!reliefView) return;
+    const scene = sceneList()[state.sceneIndex];
+    reliefView.sync({
+      scene, bounds: state.data?.aoi?.leaflet_bounds, mode: state.mode,
+      opacity: state.opacity, showFlood: state.showFlood, showPermanent: state.showPermanent,
+      showReceded: state.showReceded, showUnknown: state.showUnknown,
+      showLandmarks: state.showLandmarks, landmarks: LANDMARKS,
+      version: state.data?.generated_at_utc,
+    });
+    const source = state.sensor === 'sentinel2' ? 'Sentinel-2' : 'Sentinel-1';
+    document.getElementById('reliefSceneLabel').textContent = scene
+      ? 'Pasada ' + source + ' · ' + fmtLocalTime(scene.current.datetime) + ' ARG'
+      : 'Relieve DEM · sin pasada satelital válida';
+  }
+  function displayRelief(active) {
+    reliefMap.classList.toggle('is-active', active);
+    reliefMap.inert = !active;
+    reliefMap.setAttribute('aria-hidden', String(!active));
+    const leafletContainer = map.getContainer();
+    leafletContainer.inert = active;
+    leafletContainer.setAttribute('aria-hidden', String(active));
+    document.getElementById('reliefSettings').classList.toggle('hidden', !active);
+    document.getElementById('reliefCaption').classList.toggle('hidden', !active);
+    document.getElementById('reliefModeNote').classList.toggle('hidden', !active);
+    document.body.classList.toggle('relief-active', active);
+    reliefButton.setAttribute('aria-pressed', String(active));
+    reliefLabel.textContent = active ? 'Volver a 2D' : 'Relieve 3D';
+    reliefButton.title = active ? 'Volver al mapa 2D y al comparador' : 'Ver el terreno en tres dimensiones';
+  }
+  function closeRelief() {
+    if (!reliefView) return;
+    const camera = reliefView.camera();
+    reliefView.close();
+    reliefView = null;
+    displayRelief(false);
+    setReliefWarning();
+    map.setView([camera.lat, camera.lng], Math.min(17, Math.max(11, camera.zoom)), { animate: false });
+    requestAnimationFrame(applySwipeClip);
+  }
+  reliefButton.addEventListener('click', async () => {
+    if (reliefView) { closeRelief(); return; }
+    if (reliefLoading) return;
+    reliefLoading = true;
+    reliefButton.disabled = true;
+    reliefLabel.textContent = 'Cargando 3D…';
+    setReliefWarning();
+    try {
+      const { createReliefView } = await import('./relief.mjs');
+      const center = map.getCenter();
+      reliefView = await createReliefView({
+        container: reliefMap, camera: { lat: center.lat, lng: center.lng, zoom: map.getZoom() },
+        exaggeration: Number(document.getElementById('reliefExaggeration').value),
+        onWarning: setReliefWarning,
+      });
+      updateRelief();
+      displayRelief(true);
+      reliefView.resize();
+    } catch (err) {
+      reliefView?.close();
+      reliefView = null;
+      displayRelief(false);
+      setReliefWarning('Relieve 3D no disponible. El mapa 2D sigue operativo.');
+      console.warn('Error iniciando relieve 3D:', err);
+    } finally {
+      reliefLoading = false;
+      reliefButton.disabled = false;
+    }
+  });
+  document.getElementById('reliefExaggeration').addEventListener('change', event => {
+    reliefView?.setExaggeration(Number(event.target.value));
   });
 
   // Formatting helpers
@@ -358,6 +456,7 @@
       noSatNotice.classList.remove('hidden');
       satControlsWrap.classList.add('hidden');
       document.getElementById('satLagBadge').textContent = 'Sin pasada válida';
+      updateRelief();
       return;
     }
 
@@ -463,6 +562,7 @@
       // Mask mode
       addWaterMasks(sat, bounds, cacheBust, state.opacity);
     }
+    updateRelief();
   }
 
   function addWaterMasks(sat, bounds, cacheBust, op) {
@@ -560,6 +660,7 @@
     state.showLandmarks = e.target.checked;
     if (state.showLandmarks) landmarkGroup.addTo(map);
     else map.removeLayer(landmarkGroup);
+    updateRelief();
   });
 
   document.getElementById('opacitySlider').addEventListener('input', (e) => {
@@ -570,11 +671,13 @@
     ['permanent', 'flood', 'receded', 'unknown'].forEach((k) => {
       if (state.overlays[k]) state.overlays[k].setOpacity(eff);
     });
+    updateRelief();
   });
 
   document.querySelectorAll('[data-basemap]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.basemap;
+      if (reliefView) closeRelief();
       if (target === state.activeBasemap) return;
       map.removeLayer(state.basemaps[state.activeBasemap]);
       state.basemaps[target].addTo(map);
@@ -586,16 +689,23 @@
   });
 
   document.getElementById('btnResetView').addEventListener('click', () => {
-    map.setView(DEFAULT_CENTER, DEFAULT_ZOOM, { animate: true });
+    if (reliefView) reliefView.reset({ lat: DEFAULT_CENTER[0], lng: DEFAULT_CENTER[1], zoom: DEFAULT_ZOOM });
+    else map.setView(DEFAULT_CENTER, DEFAULT_ZOOM, { animate: true });
   });
 
-  // Mobile HUD drawer toggle
+  // Persistent HUD drawer toggle
   const toggleBtn = document.getElementById('panelToggleBtn');
   const hudPanel = document.getElementById('hudPanel');
   toggleBtn.addEventListener('click', () => {
     const collapsed = hudPanel.classList.toggle('collapsed');
     toggleBtn.setAttribute('aria-expanded', String(!collapsed));
-    toggleBtn.querySelector('.toggle-chevron').textContent = collapsed ? '▸' : '▾';
+    hudPanel.inert = collapsed;
+    hudPanel.setAttribute('aria-hidden', String(collapsed));
+    toggleBtn.classList.toggle('is-collapsed', collapsed);
+    document.body.classList.toggle('panel-collapsed', collapsed);
+    toggleBtn.querySelector('.toggle-chevron').textContent = collapsed ? '›' : '‹';
+    document.getElementById('panelToggleLabel').textContent = collapsed ? 'Mostrar panel' : 'Ocultar panel';
+    toggleBtn.title = collapsed ? 'Mostrar panel lateral' : 'Ocultar panel lateral';
   });
 
   // Interactive swipe divider drag

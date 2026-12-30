@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { terrainStyle, imageCorners, observationLayers, createReliefView } from '../../pages/relief.mjs';
+
+const bounds = [[-31.78, -60.62], [-31.66, -60.46]];
+const payload = {
+  bounds, mode: 'swipe', opacity: 0.8, showFlood: true, showPermanent: true,
+  showUnknown: true, showReceded: true, showLandmarks: false, landmarks: [], version: '2026-12-30',
+  scene: { files: { current_rgb_png: 'data/current.png', baseline_rgb_png: 'data/baseline.png',
+    flood_png: 'data/flood.png', permanent_png: 'data/permanent.png', unknown_png: 'data/unknown.png',
+    receded_png: 'data/receded.png', sar_vv_png: 'data/radar.png' } },
+};
+
+test('terrain uses real Terrarium elevation tiles and a separate satellite texture', () => {
+  const style = terrainStyle(2);
+  assert.equal(style.terrain.source, 'elevation');
+  assert.equal(style.terrain.exaggeration, 2);
+  assert.equal(style.sources.elevation.type, 'raster-dem');
+  assert.equal(style.sources.elevation.encoding, 'terrarium');
+  assert.match(style.sources.elevation.tiles[0], /elevation-tiles-prod\/terrarium/);
+  assert.equal(style.sources.imagery.type, 'raster');
+  assert.equal(style.sources.elevation.maxzoom, 14);
+});
+
+test('capture is georeferenced in clockwise longitude/latitude order', () => {
+  assert.deepEqual(imageCorners(bounds), [[-60.62, -31.66], [-60.46, -31.66], [-60.46, -31.78], [-60.62, -31.78]]);
+});
+
+test('3D RGB displays only the selected current image and observed new water', () => {
+  const layers = observationLayers(payload);
+  assert.deepEqual(layers.map(l => l.id), ['capture', 'flood']);
+  assert.match(layers[0].url, /current\.png/);
+  assert.equal(layers[1].opacity, 0.52);
+  assert.deepEqual(layers[0].coordinates, imageCorners(bounds));
+  assert.deepEqual(observationLayers({ ...payload, scene: null }), []);
+});
+
+test('radar and mask use the selected toggle state, never infer more water', () => {
+  const layers = observationLayers({ ...payload, mode: 'sar', showFlood: false });
+  assert.deepEqual(layers.map(l => l.id), ['capture', 'permanent', 'unknown', 'receded']);
+  assert.match(layers[0].url, /radar\.png/);
+  assert.deepEqual(observationLayers({ ...payload, mode: 'mask', showPermanent: false }).map(l => l.id),
+    ['flood', 'unknown', 'receded']);
+});
+
+test('3D lifecycle syncs imagery, opacity, camera and removes resources when closed', async () => {
+  let map;
+  class FakeMap {
+    constructor(options) { map = this; this.options = options; this.layers = new Map(); this.sources = new Map(); }
+    addControl() {}
+    once(event, callback) { if (event === 'load') queueMicrotask(callback); }
+    on() {}
+    getLayer(id) { return this.layers.get(id); }
+    getSource(id) { return this.sources.get(id); }
+    addSource(id, source) { this.sources.set(id, source); }
+    addLayer(layer) { this.layers.set(layer.id, layer); }
+    removeLayer(id) { this.layers.delete(id); }
+    removeSource(id) { this.sources.delete(id); }
+    setPaintProperty(id, key, value) { this.layers.get(id).paint[key] = value; }
+    setTerrain(terrain) { this.options.style.terrain = terrain; }
+    getCenter() { return { lng: this.options.center[0], lat: this.options.center[1] }; }
+    getZoom() { return this.options.zoom; }
+    jumpTo(camera) { Object.assign(this.options, camera); }
+    resize() {}
+    remove() { this.removed = true; }
+  }
+  const camera = { lat: -31.72, lng: -60.53, zoom: 13 };
+  const view = await createReliefView({ container: {}, camera,
+    load: async () => ({ Map: FakeMap, NavigationControl: class {} }) });
+  assert.equal(map.options.zoom, 12);
+  assert.deepEqual(view.camera(), camera);
+  view.sync(payload);
+  assert.deepEqual([...map.layers.keys()], ['observation-capture', 'observation-flood']);
+  const flood = map.sources.get('observation-flood');
+  view.sync({ ...payload, opacity: 0.4 });
+  assert.equal(map.sources.get('observation-flood'), flood);
+  assert.equal(map.layers.get('observation-flood').paint['raster-opacity'], 0.26);
+  view.sync({ ...payload, scene: null });
+  assert.equal(map.layers.size, 0);
+  assert.equal(map.sources.size, 0);
+  view.setExaggeration(1);
+  assert.equal(map.options.style.terrain.exaggeration, 1);
+  view.close();
+  assert.equal(map.removed, true);
+});
