@@ -31,6 +31,7 @@
     showFlood: true,
     showPermanent: true,
     showReceded: false,
+    showEstimated: true,
     showLandmarks: true,
     overlays: {},
     aoiRect: null,
@@ -73,6 +74,9 @@
 
   map.createPane('waterFloodPane');
   map.getPane('waterFloodPane').style.zIndex = 270;
+
+  map.createPane('waterEstimatedPane');
+  map.getPane('waterEstimatedPane').style.zIndex = 275;
 
   // Basemaps
   state.basemaps.satellite = L.tileLayer(
@@ -129,28 +133,46 @@
     reliefWarning.textContent = message;
     reliefWarning.classList.toggle('hidden', !message);
   }
+  function activeHydroDynamic(scene) {
+    if (!scene || state.sceneIndex !== 0) return null;
+    const entry = state.data?.hydro_dynamic?.by_sensor?.[state.sensor];
+    if (!entry || entry.mode === 'aligned' || !entry.estimated_png) return null;
+    if (entry.snapshot_id && scene.snapshot_id && entry.snapshot_id !== scene.snapshot_id) return null;
+    return entry;
+  }
+
   function updateRelief() {
     if (!reliefView) return;
     const scene = sceneList()[state.sceneIndex];
+    const hd = activeHydroDynamic(scene);
     reliefView.sync({
       hybrid: useHybrid(scene), textureOpacity,
       scene, bounds: state.data?.aoi?.leaflet_bounds, mode: state.mode,
       opacity: state.opacity, showFlood: state.showFlood, showPermanent: state.showPermanent,
       showReceded: state.showReceded, showUnknown: state.showUnknown,
+      showEstimated: state.showEstimated, hydroDynamic: hd,
       showLandmarks: state.showLandmarks, landmarks: LANDMARKS,
       version: state.data?.generated_at_utc,
     });
     const source = state.sensor === 'sentinel2' ? 'Sentinel-2' : 'Sentinel-1';
+    const estTag = hd && state.showEstimated
+      ? ` · + ${hd.mode === 'recession' ? 'retracción' : 'expansión'} est. a ${fmtNum(hd.target_height_m)} m (${fmtSigned(hd.delta_m)})`
+      : '';
     document.getElementById('reliefSceneLabel').textContent = scene
       ? (useHybrid(scene) ? 'Híbrido HD · ' : '') + source + ' · ' + fmtLocalTime(scene.current.datetime) + ' ARG' +
-        (useHybrid(scene) ? ' · Esri sin fecha única verificada' : '')
+        estTag + (useHybrid(scene) ? ' · Esri sin fecha única verificada' : '')
       : 'Relieve DEM · sin pasada satelital válida';
     const captionNote = document.getElementById('reliefCaptionNote');
     if (captionNote) {
       const hasWater = Boolean(scene && (state.showFlood || state.showPermanent));
-      captionNote.textContent = hasWater
-        ? 'Animación superficial ilustrativa dentro del agua observada (no mide velocidad real) · Elevaciones de referencia.'
-        : 'Clic derecho + arrastrar para rotar e inclinar · Elevaciones de referencia; no representa altura actual del agua.';
+      if (hd && state.showEstimated) {
+        captionNote.textContent =
+          'Trama coral: estimación Fase 2 (no observada) · Agua animada ilustrativa · Elevaciones de referencia.';
+      } else {
+        captionNote.textContent = hasWater
+          ? 'Animación superficial ilustrativa dentro del agua observada (no mide velocidad real) · Elevaciones de referencia.'
+          : 'Clic derecho + arrastrar para rotar e inclinar · Elevaciones de referencia; no representa altura actual del agua.';
+      }
     }
   }
   function displayRelief(active) {
@@ -454,6 +476,10 @@
       const pImg = state.overlays.permanent.getElement();
       if (pImg) pImg.style.clipPath = `inset(0 0 0 ${leftPct.toFixed(2)}%)`;
     }
+    if (state.overlays.estimated) {
+      const eImg = state.overlays.estimated.getElement();
+      if (eImg) eImg.style.clipPath = `inset(0 0 0 ${leftPct.toFixed(2)}%)`;
+    }
 
     document.getElementById('swipeDivider').style.left = `${cutX}px`;
   }
@@ -536,6 +562,51 @@
     document.getElementById('coverageNote').textContent = Number.isFinite(m.valid_comparison_pct)
       ? `Cobertura comparable: ${fmtNum(m.valid_comparison_pct, 1)}% · cambio neto: ${fmtSigned(m.net_change_km2).replace(' m', ' km²')} · no extrapolado.`
       : 'Cobertura comparable no registrada en esta escena.';
+
+    // Phase 2: Hydro-dynamic estimated expansion/recession card & toggle
+    const hd = activeHydroDynamic(sat);
+    const hdCard = document.getElementById('hydroDynamicCard');
+    const rowEst = document.getElementById('rowEstimated');
+    if (hd) {
+      const isRec = hd.mode === 'recession';
+      const actionWord = isRec ? 'Retracción estimada' : 'Expansión estimada';
+      const refDay = fmtDayMonth(hd.reference_scene_date || sat.current.date);
+      const areaSign = isRec ? '−' : '+';
+      hdCard.classList.remove('hidden');
+      hdCard.classList.toggle('hd-recession', isRec);
+      rowEst.classList.remove('hidden');
+      const swEst = rowEst.querySelector('.swatch-estimated');
+      if (swEst) swEst.classList.toggle('is-recession', isRec);
+
+      document.getElementById('hdAreaBadge').textContent = `${areaSign}${fmtNum(hd.estimated_area_km2, 1)} km² est.`;
+      document.getElementById('hdTitle').textContent =
+        `${actionWord} a ${fmtNum(hd.target_height_m)} m (${fmtSigned(hd.delta_m)} desde pasada del ${refDay})`;
+      document.getElementById('lblEstimated').textContent =
+        `${actionWord} a ${fmtNum(hd.target_height_m)} m (${fmtSigned(hd.delta_m)})`;
+
+      const val = data.hydro_dynamic?.atlas?.validation;
+      const valTxt = val
+        ? ` · Validación atlas: IoU agua ${fmtNum(val.total_water_iou * 100, 0)}% (F1 exp. ${fmtNum(val.expansion_f1 * 100, 0)}%)`
+        : '';
+      const brkTxt = hd.bracket_low_m != null && hd.bracket_high_m != null
+        ? `Escalones atlas ${fmtNum(hd.bracket_low_m)}–${fmtNum(hd.bracket_high_m)} m`
+        : 'Atlas empírico Sentinel-2';
+      const capTxt = hd.extrapolated_capped
+        ? ` · Tope empírico en ${fmtNum(hd.atlas_max_m)} m (sin extrapolar más arriba).`
+        : '';
+      const histTxt = hd.uses_historical_2016
+        ? ' Incluye pasadas de crecida 2016 (morfología/defensas pueden variar).'
+        : '';
+      document.getElementById('hdDetail').textContent =
+        `${brkTxt} + DEM GLO-30 + conectividad hidráulica${valTxt}.${capTxt}${histTxt} Separado de los km² observados.`;
+
+      const chkEst = document.getElementById('chkEstimated');
+      chkEst.disabled = false;
+      chkEst.checked = state.showEstimated;
+    } else {
+      hdCard.classList.add('hidden');
+      rowEst.classList.add('hidden');
+    }
     // The RGB view intentionally only draws the new-water mask, so the
     // unmodified RGB is still readable. Retain the other toggles for mask/SAR.
     const hybrid = useHybrid(sat);
@@ -583,6 +654,13 @@
         }).addTo(map);
         state.overlays.flood.once('load', applySwipeClip);
       }
+      if (state.showEstimated && hd?.estimated_png) {
+        state.overlays.estimated = L.imageOverlay(hd.estimated_png + cacheBust, bounds, {
+          opacity: Math.min(1, state.opacity * 0.92),
+          pane: 'waterEstimatedPane',
+        }).addTo(map);
+        state.overlays.estimated.once('load', applySwipeClip);
+      }
 
       document.getElementById('swipeLeftLabel').textContent =
         `Normal · ${fmtDayMonth(sat.baseline.date)} (${fmtNum(sat.baseline.river_height_at_capture_m)} m)`;
@@ -596,15 +674,15 @@
         opacity: 0.94,
         pane: 'satRgbCurrPane',
       }).addTo(map);
-      addWaterMasks(sat, bounds, cacheBust, state.opacity * 0.72);
+      addWaterMasks(sat, bounds, cacheBust, state.opacity * 0.72, hd);
     } else {
       // Mask mode
-      addWaterMasks(sat, bounds, cacheBust, state.opacity);
+      addWaterMasks(sat, bounds, cacheBust, state.opacity, hd);
     }
     updateRelief();
   }
 
-  function addWaterMasks(sat, bounds, cacheBust, op) {
+  function addWaterMasks(sat, bounds, cacheBust, op, hd) {
     if (state.showPermanent && sat.files.permanent_png) {
       state.overlays.permanent = L.imageOverlay(sat.files.permanent_png + cacheBust, bounds, {
         opacity: op,
@@ -615,6 +693,12 @@
       state.overlays.flood = L.imageOverlay(sat.files.flood_png + cacheBust, bounds, {
         opacity: op,
         pane: 'waterFloodPane',
+      }).addTo(map);
+    }
+    if (state.showEstimated && hd?.estimated_png) {
+      state.overlays.estimated = L.imageOverlay(hd.estimated_png + cacheBust, bounds, {
+        opacity: Math.min(1, state.opacity * 0.92),
+        pane: 'waterEstimatedPane',
       }).addTo(map);
     }
     if (state.showUnknown && sat.files.unknown_png) {
@@ -683,6 +767,10 @@
     renderSatelliteLayers();
   });
 
+  document.getElementById('chkEstimated').addEventListener('change', (e) => {
+    state.showEstimated = e.target.checked;
+    renderSatelliteLayers();
+  });
   document.getElementById('chkFlood').addEventListener('change', (e) => {
     state.showFlood = e.target.checked;
     renderSatelliteLayers();
@@ -710,6 +798,7 @@
     ['permanent', 'flood', 'receded', 'unknown'].forEach((k) => {
       if (state.overlays[k]) state.overlays[k].setOpacity(eff);
     });
+    if (state.overlays.estimated) state.overlays.estimated.setOpacity(Math.min(1, state.opacity * 0.92));
     updateRelief();
   });
 

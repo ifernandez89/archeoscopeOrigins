@@ -113,6 +113,25 @@ test('hybrid keeps texture and water opacity independent, including radar withou
   assert.deepEqual(observationLayers(args).map(l => l.id), ['permanent','flood']);
 });
 
+test('Phase 2 estimated layer renders separately in 3D hybrid and standard modes without contaminating motion masks', () => {
+  const files = { current_rgb_png: 'rgb.png', hybrid_permanent_png: 'mud.png', hybrid_flood_png: 'ochre.png', flood_png: 'f.png', permanent_png: 'p.png' };
+  const hd = { mode: 'expansion', estimated_png: 'data/hydro_dynamic/estimated_sentinel2.png', delta_m: 0.65 };
+  const hybridArgs = { ...payload, hybrid: true, showEstimated: true, hydroDynamic: hd, scene: { files } };
+  const layers = observationLayers(hybridArgs);
+  assert.deepEqual(layers.map(l => l.id), ['capture', 'permanent', 'flood', 'estimated']);
+  assert.match(layers[3].url, /estimated_sentinel2\.png/);
+  // Motion masks remain strictly clipped to observed water, excluding estimated polygons.
+  assert.deepEqual(waterMotionMaskUrls(hybridArgs), ['mud.png?v=2026-12-30', 'ochre.png?v=2026-12-30']);
+  // Turning off showEstimated removes estimated layer cleanly.
+  assert.deepEqual(
+    observationLayers({ ...hybridArgs, showEstimated: false }).map(l => l.id),
+    ['capture', 'permanent', 'flood'],
+  );
+  // Standard RGB mode also shows separated estimated layer when enabled.
+  const stdLayers = observationLayers({ ...payload, showEstimated: true, hydroDynamic: hd, scene: { files } });
+  assert.deepEqual(stdLayers.map(l => l.id), ['capture', 'flood', 'estimated']);
+});
+
 test('natural water motion stays subtle and clips strictly to active observed water masks', () => {
   assert.equal(WATER_MOTION_NATURAL.id, 'natural');
   assert(WATER_MOTION_NATURAL.opacity > 0 && WATER_MOTION_NATURAL.opacity <= 0.4);

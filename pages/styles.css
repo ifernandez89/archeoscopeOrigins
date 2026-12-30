@@ -979,3 +979,78 @@ body.relief-active #map .leaflet-control-container { visibility: hidden; }
 #hybridControls .check-item { font-weight: 700; }
 .hybrid-active .swatch-flood { background: #d2a15e; box-shadow: none; }
 .hybrid-active .swatch-perm { background: #866e51; }
+
+/* Phase 2: Hydro-dynamic estimated expansion/recession (visually distinct from observed water) */
+.hd-card {
+  background: rgba(244, 63, 94, 0.10);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hd-card.hd-recession {
+  background: rgba(167, 139, 250, 0.10);
+  border-color: rgba(167, 139, 250, 0.45);
+}
+.hd-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hd-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(244, 63, 94, 0.22);
+  color: #fda4af;
+  border: 1px solid rgba(251, 113, 133, 0.5);
+}
+.hd-card.hd-recession .hd-badge {
+  background: rgba(167, 139, 250, 0.22);
+  color: #ddd6fe;
+  border-color: rgba(167, 139, 250, 0.5);
+}
+.hd-area {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fda4af;
+}
+.hd-card.hd-recession .hd-area { color: #ddd6fe; }
+.hd-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+.hd-detail {
+  margin: 0;
+  font-size: 10.8px;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+.check-item-estimated {
+  font-weight: 600;
+  color: #ffe4e6;
+}
+.swatch-estimated {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255, 138, 101, 0.92) 0 2px,
+    rgba(244, 63, 94, 0.36) 2px 5px
+  );
+  border: 1px solid #fb7185;
+}
+.swatch-estimated.is-recession {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(196, 181, 253, 0.9) 0 2px,
+    rgba(148, 163, 184, 0.35) 2px 5px
+  );
+  border-color: #a78bfa;
+}

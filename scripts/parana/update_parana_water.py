@@ -25,6 +25,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from hybrid_water import prepare_hybrid
+from hydro_atlas import compute_hydro_dynamic_for_archive, ensure_empirical_atlas
 from snapshot_archive import load_archive, preserve_snapshot, refresh_archive
 
 import numpy as np
@@ -769,6 +770,33 @@ def main() -> None:
     available = [sensor for sensor, meta in latest_sats.items() if meta]
     recommended_sensor = max(available, key=lambda sensor: latest_sats[sensor]["current"]["datetime"]) if available else None
 
+    hydro_dynamic = None
+    try:
+        atlas_arrays, atlas_meta = ensure_empirical_atlas(
+            out_dir=out_dir,
+            bbox_wgs84=BBOX_WGS84,
+            http_json=http_json,
+            read_cog_to_grid=read_cog_to_grid,
+            clean_binary_mask=clean_binary_mask,
+            bbox_contains=bbox_contains,
+            ina_obs_url=INA_OBS_URL,
+            arg_tz=ARG_TZ,
+            px_area_km2=PX_AREA_KM2,
+            resampling_bilinear=Resampling.bilinear,
+            resampling_nearest=Resampling.nearest,
+            skip_build=args.skip_satellite,
+        )
+        hydro_dynamic = compute_hydro_dynamic_for_archive(
+            out_dir=out_dir,
+            latest_sats=latest_sats,
+            latest_hydrometry=hydrometry["latest"],
+            atlas_arrays=atlas_arrays,
+            atlas_meta=atlas_meta,
+            px_area_km2=PX_AREA_KM2,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"[HYDRO-DYNAMIC] WARNING: Phase 2 skipped due to error: {exc}")
+
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "aoi": {
@@ -787,6 +815,7 @@ def main() -> None:
         "satellite_status": satellite_status,
         "satellites": latest_sats,
         "satellite_history": archive,
+        "hydro_dynamic": hydro_dynamic,
     }
 
     status_path = out_dir / "parana_status.json"

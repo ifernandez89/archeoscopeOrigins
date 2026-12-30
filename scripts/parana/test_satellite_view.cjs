@@ -119,3 +119,49 @@ test('desktop HUD can be hidden to the left and restored without resetting the v
   assert.equal(ui.get('hudPanel').inert, false);
   assert(ui.modes.swipe.classes.has('active'));
 });
+
+test('Phase 2 estimated expansion is enabled by default on latest pass, toggleable, and hidden on older scenes', async () => {
+  const o1 = scene('o1', 'sentinel2');
+  const o2 = scene('o2', 'sentinel2');
+  const data = {
+    ...report([], [o1, o2]),
+    hydro_dynamic: {
+      status: 'ready',
+      atlas: { validation: { total_water_iou: 0.94, expansion_f1: 0.72 } },
+      by_sensor: {
+        sentinel2: {
+          mode: 'expansion',
+          snapshot_id: 'o1',
+          reference_scene_date: '2026-12-06',
+          target_height_m: 5.81,
+          delta_m: 0.65,
+          bracket_low_m: 5.6,
+          bracket_high_m: 5.96,
+          estimated_area_km2: 4.3,
+          uses_historical_2016: true,
+          estimated_png: 'data/hydro_dynamic/estimated_sentinel2.png',
+        },
+      },
+    },
+  };
+  const ui = await harness(data);
+  assert(!ui.get('hydroDynamicCard').classes.has('hidden'));
+  assert(!ui.get('rowEstimated').classes.has('hidden'));
+  assert.equal(ui.get('chkEstimated').checked, true);
+  assert.match(ui.get('hdTitle').textContent, /5,81 m/);
+  assert.match(ui.get('hdTitle').textContent, /\+0,65 m/);
+  assert([...ui.layers].some(l => String(l.url).includes('estimated_sentinel2.png')));
+
+  // Toggling chkEstimated off removes the estimated overlay while keeping observed layers intact.
+  ui.get('chkEstimated').checked = false;
+  ui.get('chkEstimated').change();
+  assert(![...ui.layers].some(l => String(l.url).includes('estimated_sentinel2.png')));
+  assert([...ui.layers].some(l => String(l.url).startsWith('o1-current.png')));
+
+  // Re-enabling and switching to an older historical scene hides today's estimate.
+  ui.get('chkEstimated').checked = true;
+  ui.get('chkEstimated').change();
+  ui.get('sceneSelect').change('1');
+  assert(ui.get('hydroDynamicCard').classes.has('hidden'));
+  assert(![...ui.layers].some(l => String(l.url).includes('estimated_sentinel2.png')));
+});

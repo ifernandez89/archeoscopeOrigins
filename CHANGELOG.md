@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Monitor Paraná — Fase 2: HYDRO-DYNAMIC, expansión estimada a altura diaria INA (2026-12-30)
+
+- Agregado motor `scripts/parana/hydro_atlas.py` integrado en `update_parana_water.py`: construye y cachea en `pages/data/atlas/` un **atlas empírico multi-pasada** con escenas reales Sentinel-2 L2A (2016–2026, 2,70 m a 6,13 m vía Planetary Computer sin credenciales), combinado con **Copernicus DEM GLO-30** (exclusión de barrancas y ordenamiento fino dentro del escalón), **conectividad hidráulica** enraizada en el cauce observado y **autovalidación *leave-one-stage-out*** (IoU/F1).
+- En cada corrida de 3 h del INA, genera la capa separada `pages/data/hydro_dynamic/estimated_<sensor>.png` (trama diagonal coral con borde fino para expansión; trama violeta para retracción) cuando `|Δ| ≥ 0,15 m` respecto de la última pasada satelital, manteniendo los km² estimados estrictamente separados de los observados y sin extrapolar por encima de la máxima pasada histórica del atlas.
+- Integrada en 2D (`pages/app.js`), 3D (`pages/relief.mjs`, compatible con Híbrido HD y agua animada Natural) y tarjeta dedicada en el HUD (`pages/index.html`, `pages/styles.css`) **activa por defecto** con control independiente y nota transparente sobre pasadas históricas de 2016.
+- Nuevas pruebas unitarias en `scripts/parana/test_hydro_atlas.py`, `scripts/parana/test_relief.mjs` y `scripts/parana/test_satellite_view.cjs`.
+
 ### Monitor Paraná — Fase 1: movimiento superficial sutil del agua en 3D (2026-12-30)
 
 - Conservado el estado base del modo Híbrido HD mediante la etiqueta Git `parana-hybrid-hd-v1` (`c2066b3`).

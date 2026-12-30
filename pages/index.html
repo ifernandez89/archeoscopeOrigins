@@ -188,8 +188,24 @@
         </div>
 
         <p id="coverageNote" class="source-note"></p>
+
+        <!-- Phase 2: Hydro-dynamic estimated expansion/recession (strictly separated from observed metrics) -->
+        <div id="hydroDynamicCard" class="hd-card hidden" aria-label="Estimación dinámica a altura actual del INA">
+          <div class="hd-card-head">
+            <span class="hd-badge">FASE 2 · ESTIMADO</span>
+            <strong id="hdAreaBadge" class="hd-area">+-- km² est.</strong>
+          </div>
+          <div id="hdTitle" class="hd-title">Expansión estimada a altura INA actual</div>
+          <p id="hdDetail" class="hd-detail"></p>
+        </div>
+
         <!-- Layer toggles & opacity -->
         <div class="layer-toggles">
+          <label class="check-item check-item-estimated hidden" id="rowEstimated">
+            <input type="checkbox" id="chkEstimated" checked />
+            <span class="swatch swatch-estimated"></span>
+            <span id="lblEstimated">Expansión estimada a hoy (Fase 2)</span>
+          </label>
           <label class="check-item">
             <input type="checkbox" id="chkFlood" checked />
             <span class="swatch swatch-flood"></span>
@@ -255,6 +271,7 @@
           y <strong>Sentinel-2 L2A</strong> (índice MNDWI/NDWI + máscara de nubes SCL, 10–20 m), comparadas contra una escena real de aguas normales (~2,5–2,8 m).
         </p>
         <ul>
+          <li><strong>Expansión estimada (Fase 2 — HYDRO-DYNAMIC):</strong> cuando la altura diaria INA difiere en ≥ 15 cm respecto de la última pasada satelital, se estima el avance o retroceso mediante un <em>atlas empírico multi-pasada</em> (escenas reales Sentinel-2 de 2016–2026 entre 2,7 m y 6,13 m), conectividad hidráulica al cauce observado y ordenamiento fino por <a href="https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30" target="_blank" rel="noopener noreferrer">Copernicus DEM GLO-30</a> (con exclusión de barrancas). Se dibuja aparte en trama coral y nunca se mezcla con los km² observados. Las cotas altas (&gt; 5,44 m) incluyen pasadas de 2016, por lo que bancos de arena o defensas modificadas desde entonces pueden diferir.</li>
           <li><strong>Desfase temporal:</strong> el archivo diario INA puede demorar respecto de las lecturas de Prefectura; Sentinel-2 pasa cada ~5 días (si no hay nubes) y Sentinel-1 cada ~6–12 días. El mapa no interpola inundación entre pasadas. La altura asociada a cada escena es la observación diaria del mismo día local, no una medición simultánea.</li>
           <li><strong>Relieve 3D:</strong> elevaciones de referencia de <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles / AWS Open Data</a>, con exageración visual ajustable. No contiene edificios 3D, no recalcula la inundación y no permite inferir cotas de agua ni anegamientos actuales.</li>
           <li><strong>Monte denso / islas arboladas:</strong> bajo copas cerradas (interior de Isla Curupí o islas santafesinas) el agua puede quedar parcialmente oculta para óptico y radar banda C.</li>

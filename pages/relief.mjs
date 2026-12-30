@@ -62,20 +62,24 @@ export function imageCorners(bounds) {
   return [[west, north], [east, north], [east, south], [west, south]];
 }
 
-// Only reproduce the selected real observation. No simulated flood surface.
+// Reproduce the selected real observation plus optional clearly-separated Phase 2 estimate.
 export function observationLayers(payload) {
   const { scene, bounds, mode, opacity, showFlood, showPermanent, showReceded, showUnknown, version } = payload;
   if (!scene?.files || !bounds) return [];
   const files = scene.files;
   const result = [];
-  const add = (id, key, alpha) => {
-    if (files[key]) result.push({ id, url: files[key] + '?v=' + encodeURIComponent(version || ''),
+  const addUrl = (id, path, alpha) => {
+    if (path) result.push({ id, url: path + '?v=' + encodeURIComponent(version || ''),
       coordinates: imageCorners(bounds), opacity: alpha });
   };
+  const add = (id, key, alpha) => addUrl(id, files[key], alpha);
+  const estPng = payload.showEstimated ? payload.hydroDynamic?.estimated_png : null;
+
   if (payload.hybrid) {
     add('capture', 'current_rgb_png', payload.textureOpacity ?? 0.18);
     if (showPermanent) add('permanent', 'hybrid_permanent_png', opacity);
     if (showFlood) add('flood', 'hybrid_flood_png', opacity);
+    if (estPng) addUrl('estimated', estPng, Math.min(1, opacity * 0.92));
     if (showUnknown) add('unknown', 'unknown_png', opacity);
     if (showReceded) add('receded', 'receded_png', opacity);
     return result;
@@ -87,6 +91,7 @@ export function observationLayers(payload) {
   else if (sar) add('capture', 'sar_vv_png', 0.94);
   if (!rgb && showPermanent) add('permanent', 'permanent_png', alpha);
   if (showFlood) add('flood', 'flood_png', alpha);
+  if (estPng) addUrl('estimated', estPng, Math.min(1, opacity * 0.92));
   if (!rgb && showUnknown) add('unknown', 'unknown_png', alpha);
   if (!rgb && showReceded) add('receded', 'receded_png', alpha);
   return result;
