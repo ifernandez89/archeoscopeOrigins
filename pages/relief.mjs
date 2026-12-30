@@ -62,9 +62,12 @@ export function imageCorners(bounds) {
   return [[west, north], [east, north], [east, south], [west, south]];
 }
 
-// Reproduce the selected real observation plus optional clearly-separated Phase 2 estimate.
+// Reproduce the latest real observation + NDVI vegetation under hillshade + literal Phase 2 water.
 export function observationLayers(payload) {
-  const { scene, bounds, mode, opacity, showFlood, showPermanent, showReceded, showUnknown, version } = payload;
+  const {
+    scene, bounds, mode, opacity, showFlood, showPermanent, showReceded, showUnknown,
+    showVegetation = true, vegetationUrl, version,
+  } = payload;
   if (!scene?.files || !bounds) return [];
   const files = scene.files;
   const result = [];
@@ -73,15 +76,19 @@ export function observationLayers(payload) {
       coordinates: imageCorners(bounds), opacity: alpha });
   };
   const add = (id, key, alpha) => addUrl(id, files[key], alpha);
+  const vegPath = showVegetation ? (vegetationUrl || files.vegetation_png || null) : null;
+
   if (payload.risingActive) {
     if (payload.hybrid) add('capture', 'current_rgb_png', payload.textureOpacity ?? 0.18);
     else if (mode === 'sar') add('capture', 'sar_vv_png', 0.94);
+    if (vegPath) addUrl('vegetation', vegPath, 0.62);
     return result;
   }
   const estPng = payload.showEstimated ? payload.hydroDynamic?.estimated_png : null;
 
   if (payload.hybrid) {
     add('capture', 'current_rgb_png', payload.textureOpacity ?? 0.18);
+    if (vegPath) addUrl('vegetation', vegPath, 0.62);
     if (showPermanent) add('permanent', 'hybrid_permanent_png', opacity);
     if (showFlood) add('flood', 'hybrid_flood_png', opacity);
     if (estPng) addUrl('estimated', estPng, Math.min(1, opacity * 0.92));
@@ -94,6 +101,7 @@ export function observationLayers(payload) {
   const alpha = opacity * (rgb ? 0.65 : sar ? 0.72 : 1);
   if (rgb) add('capture', 'current_rgb_png', 1);
   else if (sar) add('capture', 'sar_vv_png', 0.94);
+  if (vegPath) addUrl('vegetation', vegPath, 0.62);
   if (!rgb && showPermanent) add('permanent', 'permanent_png', alpha);
   if (showFlood) add('flood', 'flood_png', alpha);
   if (estPng) addUrl('estimated', estPng, Math.min(1, opacity * 0.92));
@@ -339,7 +347,8 @@ export async function createReliefView({
         const id = 'observation-' + layer.id;
         // MapLibre source_image spec only permits { type, url, coordinates }.
         map.addSource(id, { type: 'image', url: layer.url, coordinates: layer.coordinates });
-        const beforeId = layer.id === 'capture' ? hillshadeId : undefined;
+        // Place satellite capture and NDVI vegetation BELOW terrain-hillshade so 3D relief shadows drape over foliage.
+        const beforeId = (layer.id === 'capture' || layer.id === 'vegetation') ? hillshadeId : undefined;
         map.addLayer(
           { id, type: 'raster', source: id, paint: { 'raster-opacity': layer.opacity, 'raster-fade-duration': 0 } },
           beforeId,

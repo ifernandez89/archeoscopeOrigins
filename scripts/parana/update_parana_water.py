@@ -326,6 +326,16 @@ def save_rgb_png(rgb_chw: np.ndarray, out_path: Path) -> None:
     Image.fromarray(rgb).save(out_path, optimize=True)
 
 
+def save_vegetation_png(rgb_chw: np.ndarray, ndvi: np.ndarray, valid: np.ndarray, out_path: Path) -> None:
+    rgb = np.transpose(rgb_chw, (1, 2, 0)).astype(np.uint8)
+    alpha = np.clip((ndvi - 0.15) / 0.35, 0.0, 1.0)
+    alpha = np.where(valid & np.isfinite(ndvi), alpha, 0.0)
+    rgba = np.dstack((rgb, (alpha * 235).astype(np.uint8)))
+    # Quantize to 256-color RGBA palette (FASTOCTREE) to cut PNG size ~4x with clean foliage edges
+    img = Image.fromarray(rgba, mode="RGBA").quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+    img.save(out_path, optimize=True)
+
+
 def compute_s2_water(item: dict[str, Any]) -> tuple[np.ndarray, np.ndarray, float]:
     """Compute MNDWI/NDWI/SCL water mask on EPSG:3857 grid for a Sentinel-2 L2A STAC item."""
     assets = item["assets"]
@@ -485,6 +495,18 @@ def process_sentinel2(
     save_rgb_png(curr_rgb, out_dir / "s2_current_rgb.png")
     save_rgb_png(base_rgb, out_dir / "s2_baseline_rgb.png")
 
+    raw_red = read_cog_to_grid(chosen_curr["assets"]["red"]["href"], Resampling.bilinear)
+    raw_nir = read_cog_to_grid(chosen_curr["assets"]["nir"]["href"], Resampling.bilinear)
+    red, valid_red = scale_s2_band(raw_red, chosen_curr["assets"]["red"])
+    nir, valid_nir = scale_s2_band(raw_nir, chosen_curr["assets"]["nir"])
+    ndvi = (nir - red) / (nir + red + 1e-5)
+    save_vegetation_png(
+        curr_rgb,
+        ndvi,
+        curr_valid & valid_red & valid_nir,
+        out_dir / "s2_vegetation.png",
+    )
+
     curr_area = round(float(curr_water[both_valid].sum()) * PX_AREA_KM2, 2)
     base_area = round(float(base_water[both_valid].sum()) * PX_AREA_KM2, 2)
     new_area = round(float(new_flood.sum()) * PX_AREA_KM2, 2)
@@ -527,6 +549,7 @@ def process_sentinel2(
             "unknown_png": "data/s2_unknown.png",
             "current_rgb_png": "data/s2_current_rgb.png",
             "baseline_rgb_png": "data/s2_baseline_rgb.png",
+            "vegetation_png": "data/s2_vegetation.png",
         },
     }
 

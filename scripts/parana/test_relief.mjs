@@ -45,6 +45,55 @@ test('3D RGB displays only the selected current image and observed new water', (
   assert.deepEqual(observationLayers({ ...payload, scene: null }), []);
 });
 
+test('vegetation NDVI texture is enabled by default, supports cross-sensor fallback, and renders below terrain-hillshade', async () => {
+  const vegetationPayload = {
+    ...payload,
+    scene: { files: { ...payload.scene.files, vegetation_png: 'data/vegetation.png' } },
+  };
+  assert.deepEqual(observationLayers(vegetationPayload).map(l => [l.id, l.opacity]), [
+    ['capture', 1],
+    ['vegetation', 0.62],
+    ['flood', 0.52],
+  ]);
+  // Cross-sensor fallback (Sentinel-1 scene using latest Sentinel-2 vegetationUrl)
+  const s1WithVeg = { ...payload, mode: 'sar', vegetationUrl: 'data/s2_veg.png' };
+  const s1Layers = observationLayers(s1WithVeg);
+  assert(s1Layers.some(l => l.id === 'vegetation' && l.url.startsWith('data/s2_veg.png')));
+
+  // Verify vegetation is added BEFORE terrain-hillshade in MapLibre so 3D shading drapes over foliage
+  const beforeMap = {};
+  class HillshadeFakeMap {
+    constructor(options) {
+      this.options = options;
+      this.layers = new Map([['terrain-hillshade', { id: 'terrain-hillshade', type: 'hillshade' }]]);
+      this.sources = new Map();
+    }
+    addControl() {}
+    once(event, cb) { if (event === 'load') queueMicrotask(cb); }
+    on() {}
+    getLayer(id) { return this.layers.get(id); }
+    getSource(id) { return this.sources.get(id); }
+    addSource(id, src) { this.sources.set(id, src); }
+    addLayer(layer, beforeId) { this.layers.set(layer.id, layer); beforeMap[layer.id] = beforeId; }
+    removeLayer(id) { this.layers.delete(id); }
+    removeSource(id) { this.sources.delete(id); }
+    setPaintProperty() {}
+    getCenter() { return { lng: -60.53, lat: -31.72 }; }
+    getZoom() { return 12; }
+    remove() {}
+  }
+  const view = await createReliefView({
+    container: {},
+    camera: { lat: -31.72, lng: -60.53, zoom: 13 },
+    load: async () => ({ Map: HillshadeFakeMap, NavigationControl: class {} }),
+  });
+  view.sync(vegetationPayload);
+  assert.equal(beforeMap['observation-capture'], 'terrain-hillshade');
+  assert.equal(beforeMap['observation-vegetation'], 'terrain-hillshade');
+  assert.equal(beforeMap['observation-flood'], undefined);
+  view.close();
+});
+
 test('radar and mask use the selected toggle state, never infer more water', () => {
   const layers = observationLayers({ ...payload, mode: 'sar', showFlood: false });
   assert.deepEqual(layers.map(l => l.id), ['capture', 'permanent', 'unknown', 'receded']);

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Río Paraná — Extensión Real de Agua y Altura Actual (Paraná / Santa Fe)</title>
-  <meta name="description" content="Monitor satelital e hidrométrico del río Paraná frente a la ciudad de Paraná: extensión real del agua (Sentinel-1 SAR y Sentinel-2 MNDWI) y lectura oficial del INA / Prefectura Naval Argentina." />
+  <title>Río Paraná — Avance de la Creciente y Altura Actual (Paraná / Santa Fe)</title>
+  <meta name="description" content="Monitor satelital e hidrométrico del río Paraná frente a la ciudad de Paraná: avance de la creciente con los últimos datos de INA / Prefectura, Sentinel-1, Sentinel-2 y relieve 3D." />
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="styles.css" />
@@ -18,27 +18,14 @@
     <button id="btnRelief" class="map-tool" type="button" aria-pressed="false" aria-controls="reliefMap" title="Ver el terreno en tres dimensiones">
       <span aria-hidden="true">⛰</span> <span id="reliefToggleLabel">Relieve 3D</span>
     </button>
-    <label id="reliefSettings" class="relief-settings hidden">Relieve
-      <select id="reliefExaggeration" aria-label="Exageración vertical del terreno">
-        <option value="1">×1</option><option value="2">×2</option><option value="3" selected>×3</option><option value="5">×5</option>
-      </select>
-    </label>
+    <button id="btnResetView" class="map-tool map-tool-subtle" type="button" title="Volver al encuadre Paraná–Isla Curupí">
+      Centrar
+    </button>
   </div>
   <p id="reliefWarning" class="relief-warning hidden" role="status"></p>
   <div id="reliefCaption" class="relief-caption hidden">
     <strong id="reliefSceneLabel">Relieve DEM</strong>
-    <span id="reliefCaptionNote">Animación superficial ilustrativa dentro del agua observada (no mide velocidad real) · Elevaciones de referencia.</span>
-  </div>
-
-  <!-- Swipe curtain overlay handle (only visible in Antes/Despues RGB mode) -->
-  <div id="swipeControl" class="swipe-control hidden" aria-label="Comparador antes y después">
-    <div id="swipeDivider" class="swipe-divider">
-      <div class="swipe-knob" title="Arrastrá para comparar nivel normal vs. crecida">
-        <span>◀</span><span>▶</span>
-      </div>
-    </div>
-    <div class="swipe-badge swipe-badge-left" id="swipeLeftLabel">Nivel normal</div>
-    <div class="swipe-badge swipe-badge-right" id="swipeRightLabel">Última pasada</div>
+    <span id="reliefCaptionNote">Vegetación NDVI y agua proyectada sobre relieve 3D · Elevaciones de referencia.</span>
   </div>
 
   <!-- Interactive Rising Water timeline bar (literal Paraná water advancing measurement by measurement) -->
@@ -53,16 +40,16 @@
         <strong id="risingHeightLabel" class="rising-height">--,-- m</strong>
         <span id="risingStagePill" class="rising-stage-pill">—</span>
       </div>
-      <input id="risingSlider" class="rising-slider" type="range" min="2.70" max="6.13" step="0.01" value="5.71" aria-label="Nivel del río proyectado en metros" />
+      <input id="risingSlider" class="rising-slider" type="range" min="2.70" max="5.96" step="0.01" value="5.81" aria-label="Nivel del río proyectado en metros" />
       <div class="rising-ticks">
         <span id="risingMinTick">2,7 m</span>
-        <span>Cobertura estimada</span>
-        <span id="risingMaxTick">6,1 m</span>
+        <span>Alerta 4,70</span>
+        <span>Evac. 5,00</span>
+        <span id="risingMaxTick">6,0 m</span>
       </div>
     </div>
     <div class="rising-actions">
       <button id="btnRisingToday" class="rising-chip active" type="button" title="Volver al nivel actual de hoy">Hoy</button>
-      <button id="btnRisingTurbidity" class="rising-chip" type="button" aria-pressed="false" title="Turbidez relativa según NDTI histórico de Sentinel-2, interpolado en los márgenes">Turbidez</button>
     </div>
   </div>
 
@@ -74,7 +61,7 @@
   </button>
 
   <!-- Main floating HUD Panel -->
-  <aside id="hudPanel" class="hud-panel" aria-label="Panel de datos hidrométricos y capas satelitales">
+  <aside id="hudPanel" class="hud-panel" aria-label="Panel de datos hidrométricos y avance satelital">
     <header class="hud-header">
       <div class="hud-brand">
         <img id="brandEmblem" class="brand-emblem hidden" alt="" width="44" height="44" />
@@ -92,7 +79,8 @@
         title="Altura del río Paraná en Paraná — Copernicus" width="100%" height="236" loading="eager"></iframe>
       <p class="source-note">Fuente: <a href="https://copernicus.com.ar/rio/parana-entre-rios" target="_blank" rel="noopener noreferrer">Copernicus — reporte del río en Paraná</a>. Lectura independiente del archivo diario INA.</p>
     </section>
-    <!-- Primary Hydrometric Reading (Puerto Parana only — clean, no station clutter) -->
+
+    <!-- Primary Hydrometric Reading -->
     <section class="hydro-card" aria-label="Última lectura diaria INA Puerto Paraná">
       <div class="section-title-row"><h2>Archivo diario INA · Puerto Paraná</h2></div>
       <div class="hydro-main">
@@ -136,7 +124,7 @@
         <a href="https://copernicus.com.ar/rio/parana-entre-rios" target="_blank" rel="noopener noreferrer">Consultar reporte de Copernicus</a>
       </div>
 
-      <!-- 90-day hydrometric sparkline with satellite pass markers -->
+      <!-- 90-day hydrometric sparkline with satellite pass & playback markers -->
       <div class="chart-wrap">
         <div class="chart-header">
           <span>Evolución 90 días (m escala PNA)</span>
@@ -149,61 +137,29 @@
       </div>
     </section>
 
-    <!-- Satellite Water Extent Controls -->
-    <section class="sat-section" aria-label="Capas de extensión real del agua">
+    <!-- Automatic latest satellite data & Phase 2 calculated water advance (no manual layer selectors) -->
+    <section class="sat-section" aria-label="Últimos datos satelitales y proyección de la creciente">
       <div class="section-title-row">
-        <h2>Agua detectada por satélite</h2>
-        <span id="satLagBadge" class="lag-badge">Sin capa</span>
+        <h2>Últimos datos y proyección</h2>
+        <span id="satLagBadge" class="lag-badge">Cargando…</span>
       </div>
 
       <div id="noSatNotice" class="notice-box hidden">
-        No hay comparaciones satelitales válidas disponibles. El fondo del mapa no es una imagen de inundación actual.
+        No hay pasadas satelitales válidas disponibles todavía.
       </div>
 
-      <!-- Sensor selector -->
       <div id="satControlsWrap" class="sat-controls">
-        <div class="segmented" role="tablist" aria-label="Selector de satélite">
-          <button id="btnSensorS1" class="seg-btn" type="button" data-sensor="sentinel1">
-            <span class="seg-name">Radar Sentinel-1</span>
-            <span id="metaBtnS1" class="seg-meta">Sin datos</span>
-          </button>
-          <button id="btnSensorS2" class="seg-btn" type="button" data-sensor="sentinel2">
-            <span class="seg-name">Óptico Sentinel-2</span>
-            <span id="metaBtnS2" class="seg-meta">Sin datos</span>
-          </button>
-        </div>
-
-        <label class="scene-picker" for="sceneSelect">Pasada disponible
-          <select id="sceneSelect"></select>
-        </label>
-        <div id="hybridControls" class="hidden">
-          <label class="check-item"><input type="checkbox" id="hybridEnabled" checked /> Híbrido HD · Esri + agua Sentinel</label>
-          <div id="textureRow" class="opacity-row">
-            <label for="textureSlider">Textura Sentinel-2</label>
-            <input id="textureSlider" type="range" min="0" max="100" value="18" />
-            <span id="textureValue">18%</span>
-          </div>
-          <p id="hybridInfo" class="source-note"></p>
-        </div>
-        <!-- View mode selector -->
-        <div class="mode-row" id="standardModes">
-          <button class="mode-chip" type="button" data-mode="mask">Máscara de agua</button>
-          <button id="btnModeSwipe" class="mode-chip" type="button" data-mode="swipe">Antes / Después RGB</button>
-          <button id="btnModeSar" class="mode-chip" type="button" data-mode="sar">Imagen Radar VV</button>
-        </div>
-
         <!-- Satellite pass honesty box -->
         <div id="satPassDetail" class="pass-detail"></div>
-        <p class="source-note">Las alturas corresponden al registro diario INA en Puerto Paraná, no a mediciones del satélite. La extensión del agua es la detectada en la pasada, no una simulación del nivel de hoy.</p>
 
-        <!-- Real area metrics (km2) -->
+        <!-- Real observed area metrics (km2) -->
         <div class="area-grid" id="areaMetrics">
           <div class="area-tile">
             <span class="area-lbl">Agua en nivel normal</span>
             <strong id="areaBase">-- km²</strong>
           </div>
           <div class="area-tile">
-            <span class="area-lbl">Agua en pasada</span>
+            <span class="area-lbl">Agua en última pasada</span>
             <strong id="areaCurr">-- km²</strong>
           </div>
           <div class="area-tile area-tile-accent">
@@ -214,67 +170,35 @@
 
         <p id="coverageNote" class="source-note"></p>
 
-        <!-- Phase 2: Hydro-dynamic estimated expansion/recession (strictly separated from observed metrics) -->
-        <div id="hydroDynamicCard" class="hd-card hidden" aria-label="Estimación dinámica a altura actual del INA">
+        <!-- Phase 2: Hydro-dynamic projection to today's INA height -->
+        <div id="hydroDynamicCard" class="hd-card hidden" aria-label="Proyección de cobertura de agua a la altura actual del INA">
           <div class="hd-card-head">
-            <span class="hd-badge">FASE 2 · ESTIMADO</span>
+            <span class="hd-badge">PROYECCIÓN ACTIVA</span>
             <strong id="hdAreaBadge" class="hd-area">+-- km² est.</strong>
           </div>
-          <div id="hdTitle" class="hd-title">Expansión estimada a altura INA actual</div>
+          <div id="hdTitle" class="hd-title">Avance proyectado a altura INA actual</div>
           <p id="hdDetail" class="hd-detail"></p>
         </div>
 
-        <!-- Layer toggles & opacity -->
-        <div class="layer-toggles">
-          <label class="check-item check-item-estimated hidden" id="rowEstimated">
-            <input type="checkbox" id="chkEstimated" checked />
-            <span class="swatch swatch-estimated"></span>
-            <span id="lblEstimated">Expansión estimada a hoy (Fase 2)</span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" id="chkFlood" checked />
-            <span class="swatch swatch-flood"></span>
-            <span>Zonas recién anegadas (vs. normal)</span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" id="chkPermanent" checked />
-            <span class="swatch swatch-perm"></span>
-            <span>Cauce normal / agua permanente</span>
-          </label>
-          <label class="check-item" id="rowReceded">
-            <input type="checkbox" id="chkReceded" />
-            <span class="swatch swatch-receded"></span>
-            <span>Bancos expuestos (bajante)</span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" id="chkUnknown" />
-            <span class="swatch swatch-unknown"></span>
-            <span>Sin cobertura comparable</span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" id="chkLandmarks" checked />
-            <span class="swatch swatch-pin"></span>
-            <span>Referencias (Paraná, Isla Curupí, Costanera…)</span>
-          </label>
+        <!-- Compact visual key (informational only — no checkboxes) -->
+        <div class="visual-legend" aria-label="Referencias de color del mapa">
+          <div class="legend-item">
+            <span class="swatch swatch-sediment"></span>
+            <span>Agua del Paraná (desborde turbio NDTI)</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-lagoon"></span>
+            <span>Bajos y lagunas inundadas</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-canopy"></span>
+            <span>Agua bajo vegetación / suelo saturado (NDMI)</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-veg"></span>
+            <span>Vegetación real sobre relieve 3D (NDVI)</span>
+          </div>
         </div>
-
-        <p id="rgbLayerNote" class="source-note hidden">En RGB solo se superpone el agua nueva; las demás capas están disponibles en Máscara de agua o Radar VV.</p>
-        <p id="reliefModeNote" class="source-note hidden">En 3D se muestra la pasada seleccionada sobre el relieve. Volvé a 2D para usar el comparador Antes / Después.</p>
-
-        <div class="opacity-row">
-          <label for="opacitySlider">Opacidad máscaras</label>
-          <input id="opacitySlider" type="range" min="0" max="100" value="82" />
-          <span id="opacityValue">82%</span>
-        </div>
-      </div>
-
-      <!-- Basemap & Focus quick actions -->
-      <div class="basemap-row">
-        <span class="basemap-lbl">Fondo:</span>
-        <button class="mini-btn active" type="button" data-basemap="satellite">Satélite</button>
-        <button class="mini-btn" type="button" data-basemap="dark">Oscuro</button>
-        <button class="mini-btn" type="button" data-basemap="streets">Calles</button>
-        <button id="btnResetView" class="mini-btn mini-btn-right" type="button" title="Volver al encuadre Paraná–Isla Curupí">Centrar</button>
       </div>
     </section>
 
@@ -286,21 +210,20 @@
         <a href="https://alerta.ina.gob.ar/" target="_blank" rel="noopener noreferrer">INA · alturas, caudales, lluvias y pronósticos</a></p>
       </div>
     </details>
+
     <!-- Honesty / Methodology disclosure -->
     <details class="honesty-details">
       <summary>¿Qué tan real es este mapa? · Fuentes y límites</summary>
       <div class="honesty-body">
         <p>
-          <strong>Agua observada, no simulada:</strong> las máscaras se calculan recortando por
-          <em>HTTP range requests</em> (COG) escenas abiertas de <strong>Sentinel-1 RTC</strong> (radar banda C, 10 m, atraviesa nubes)
-          y <strong>Sentinel-2 L2A</strong> (índice MNDWI/NDWI + máscara de nubes SCL, 10–20 m), comparadas contra una escena real de aguas normales (~2,5–2,8 m).
+          El visor selecciona automáticamente los <strong>últimos datos más actualizados</strong> disponibles de
+          <strong>INA Alerta5 / PNA</strong>, <strong>Sentinel-1 RTC</strong> (radar banda C, 10 m, atraviesa nubes) y
+          <strong>Sentinel-2 L2A</strong> (10–20 m, índice MNDWI/NDWI, turbidez NDTI, humedad bajo monte NDMI y vegetación NDVI).
         </p>
         <ul>
-          <li><strong>Proyección de agua en avance (Fase 2 — HYDRO-DYNAMIC):</strong> combina un <em>atlas empírico multi-pasada</em> (escenas reales Sentinel-2 de 2016–2026 entre 2,7 m y 6,13 m), <strong>agua bajo vegetación / suelo saturado</strong> (NDMI conectado al cauce), <strong>turbidez real del Paraná</strong> (índice NDTI Rojo/Verde para distinguir agua turbia del cauce principal de lagunas interiores), conectividad hidráulica y ordenamiento fino por <a href="https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30" target="_blank" rel="noopener noreferrer">Copernicus DEM GLO-30</a> (con exclusión de barrancas). Permite visualizar el agua literal subiendo medición a medición y siempre se mantiene separada de los km² observados. Las cotas altas (&gt; 5,44 m) incluyen pasadas de 2016, por lo que bancos de arena o defensas modificadas desde entonces pueden diferir.</li>
-          <li><strong>Desfase temporal:</strong> el archivo diario INA puede demorar respecto de las lecturas de Prefectura; Sentinel-2 pasa cada ~5 días (si no hay nubes) y Sentinel-1 cada ~6–12 días. El mapa no interpola inundación entre pasadas. La altura asociada a cada escena es la observación diaria del mismo día local, no una medición simultánea.</li>
-          <li><strong>Relieve 3D:</strong> elevaciones de referencia de <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles / AWS Open Data</a>, con exageración visual ajustable. No contiene edificios 3D, no recalcula la inundación y no permite inferir cotas de agua ni anegamientos actuales.</li>
-          <li><strong>Monte denso / islas arboladas:</strong> bajo copas cerradas (interior de Isla Curupí o islas santafesinas) el agua puede quedar parcialmente oculta para óptico y radar banda C.</li>
-          <li><strong>Zonas urbanas ribereñas (10 m/px):</strong> útil para el borde general (Costanera Baja, Puerto Viejo, Bajada Grande), no para determinar anegamiento calle por calle o casa por casa. Las áreas se comparan únicamente en píxeles válidos en ambas escenas. No reemplaza los avisos de Defensa Civil.</li>
+          <li><strong>Proyección de agua en avance (Fase 2 — HYDRO-DYNAMIC):</strong> combina un <em>atlas empírico multi-pasada</em> (escenas reales Sentinel-2 de 2016–2026 entre 2,7 m y 5,96 m), <strong>agua bajo vegetación / suelo saturado</strong> (NDMI conectado al cauce), <strong>turbidez real del Paraná</strong> (índice NDTI Rojo/Verde), conectividad hidráulica y ordenamiento fino por <a href="https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30" target="_blank" rel="noopener noreferrer">Copernicus DEM GLO-30</a> (con exclusión de barrancas). Permite visualizar el agua literal subiendo medición a medición y se mantiene siempre separada de los km² observados. Las cotas altas (&gt; 5,44 m) incluyen pasadas de 2016.</li>
+          <li><strong>Relieve 3D y vegetación NDVI:</strong> elevaciones de referencia de <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles / AWS Open Data</a> con vegetación satelital real Sentinel-2 (NDVI) drapeada debajo del sombreado topográfico. No contiene edificios 3D ni reemplaza avisos de Defensa Civil.</li>
+          <li><strong>Zonas urbanas ribereñas (10 m/px):</strong> útil para el borde general (Costanera Baja, Puerto Viejo, Bajada Grande, Isla Curupí), no para determinar anegamiento calle por calle o casa por casa.</li>
         </ul>
         <p class="footer-meta">
           Datos: <a href="https://alerta.ina.gob.ar/" target="_blank" rel="noopener">INA Alerta5 / PNA</a> ·
@@ -317,4 +240,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-

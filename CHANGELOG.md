@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Monitor Paraná — Interfaz directa sin selectores, últimos datos automáticos y vegetación NDVI bajo sombreado 3D (2026-12-30)
+
+- Simplificada la interfaz del visor (`pages/index.html`, `pages/app.js`, `pages/styles.css`): eliminados todos los selectores manuales de sensor (`Sentinel-1`/`Sentinel-2`), pasadas históricas, modos (`Máscara`/`Antes-Después`/`Radar`), checkboxes de capas, opacidad y fondos. El monitor presenta automáticamente los **últimos datos más actualizados** de INA y satélites junto a los cálculos Fase 2, dejando únicamente la vista **2D / Relieve 3D**, **Centrar** y la barra de avance **medición a medición** (`▶ Creciente`, slider de cota y botón `Hoy`).
+- Vegetación satelital real basada en **NDVI** (`s2_vegetation.png` en `scripts/parana/update_parana_water.py`, cuantizada en paleta RGBA para reducir ~4× el tamaño) **siempre activa por defecto** en Relieve 3D (`pages/relief.mjs`), con respaldo automático a la última escena `Sentinel-2` incluso cuando la última pasada de agua sea `Sentinel-1`.
+- Corregido el orden de capas en `pages/relief.mjs`: la vegetación NDVI se inserta **debajo de `terrain-hillshade`** (junto a `capture`, a opacidad `0,62`) para que el sombreado topográfico 3D se proyecte sobre el follaje y las barrancas sin aplanar el relieve.
+- Actualizadas y verificadas las suites de pruebas (`10/10` Python y `17/17` Node en `scripts/parana/test_*.py`, `test_relief.mjs`, `test_satellite_view.cjs` y `test_rising_water.mjs`) y el workflow `.github/workflows/parana-pages.yml`.
+
 ### Monitor Paraná — Creciente interactiva en 2D y relieve 3D (2026-12-30)
 
 - El atlas v2 muestra una sola superficie estimada al último nivel INA. Permite reproducir mediciones, explorar otras alturas y volver a la última lectura.

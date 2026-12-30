@@ -909,6 +909,8 @@ body.relief-active #map .leaflet-control-container { visibility: hidden; }
 .map-tool[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); }
 .map-tool:disabled { opacity: 0.65; cursor: wait; }
 .relief-settings { display: flex; align-items: center; gap: 5px; padding: 5px 8px; }
+.relief-vegetation-toggle { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; cursor: pointer; }
+.relief-vegetation-toggle input { margin: 0; accent-color: #86efac; }
 .relief-settings select {
   background: #142033; color: var(--text); border: 1px solid var(--border-strong);
   border-radius: 5px; font: inherit; padding: 2px;
@@ -1173,6 +1175,30 @@ body:has(.rising-bar:not(.hidden)) .relief-caption {
   border-color: #d2a15e;
   color: #fff7eb;
 }
+.map-tool-subtle {
+  background: rgba(9, 17, 29, 0.78);
+  font-weight: 600;
+}
+.visual-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+.swatch-sediment { background: #96764e; border: 1px solid #d2a15e; }
+.swatch-lagoon { background: #1c627a; border: 1px solid #38bdf8; }
+.swatch-canopy { background: #245658; border: 1px solid #5eead4; }
+.swatch-veg { background: #2e5d34; border: 1px solid #65a30d; }
 @media (max-width: 900px) {
   .rising-bar {
     left: 50%;
