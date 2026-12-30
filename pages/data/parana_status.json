@@ -1,0 +1,512 @@
+{
+  "generated_at_utc": "2026-12-30T11:37:31Z",
+  "aoi": {
+    "name": "Río Paraná — Paraná (ER) / Llanura aluvial Santa Fe",
+    "bbox_wgs84": [
+      -60.62,
+      -31.78,
+      -60.46,
+      -31.66
+    ],
+    "leaflet_bounds": [
+      [
+        -31.78,
+        -60.62
+      ],
+      [
+        -31.66,
+        -60.46
+      ]
+    ],
+    "grid_px": [
+      1400,
+      1235
+    ],
+    "crs": "EPSG:3857"
+  },
+  "hydrometry": {
+    "source": "INA Alerta5 (SIyAH) / Prefectura Naval Argentina",
+    "station_id": 29,
+    "series_id": 29,
+    "station_name": "Paraná",
+    "coordinates": [
+      -60.5225697750899,
+      -31.7182378629681
+    ],
+    "cero_ign_m": 9.432,
+    "thresholds": {
+      "aguas_bajas_m": 1.61,
+      "alerta_m": 4.7,
+      "evacuacion_m": 5
+    },
+    "latest": {
+      "height_m": 5.71,
+      "cota_ign_m": 15.14,
+      "date": "2026-12-29",
+      "timestart": "2026-12-29T03:00:00.000Z",
+      "timeupdate": "2026-12-29T14:45:23.125Z",
+      "trend": "ascenso",
+      "stage": "evacuacion",
+      "delta_24h_m": 0.09,
+      "delta_72h_m": 0.19,
+      "delta_7d_m": 0.44
+    },
+    "history_90d": [
+      {
+        "date": "2026-10-01",
+        "valor": 3.25,
+        "cota_ign": 12.68
+      },
+      {
+        "date": "2026-10-02",
+        "valor": 3.27,
+        "cota_ign": 12.7
+      },
+      {
+        "date": "2026-10-03",
+        "valor": 3.28,
+        "cota_ign": 12.71
+      },
+      {
+        "date": "2026-10-04",
+        "valor": 3.3,
+        "cota_ign": 12.73
+      },
+      {
+        "date": "2026-10-05",
+        "valor": 3.3,
+        "cota_ign": 12.73
+      },
+      {
+        "date": "2026-10-06",
+        "valor": 3.3,
+        "cota_ign": 12.73
+      },
+      {
+        "date": "2026-10-07",
+        "valor": 3.31,
+        "cota_ign": 12.74
+      },
+      {
+        "date": "2026-10-08",
+        "valor": 3.3,
+        "cota_ign": 12.73
+      },
+      {
+        "date": "2026-10-09",
+        "valor": 3.32,
+        "cota_ign": 12.75
+      },
+      {
+        "date": "2026-10-10",
+        "valor": 3.34,
+        "cota_ign": 12.77
+      },
+      {
+        "date": "2026-10-11",
+        "valor": 3.37,
+        "cota_ign": 12.8
+      },
+      {
+        "date": "2026-10-12",
+        "valor": 3.41,
+        "cota_ign": 12.84
+      },
+      {
+        "date": "2026-10-13",
+        "valor": 3.45,
+        "cota_ign": 12.88
+      },
+      {
+        "date": "2026-10-14",
+        "valor": 3.49,
+        "cota_ign": 12.92
+      },
+      {
+        "date": "2026-10-15",
+        "valor": 3.54,
+        "cota_ign": 12.97
+      },
+      {
+        "date": "2026-10-16",
+        "valor": 3.58,
+        "cota_ign": 13.01
+      },
+      {
+        "date": "2026-10-17",
+        "valor": 3.62,
+        "cota_ign": 13.05
+      },
+      {
+        "date": "2026-10-18",
+        "valor": 3.66,
+        "cota_ign": 13.09
+      },
+      {
+        "date": "2026-10-19",
+        "valor": 3.72,
+        "cota_ign": 13.15
+      },
+      {
+        "date": "2026-10-20",
+        "valor": 3.77,
+        "cota_ign": 13.2
+      },
+      {
+        "date": "2026-10-21",
+        "valor": 3.82,
+        "cota_ign": 13.25
+      },
+      {
+        "date": "2026-10-22",
+        "valor": 3.87,
+        "cota_ign": 13.3
+      },
+      {
+        "date": "2026-10-23",
+        "valor": 3.94,
+        "cota_ign": 13.37
+      },
+      {
+        "date": "2026-10-24",
+        "valor": 3.99,
+        "cota_ign": 13.42
+      },
+      {
+        "date": "2026-10-25",
+        "valor": 4.06,
+        "cota_ign": 13.49
+      },
+      {
+        "date": "2026-10-26",
+        "valor": 4.11,
+        "cota_ign": 13.54
+      },
+      {
+        "date": "2026-10-27",
+        "valor": 4.16,
+        "cota_ign": 13.59
+      },
+      {
+        "date": "2026-10-28",
+        "valor": 4.21,
+        "cota_ign": 13.64
+      },
+      {
+        "date": "2026-10-29",
+        "valor": 4.25,
+        "cota_ign": 13.68
+      },
+      {
+        "date": "2026-10-30",
+        "valor": 4.29,
+        "cota_ign": 13.72
+      },
+      {
+        "date": "2026-10-31",
+        "valor": 4.33,
+        "cota_ign": 13.76
+      },
+      {
+        "date": "2026-11-01",
+        "valor": 4.37,
+        "cota_ign": 13.8
+      },
+      {
+        "date": "2026-11-02",
+        "valor": 4.4,
+        "cota_ign": 13.83
+      },
+      {
+        "date": "2026-11-03",
+        "valor": 4.44,
+        "cota_ign": 13.87
+      },
+      {
+        "date": "2026-11-04",
+        "valor": 4.49,
+        "cota_ign": 13.92
+      },
+      {
+        "date": "2026-11-05",
+        "valor": 4.54,
+        "cota_ign": 13.97
+      },
+      {
+        "date": "2026-11-06",
+        "valor": 4.61,
+        "cota_ign": 14.04
+      },
+      {
+        "date": "2026-11-07",
+        "valor": 4.74,
+        "cota_ign": 14.17
+      },
+      {
+        "date": "2026-11-08",
+        "valor": 4.85,
+        "cota_ign": 14.28
+      },
+      {
+        "date": "2026-11-09",
+        "valor": 5.05,
+        "cota_ign": 14.48
+      },
+      {
+        "date": "2026-11-10",
+        "valor": 5.23,
+        "cota_ign": 14.66
+      },
+      {
+        "date": "2026-11-11",
+        "valor": 5.38,
+        "cota_ign": 14.81
+      },
+      {
+        "date": "2026-11-12",
+        "valor": 5.49,
+        "cota_ign": 14.92
+      },
+      {
+        "date": "2026-11-13",
+        "valor": 5.58,
+        "cota_ign": 15.01
+      },
+      {
+        "date": "2026-11-14",
+        "valor": 5.64,
+        "cota_ign": 15.07
+      },
+      {
+        "date": "2026-11-15",
+        "valor": 5.69,
+        "cota_ign": 15.12
+      },
+      {
+        "date": "2026-11-16",
+        "valor": 5.69,
+        "cota_ign": 15.12
+      },
+      {
+        "date": "2026-11-17",
+        "valor": 5.71,
+        "cota_ign": 15.14
+      },
+      {
+        "date": "2026-11-18",
+        "valor": 5.71,
+        "cota_ign": 15.14
+      },
+      {
+        "date": "2026-11-19",
+        "valor": 5.71,
+        "cota_ign": 15.14
+      },
+      {
+        "date": "2026-11-20",
+        "valor": 5.7,
+        "cota_ign": 15.13
+      },
+      {
+        "date": "2026-11-21",
+        "valor": 5.68,
+        "cota_ign": 15.11
+      },
+      {
+        "date": "2026-11-22",
+        "valor": 5.64,
+        "cota_ign": 15.07
+      },
+      {
+        "date": "2026-11-23",
+        "valor": 5.62,
+        "cota_ign": 15.05
+      },
+      {
+        "date": "2026-11-24",
+        "valor": 5.59,
+        "cota_ign": 15.02
+      },
+      {
+        "date": "2026-11-25",
+        "valor": 5.55,
+        "cota_ign": 14.98
+      },
+      {
+        "date": "2026-11-26",
+        "valor": 5.52,
+        "cota_ign": 14.95
+      },
+      {
+        "date": "2026-11-27",
+        "valor": 5.49,
+        "cota_ign": 14.92
+      },
+      {
+        "date": "2026-11-28",
+        "valor": 5.44,
+        "cota_ign": 14.87
+      },
+      {
+        "date": "2026-11-29",
+        "valor": 5.42,
+        "cota_ign": 14.85
+      },
+      {
+        "date": "2026-11-30",
+        "valor": 5.37,
+        "cota_ign": 14.8
+      },
+      {
+        "date": "2026-12-01",
+        "valor": 5.34,
+        "cota_ign": 14.77
+      },
+      {
+        "date": "2026-12-02",
+        "valor": 5.3,
+        "cota_ign": 14.73
+      },
+      {
+        "date": "2026-12-03",
+        "valor": 5.25,
+        "cota_ign": 14.68
+      },
+      {
+        "date": "2026-12-04",
+        "valor": 5.22,
+        "cota_ign": 14.65
+      },
+      {
+        "date": "2026-12-05",
+        "valor": 5.19,
+        "cota_ign": 14.62
+      },
+      {
+        "date": "2026-12-06",
+        "valor": 5.16,
+        "cota_ign": 14.59
+      },
+      {
+        "date": "2026-12-07",
+        "valor": 5.14,
+        "cota_ign": 14.57
+      },
+      {
+        "date": "2026-12-08",
+        "valor": 5.1,
+        "cota_ign": 14.53
+      },
+      {
+        "date": "2026-12-09",
+        "valor": 5.1,
+        "cota_ign": 14.53
+      },
+      {
+        "date": "2026-12-10",
+        "valor": 5.08,
+        "cota_ign": 14.51
+      },
+      {
+        "date": "2026-12-11",
+        "valor": 5.06,
+        "cota_ign": 14.49
+      },
+      {
+        "date": "2026-12-12",
+        "valor": 5.06,
+        "cota_ign": 14.49
+      },
+      {
+        "date": "2026-12-13",
+        "valor": 5.07,
+        "cota_ign": 14.5
+      },
+      {
+        "date": "2026-12-14",
+        "valor": 5.09,
+        "cota_ign": 14.52
+      },
+      {
+        "date": "2026-12-15",
+        "valor": 5.09,
+        "cota_ign": 14.52
+      },
+      {
+        "date": "2026-12-16",
+        "valor": 5.1,
+        "cota_ign": 14.53
+      },
+      {
+        "date": "2026-12-17",
+        "valor": 5.11,
+        "cota_ign": 14.54
+      },
+      {
+        "date": "2026-12-18",
+        "valor": 5.13,
+        "cota_ign": 14.56
+      },
+      {
+        "date": "2026-12-19",
+        "valor": 5.15,
+        "cota_ign": 14.58
+      },
+      {
+        "date": "2026-12-20",
+        "valor": 5.17,
+        "cota_ign": 14.6
+      },
+      {
+        "date": "2026-12-21",
+        "valor": 5.2,
+        "cota_ign": 14.63
+      },
+      {
+        "date": "2026-12-22",
+        "valor": 5.27,
+        "cota_ign": 14.7
+      },
+      {
+        "date": "2026-12-23",
+        "valor": 5.35,
+        "cota_ign": 14.78
+      },
+      {
+        "date": "2026-12-24",
+        "valor": 5.42,
+        "cota_ign": 14.85
+      },
+      {
+        "date": "2026-12-25",
+        "valor": 5.5,
+        "cota_ign": 14.93
+      },
+      {
+        "date": "2026-12-26",
+        "valor": 5.52,
+        "cota_ign": 14.95
+      },
+      {
+        "date": "2026-12-27",
+        "valor": 5.59,
+        "cota_ign": 15.02
+      },
+      {
+        "date": "2026-12-28",
+        "valor": 5.62,
+        "cota_ign": 15.05
+      },
+      {
+        "date": "2026-12-29",
+        "valor": 5.71,
+        "cota_ign": 15.14
+      }
+    ]
+  },
+  "recommended_sensor": null,
+  "satellites": {
+    "sentinel2": null,
+    "sentinel1": null
+  }
+}

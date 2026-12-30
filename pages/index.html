@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Río Paraná — Extensión Real de Agua y Altura Actual (Paraná / Santa Fe)</title>
+  <meta name="description" content="Monitor satelital e hidrométrico del río Paraná frente a la ciudad de Paraná: extensión real del agua (Sentinel-1 SAR y Sentinel-2 MNDWI) y lectura oficial del INA / Prefectura Naval Argentina." />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="map" aria-label="Mapa satelital interactivo del río Paraná frente a Paraná y Santa Fe"></div>
+
+  <!-- Swipe curtain overlay handle (only visible in Antes/Despues RGB mode) -->
+  <div id="swipeControl" class="swipe-control hidden" aria-label="Comparador antes y después">
+    <div id="swipeDivider" class="swipe-divider">
+      <div class="swipe-knob" title="Arrastrá para comparar nivel normal vs. crecida">
+        <span>◀</span><span>▶</span>
+      </div>
+    </div>
+    <div class="swipe-badge swipe-badge-left" id="swipeLeftLabel">Nivel normal</div>
+    <div class="swipe-badge swipe-badge-right" id="swipeRightLabel">Última pasada</div>
+  </div>
+
+  <!-- Mobile toggle button -->
+  <button id="panelToggleBtn" class="panel-toggle-btn" type="button" aria-expanded="true" aria-controls="hudPanel">
+    <span id="toggleSummary">Río Paraná</span>
+    <span class="toggle-chevron">▾</span>
+  </button>
+
+  <!-- Main floating HUD Panel -->
+  <aside id="hudPanel" class="hud-panel" aria-label="Panel de datos hidrométricos y capas satelitales">
+    <header class="hud-header">
+      <div>
+        <div class="eyebrow">MONITOR SATELITAL + HIDROMETRÍA OFICIAL</div>
+        <h1>Río Paraná <span class="sub-loc">Paraná · Isla Curupí · Santa Fe</span></h1>
+      </div>
+      <span id="stageBadge" class="stage-badge stage-normal">Cargando…</span>
+    </header>
+
+    <!-- Primary Hydrometric Reading (Puerto Parana only — clean, no station clutter) -->
+    <section class="hydro-card" aria-label="Altura actual Puerto Paraná">
+      <div class="hydro-main">
+        <div class="metric-primary">
+          <div class="metric-value-row">
+            <span id="heightValue" class="metric-value">--,--</span>
+            <span class="metric-unit">m</span>
+          </div>
+          <div class="metric-sub">
+            Escala PNA Puerto Paraná · <strong id="cotaIgnValue">--,-- m IGN</strong>
+          </div>
+        </div>
+        <div class="trend-block">
+          <div id="trendPill" class="trend-pill">—</div>
+          <div id="deltaSub" class="trend-deltas">24h: — · 72h: —</div>
+        </div>
+      </div>
+
+      <!-- Threshold progress bar -->
+      <div class="threshold-bar-wrap" aria-label="Escala respecto a alerta y evacuación">
+        <div class="threshold-track">
+          <div id="thresholdFill" class="threshold-fill" style="width: 0%"></div>
+          <div class="threshold-mark mark-low" style="left: 24.8%" title="Aguas bajas: 1,61 m"></div>
+          <div class="threshold-mark mark-alert" style="left: 72.3%" title="Alerta: 4,70 m"></div>
+          <div class="threshold-mark mark-evac" style="left: 76.9%" title="Evacuación: 5,00 m"></div>
+        </div>
+        <div class="threshold-labels">
+          <span>0 m</span>
+          <span class="lbl-alert">Alerta 4,70</span>
+          <span class="lbl-evac">Evac. 5,00</span>
+          <span>6,5 m</span>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <span id="hydroTimestamp">Lectura INA/PNA: —</span>
+        <span id="ceroIgnHint">Cero escala: 9,432 m IGN</span>
+      </div>
+
+      <!-- 90-day hydrometric sparkline with satellite pass markers -->
+      <div class="chart-wrap">
+        <div class="chart-header">
+          <span>Evolución 90 días (m escala PNA)</span>
+          <span class="chart-legend-mini">
+            <i class="dot-evac"></i>Evac.
+            <i class="dot-sat"></i>Pasada sat.
+          </span>
+        </div>
+        <svg id="historyChart" viewBox="0 0 320 76" class="history-chart" role="img" aria-label="Gráfico de altura del río Paraná últimos 90 días"></svg>
+      </div>
+    </section>
+
+    <!-- Satellite Water Extent Controls -->
+    <section class="sat-section" aria-label="Capas de extensión real del agua">
+      <div class="section-title-row">
+        <h2>Extensión real del agua (10 m)</h2>
+        <span id="satLagBadge" class="lag-badge">Sin capa</span>
+      </div>
+
+      <div id="noSatNotice" class="notice-box hidden">
+        Las capas satelitales Sentinel-1/2 (COG) se generan automáticamente en el primer despliegue de <strong>GitHub Actions</strong> (<code>parana-pages.yml</code>).
+      </div>
+
+      <!-- Sensor selector -->
+      <div id="satControlsWrap" class="sat-controls">
+        <div class="segmented" role="tablist" aria-label="Selector de satélite">
+          <button id="btnSensorS1" class="seg-btn" type="button" data-sensor="sentinel1">
+            <span class="seg-name">Radar Sentinel-1</span>
+            <span id="metaBtnS1" class="seg-meta">Sin datos</span>
+          </button>
+          <button id="btnSensorS2" class="seg-btn" type="button" data-sensor="sentinel2">
+            <span class="seg-name">Óptico Sentinel-2</span>
+            <span id="metaBtnS2" class="seg-meta">Sin datos</span>
+          </button>
+        </div>
+
+        <!-- View mode selector -->
+        <div class="mode-row">
+          <button class="mode-chip active" type="button" data-mode="mask">Máscara de agua</button>
+          <button id="btnModeSwipe" class="mode-chip" type="button" data-mode="swipe">Antes / Después RGB</button>
+          <button id="btnModeSar" class="mode-chip" type="button" data-mode="sar">Imagen Radar VV</button>
+        </div>
+
+        <!-- Satellite pass honesty box -->
+        <div id="satPassDetail" class="pass-detail"></div>
+
+        <!-- Real area metrics (km2) -->
+        <div class="area-grid" id="areaMetrics">
+          <div class="area-tile">
+            <span class="area-lbl">Agua en nivel normal</span>
+            <strong id="areaBase">-- km²</strong>
+          </div>
+          <div class="area-tile">
+            <span class="area-lbl">Agua en pasada</span>
+            <strong id="areaCurr">-- km²</strong>
+          </div>
+          <div class="area-tile area-tile-accent">
+            <span class="area-lbl">Nuevo bajo agua</span>
+            <strong id="areaNew">+-- km²</strong>
+          </div>
+        </div>
+
+        <!-- Layer toggles & opacity -->
+        <div class="layer-toggles">
+          <label class="check-item">
+            <input type="checkbox" id="chkFlood" checked />
+            <span class="swatch swatch-flood"></span>
+            <span>Zonas recién anegadas (vs. normal)</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chkPermanent" checked />
+            <span class="swatch swatch-perm"></span>
+            <span>Cauce normal / agua permanente</span>
+          </label>
+          <label class="check-item" id="rowReceded">
+            <input type="checkbox" id="chkReceded" />
+            <span class="swatch swatch-receded"></span>
+            <span>Bancos expuestos (bajante)</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chkLandmarks" checked />
+            <span class="swatch swatch-pin"></span>
+            <span>Referencias (Isla Curupí, Costanera, Pque. Urquiza)</span>
+          </label>
+        </div>
+
+        <div class="opacity-row">
+          <label for="opacitySlider">Opacidad capas</label>
+          <input id="opacitySlider" type="range" min="15" max="100" value="82" />
+          <span id="opacityValue">82%</span>
+        </div>
+      </div>
+
+      <!-- Basemap & Focus quick actions -->
+      <div class="basemap-row">
+        <span class="basemap-lbl">Fondo:</span>
+        <button class="mini-btn active" type="button" data-basemap="satellite">Satélite</button>
+        <button class="mini-btn" type="button" data-basemap="dark">Oscuro</button>
+        <button class="mini-btn" type="button" data-basemap="streets">Calles</button>
+        <button id="btnResetView" class="mini-btn mini-btn-right" type="button" title="Volver al encuadre Paraná–Isla Curupí">Centrar</button>
+      </div>
+    </section>
+
+    <!-- Honesty / Methodology disclosure -->
+    <details class="honesty-details">
+      <summary>¿Qué tan real es este mapa? · Fuentes y límites</summary>
+      <div class="honesty-body">
+        <p>
+          <strong>Agua observada, no simulada:</strong> las máscaras se calculan recortando por
+          <em>HTTP range requests</em> (COG) escenas abiertas de <strong>Sentinel-1 RTC</strong> (radar banda C, 10 m, atraviesa nubes)
+          y <strong>Sentinel-2 L2A</strong> (índice MNDWI/NDWI + máscara de nubes SCL, 10–20 m), comparadas contra una escena real de aguas normales (~2,5–2,8 m).
+        </p>
+        <ul>
+          <li><strong>Desfase temporal:</strong> el hidrómetro del INA actualiza a diario; Sentinel-2 pasa cada ~5 días (si no hay nubes) y Sentinel-1 cada ~6–12 días. Ver siempre el desfase mostrado arriba.</li>
+          <li><strong>Monte denso / islas arboladas:</strong> bajo copas cerradas (interior de Isla Curupí o islas santafesinas) el agua puede quedar parcialmente oculta para óptico y radar banda C.</li>
+          <li><strong>Zonas urbanas ribereñas (10 m/px):</strong> útil para el borde general (Costanera Baja, Puerto Viejo, Bajada Grande), no para determinar anegamiento calle por calle o casa por casa.</li>
+        </ul>
+        <p class="footer-meta">
+          Datos: <a href="https://alerta.ina.gob.ar/" target="_blank" rel="noopener">INA Alerta5 / PNA</a> ·
+          <a href="https://earth-search.aws.element84.com/v1" target="_blank" rel="noopener">Element 84 AWS</a> ·
+          <a href="https://planetarycomputer.microsoft.com/" target="_blank" rel="noopener">Planetary Computer</a>
+          <br />
+          <span id="generatedAtText">Actualizado: —</span>
+        </p>
+      </div>
+    </details>
+  </aside>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
