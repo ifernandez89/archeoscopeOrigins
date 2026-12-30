@@ -1,7 +1,6 @@
 // Optional WebGL terrain view. The scientific observation layers stay unchanged.
 import {
-  WATER_MOTION_PRESETS,
-  normalizeWaterMotion,
+  WATER_MOTION_NATURAL,
   waterMotionMaskUrls,
   createWaterMotionController,
 } from './water_motion.mjs';
@@ -127,7 +126,6 @@ export async function createReliefView({
   container,
   camera,
   exaggeration = 3,
-  waterMotion = 'static',
   onWarning = () => {},
   load = loadSDK,
   createMotion = createWaterMotionController,
@@ -139,7 +137,6 @@ export async function createReliefView({
   let layerSignature = '';
   let layerIds = [];
   let lastPayload = null;
-  let motionMode = normalizeWaterMotion(waterMotion);
   let motionCtrl = null;
   let motionRevLayer = null;
   let motionAttached = false;
@@ -206,20 +203,20 @@ export async function createReliefView({
   }
 
   function syncWaterMotion() {
-    const preset = WATER_MOTION_PRESETS[motionMode];
     const maskUrls = lastPayload ? waterMotionMaskUrls(lastPayload) : [];
     const bounds = lastPayload?.bounds;
 
-    if (!preset.enabled || !bounds || !maskUrls.length) {
+    if (!bounds || !maskUrls.length) {
       if (motionAttached) detachWaterMotion();
-      motionCtrl?.setMode('static');
+      motionCtrl?.setMaskUrls([]);
       return;
     }
 
     const ctrl = ensureMotionController();
+    if (!ctrl) return;
     const coordinates = imageCorners(bounds);
     const coordsKey = JSON.stringify(coordinates);
-    const effectiveOpacity = Math.max(0, Math.min(1, preset.opacity * (lastPayload.opacity ?? 1)));
+    const effectiveOpacity = Math.max(0, Math.min(1, WATER_MOTION_NATURAL.opacity * (lastPayload.opacity ?? 1)));
 
     if (!motionAttached || coordsKey !== motionCoordsKey) {
       if (motionAttached) detachWaterMotion();
@@ -252,7 +249,6 @@ export async function createReliefView({
       map.setPaintProperty(MOTION_LAYER_ID, 'raster-opacity', effectiveOpacity);
     }
 
-    ctrl.setMode(motionMode);
     ctrl.setMaskUrls(maskUrls);
   }
 
@@ -306,10 +302,6 @@ export async function createReliefView({
   return {
     sync,
     setExaggeration(value) { map.setTerrain({ source: 'elevation', exaggeration: value }); },
-    setWaterMotion(mode) {
-      motionMode = normalizeWaterMotion(mode);
-      syncWaterMotion();
-    },
     reset(camera) {
       map.jumpTo({
         center: [camera.lng, camera.lat],

@@ -11,8 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Conservado el estado base del modo Híbrido HD mediante la etiqueta Git `parana-hybrid-hd-v1` (`c2066b3`).
 - Agregado módulo procedural independiente `pages/water_motion.mjs` integrado en el visor 3D (`pages/relief.mjs`) mediante `CanvasSource` georreferenciado en una pila RTT separada (`Stack 1`), preservando en caché el modo Híbrido HD (`Stack 0`) sin alterar texturas, colores ni costas.
-- Animación ilustrativa estrictamente recortada a las máscaras reales de agua observada (con erosión de 1 px hacia el interior para excluir tierra, edificios, islas y costas): desplazamiento lento de sedimentos aguas abajo (NE → SO), microrrizos y reflejos solares suaves (~1–3 % en modo Natural), sin espuma artificial.
-- Nuevo control independiente `Agua` en la barra 3D (`Estático` predeterminado / `Natural` / `Dinámico`), pausa automática con pestaña oculta, aclaración explícita en el pie del visor y pruebas unitarias en `scripts/parana/test_relief.mjs`.
+- Animación ilustrativa en modo **Natural** activa por defecto en Relieve 3D (sin selector Estático/Dinámico), estrictamente recortada a las máscaras reales de agua observada con erosión de 1 px hacia el interior: desplazamiento lento de sedimentos aguas abajo (NE → SO), microrrizos y reflejos solares suaves (~1–3 %), pausa automática con pestaña oculta, aclaración explícita en el pie del visor y pruebas unitarias en `scripts/parana/test_relief.mjs`.
 
 ### Monitor Paraná — Híbrido HD en 3D (2026-12-30)
 

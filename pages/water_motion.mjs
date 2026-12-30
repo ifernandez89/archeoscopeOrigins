@@ -1,45 +1,16 @@
-// Illustrative water-surface motion strictly clipped to observed Sentinel water masks.
+// Illustrative "Natural" water-surface motion strictly clipped to observed Sentinel masks.
 // Never modifies classification masks, shorelines, base colors, or area metrics.
 
-export const WATER_MOTION_PRESETS = Object.freeze({
-  static: Object.freeze({
-    id: 'static',
-    label: 'Estático',
-    enabled: false,
-    opacity: 0,
-    sedimentSpeed: 0,
-    rippleSpeed: 0,
-    sedimentAlpha: 0,
-    rippleAlpha: 0,
-    glintAlpha: 0,
-  }),
-  natural: Object.freeze({
-    id: 'natural',
-    label: 'Natural',
-    enabled: true,
-    opacity: 0.34,
-    sedimentSpeed: 5.5,
-    rippleSpeed: 9.5,
-    sedimentAlpha: 0.14,
-    rippleAlpha: 0.08,
-    glintAlpha: 0.06,
-  }),
-  dynamic: Object.freeze({
-    id: 'dynamic',
-    label: 'Dinámico',
-    enabled: true,
-    opacity: 0.62,
-    sedimentSpeed: 12.5,
-    rippleSpeed: 21.0,
-    sedimentAlpha: 0.24,
-    rippleAlpha: 0.15,
-    glintAlpha: 0.11,
-  }),
+export const WATER_MOTION_NATURAL = Object.freeze({
+  id: 'natural',
+  label: 'Natural',
+  opacity: 0.34,
+  sedimentSpeed: 5.5,
+  rippleSpeed: 9.5,
+  sedimentAlpha: 0.14,
+  rippleAlpha: 0.08,
+  glintAlpha: 0.06,
 });
-
-export function normalizeWaterMotion(mode) {
-  return Object.prototype.hasOwnProperty.call(WATER_MOTION_PRESETS, mode) ? mode : 'static';
-}
 
 // Determine which observed water masks should clip the procedural water shimmer.
 export function waterMotionMaskUrls(payload) {
@@ -60,8 +31,6 @@ export function waterMotionMaskUrls(payload) {
   }
 
   const rgb = mode === 'swipe' && files.current_rgb_png;
-  // In Sentinel-2 RGB mode, permanent water is visually part of the photo;
-  // clipping to permanent+flood keeps the river naturally animated without touching land.
   if (rgb) {
     if (files.permanent_png) urls.push(files.permanent_png + suffix);
     if (showFlood && files.flood_png) urls.push(files.flood_png + suffix);
@@ -125,7 +94,6 @@ function buildProceduralTiles() {
   const ripCtx = ripCanvas.getContext('2d');
   const ripImg = ripCtx.createImageData(size, size);
 
-  // Rotate sampling coordinates to align streaks roughly NE -> SW (Parana flow axis)
   const angle = Math.atan2(0.56, -0.83);
   const cosA = Math.cos(angle);
   const sinA = Math.sin(angle);
@@ -136,26 +104,22 @@ function buildProceduralTiles() {
       const u = x / size;
       const idx = (y * size + x) * 4;
 
-      // Soft multi-octave sediment drift (elongated filaments, very low contrast)
       const s1 = tileableNoise(u, v, 6, 12, 11);
       const s2 = tileableNoise(u, v, 14, 24, 29);
       const sed = s1 * 0.65 + s2 * 0.35;
       const sedDelta = sed - 0.5;
       if (sedDelta >= 0) {
-        // Subtle warm silt highlight (preserves natural brown Parana hue)
         sedImg.data[idx] = 222;
         sedImg.data[idx + 1] = 192;
         sedImg.data[idx + 2] = 148;
         sedImg.data[idx + 3] = Math.round(Math.min(1, sedDelta * 2.1) * 190);
       } else {
-        // Subtle deeper current shadow
         sedImg.data[idx] = 66;
         sedImg.data[idx + 1] = 52;
         sedImg.data[idx + 2] = 36;
         sedImg.data[idx + 3] = Math.round(Math.min(1, -sedDelta * 2.1) * 170);
       }
 
-      // Fine surface ripples + soft solar sheen
       const r1 = tileableNoise(u, v, 24, 24, 47);
       const r2 = tileableNoise(u, v, 48, 36, 83);
       const wavePhase = ((u * cosA - v * sinA) * 18 + (r1 - 0.5) * 1.4) * Math.PI * 2;
@@ -217,15 +181,19 @@ export function createWaterMotionController({
   fps = 18,
   onFrame = () => {},
 } = {}) {
+  if (typeof document === 'undefined' || typeof document.createElement !== 'function') {
+    return null;
+  }
+
   const canvas = createCanvasElement(width, height);
   const ctx = canvas.getContext('2d');
   const maskCanvas = createCanvasElement(width, height);
   const maskCtx = maskCanvas.getContext('2d');
+  const cfg = WATER_MOTION_NATURAL;
 
   let tiles = null;
   let sedPattern = null;
   let ripPattern = null;
-  let preset = WATER_MOTION_PRESETS.static;
   let hasMask = false;
   let maskSignature = '';
   let maskGeneration = 0;
@@ -252,7 +220,7 @@ export function createWaterMotionController({
   }
 
   function drawFrame(nowMs) {
-    if (!ctx || !preset.enabled || !hasMask) {
+    if (!ctx || !hasMask) {
       clearCanvas();
       return false;
     }
@@ -268,41 +236,41 @@ export function createWaterMotionController({
     ctx.clearRect(0, 0, width, height);
 
     // Layer 1: Primary slow sediment drift downstream (NE -> SW)
-    const ox1 = ((t * preset.sedimentSpeed * FLOW_X) % tileSize + tileSize) % tileSize;
-    const oy1 = ((t * preset.sedimentSpeed * FLOW_Y) % tileSize + tileSize) % tileSize;
-    ctx.globalAlpha = preset.sedimentAlpha;
+    const ox1 = ((t * cfg.sedimentSpeed * FLOW_X) % tileSize + tileSize) % tileSize;
+    const oy1 = ((t * cfg.sedimentSpeed * FLOW_Y) % tileSize + tileSize) % tileSize;
+    ctx.globalAlpha = cfg.sedimentAlpha;
     ctx.fillStyle = sedPattern;
     ctx.translate(ox1, oy1);
     ctx.fillRect(-ox1, -oy1, width + tileSize, height + tileSize);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
 
     // Layer 2: Secondary counter-phased sediment veil for organic non-repeating flow
-    const ox2 = ((t * preset.sedimentSpeed * 0.62 * (FLOW_X - 0.14)) % tileSize + tileSize) % tileSize;
-    const oy2 = ((t * preset.sedimentSpeed * 0.62 * (FLOW_Y + 0.12)) % tileSize + tileSize) % tileSize;
-    ctx.globalAlpha = preset.sedimentAlpha * 0.68;
+    const ox2 = ((t * cfg.sedimentSpeed * 0.62 * (FLOW_X - 0.14)) % tileSize + tileSize) % tileSize;
+    const oy2 = ((t * cfg.sedimentSpeed * 0.62 * (FLOW_Y + 0.12)) % tileSize + tileSize) % tileSize;
+    ctx.globalAlpha = cfg.sedimentAlpha * 0.68;
     ctx.translate(ox2, oy2);
     ctx.fillRect(-ox2, -oy2, width + tileSize, height + tileSize);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-    // Layer 3: Gentle surface micro-ripples & solar sheen (1-3% natural luminance swing)
-    const rx1 = ((t * preset.rippleSpeed * FLOW_X) % tileSize + tileSize) % tileSize;
-    const ry1 = ((t * preset.rippleSpeed * FLOW_Y) % tileSize + tileSize) % tileSize;
+    // Layer 3: Gentle surface micro-ripples & solar sheen (~1-3% luminance swing)
+    const rx1 = ((t * cfg.rippleSpeed * FLOW_X) % tileSize + tileSize) % tileSize;
+    const ry1 = ((t * cfg.rippleSpeed * FLOW_Y) % tileSize + tileSize) % tileSize;
     const shimmer = 0.82 + 0.18 * Math.sin(t * 0.85);
-    ctx.globalAlpha = preset.rippleAlpha * shimmer;
+    ctx.globalAlpha = cfg.rippleAlpha * shimmer;
     ctx.fillStyle = ripPattern;
     ctx.translate(rx1, ry1);
     ctx.fillRect(-rx1, -ry1, width + tileSize, height + tileSize);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
 
     // Layer 4: Cross-angled ultra-soft sun glint pulse
-    const rx2 = ((t * preset.rippleSpeed * 0.55 * (FLOW_X + 0.25)) % tileSize + tileSize) % tileSize;
-    const ry2 = ((t * preset.rippleSpeed * 0.55 * (FLOW_Y - 0.22)) % tileSize + tileSize) % tileSize;
-    ctx.globalAlpha = preset.glintAlpha * (0.75 + 0.25 * Math.cos(t * 0.62 + 1.1));
+    const rx2 = ((t * cfg.rippleSpeed * 0.55 * (FLOW_X + 0.25)) % tileSize + tileSize) % tileSize;
+    const ry2 = ((t * cfg.rippleSpeed * 0.55 * (FLOW_Y - 0.22)) % tileSize + tileSize) % tileSize;
+    ctx.globalAlpha = cfg.glintAlpha * (0.75 + 0.25 * Math.cos(t * 0.62 + 1.1));
     ctx.translate(rx2, ry2);
     ctx.fillRect(-rx2, -ry2, width + tileSize, height + tileSize);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-    // Strict mask clipping: zero pixels outside observed water masks (protects islands, bluffs, city)
+    // Strict mask clipping: zero pixels outside observed water masks
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'destination-in';
     ctx.drawImage(maskCanvas, 0, 0, width, height);
@@ -313,15 +281,14 @@ export function createWaterMotionController({
   function tick(nowMs) {
     if (!running) return;
     rafId = requestAnimationFrame(tick);
-    if (typeof document !== 'undefined' && document.hidden) return;
+    if (document.hidden) return;
     if (nowMs - lastFrameMs < frameIntervalMs) return;
     lastFrameMs = nowMs;
     if (drawFrame(nowMs)) onFrame();
   }
 
   function startLoop() {
-    if (running || !preset.enabled || !hasMask) return;
-    if (typeof requestAnimationFrame !== 'function') return;
+    if (running || !hasMask || typeof requestAnimationFrame !== 'function') return;
     running = true;
     lastFrameMs = 0;
     rafId = requestAnimationFrame(tick);
@@ -337,7 +304,7 @@ export function createWaterMotionController({
     const clean = (urls || []).filter(Boolean);
     const sig = clean.join('|');
     if (sig === maskSignature) {
-      if (preset.enabled && hasMask) startLoop();
+      if (hasMask) startLoop();
       return hasMask;
     }
     maskSignature = sig;
@@ -355,17 +322,14 @@ export function createWaterMotionController({
       const images = await Promise.all(clean.map(loadImage));
       if (gen !== maskGeneration) return false;
       maskCtx.clearRect(0, 0, width, height);
-      // Slight inward soften keeps shoreline edges crisp without bleeding onto dry land.
       maskCtx.globalCompositeOperation = 'source-over';
       for (const img of images) {
         maskCtx.drawImage(img, 0, 0, width, height);
       }
       refineWaterMask(maskCtx, width, height);
       hasMask = true;
-      if (preset.enabled) {
-        if (drawFrame(typeof performance !== 'undefined' ? performance.now() : Date.now())) onFrame();
-        startLoop();
-      }
+      if (drawFrame(typeof performance !== 'undefined' ? performance.now() : Date.now())) onFrame();
+      startLoop();
       return true;
     } catch {
       if (gen === maskGeneration) {
@@ -377,28 +341,12 @@ export function createWaterMotionController({
     }
   }
 
-  function setMode(mode) {
-    preset = WATER_MOTION_PRESETS[normalizeWaterMotion(mode)];
-    if (!preset.enabled) {
-      stopLoop();
-      clearCanvas();
-      onFrame();
-    } else if (hasMask) {
-      if (drawFrame(typeof performance !== 'undefined' ? performance.now() : Date.now())) onFrame();
-      startLoop();
-    }
-    return preset;
-  }
-
   function handleVisibility() {
-    if (typeof document !== 'undefined' && document.hidden) {
-      stopLoop();
-    } else if (preset.enabled && hasMask) {
-      startLoop();
-    }
+    if (document.hidden) stopLoop();
+    else if (hasMask) startLoop();
   }
 
-  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+  if (typeof document.addEventListener === 'function') {
     document.addEventListener('visibilitychange', handleVisibility);
   }
 
@@ -406,7 +354,7 @@ export function createWaterMotionController({
     maskGeneration++;
     stopLoop();
     clearCanvas();
-    if (typeof document !== 'undefined' && typeof document.removeEventListener === 'function') {
+    if (typeof document.removeEventListener === 'function') {
       document.removeEventListener('visibilitychange', handleVisibility);
     }
   }
@@ -414,8 +362,6 @@ export function createWaterMotionController({
   return {
     canvas,
     setMaskUrls,
-    setMode,
-    getPreset: () => preset,
     destroy,
   };
 }

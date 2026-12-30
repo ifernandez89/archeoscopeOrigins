@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { terrainStyle, imageCorners, observationLayers, createReliefView } from '../../pages/relief.mjs';
-import { WATER_MOTION_PRESETS, normalizeWaterMotion, waterMotionMaskUrls } from '../../pages/water_motion.mjs';
+import { WATER_MOTION_NATURAL, waterMotionMaskUrls } from '../../pages/water_motion.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -113,13 +113,10 @@ test('hybrid keeps texture and water opacity independent, including radar withou
   assert.deepEqual(observationLayers(args).map(l => l.id), ['permanent','flood']);
 });
 
-test('water motion presets default safely and clip strictly to active observed water masks', () => {
-  assert.equal(normalizeWaterMotion('unknown'), 'static');
-  assert.equal(WATER_MOTION_PRESETS.static.enabled, false);
-  assert.equal(WATER_MOTION_PRESETS.natural.enabled, true);
-  assert.equal(WATER_MOTION_PRESETS.dynamic.enabled, true);
-  assert(WATER_MOTION_PRESETS.natural.opacity < WATER_MOTION_PRESETS.dynamic.opacity);
-  assert(WATER_MOTION_PRESETS.natural.sedimentSpeed < WATER_MOTION_PRESETS.dynamic.sedimentSpeed);
+test('natural water motion stays subtle and clips strictly to active observed water masks', () => {
+  assert.equal(WATER_MOTION_NATURAL.id, 'natural');
+  assert(WATER_MOTION_NATURAL.opacity > 0 && WATER_MOTION_NATURAL.opacity <= 0.4);
+  assert(WATER_MOTION_NATURAL.sedimentSpeed > 0 && WATER_MOTION_NATURAL.sedimentSpeed < 10);
 
   const hybridFiles = { hybrid_permanent_png: 'h_perm.png', hybrid_flood_png: 'h_flood.png', current_rgb_png: 'rgb.png' };
   assert.deepEqual(
@@ -135,13 +132,15 @@ test('water motion presets default safely and clip strictly to active observed w
     [],
   );
   assert.deepEqual(waterMotionMaskUrls({ ...payload, scene: null }), []);
+
+  const html = fs.readFileSync(path.join(__dirname, '../../pages/index.html'), 'utf8');
+  assert(!html.includes('waterMotionMode'));
 });
 
-test('3D water motion attaches isolated Stack 1 canvas source when active and removes completely on static/close', async () => {
+test('3D view activates natural water motion by default in Stack 1 and detaches when no water mask is active', async () => {
   let map;
   let frameCb = null;
   let destroyed = false;
-  let lastMode = 'static';
   let lastUrls = [];
   const fakeCanvas = { width: 512, height: 452 };
 
@@ -180,26 +179,19 @@ test('3D water motion attaches isolated Stack 1 canvas source when active and re
       frameCb = onFrame;
       return {
         canvas: fakeCanvas,
-        setMode(m) { lastMode = m; },
         setMaskUrls(u) { lastUrls = u; },
         destroy() { destroyed = true; },
       };
     },
   });
 
-  // Static default leaves Híbrido HD layers 100% untouched (zero extra sources/layers).
+  // Natural water motion activates automatically on sync when water masks exist.
   const hybridPayload = {
     ...payload,
     hybrid: true,
     scene: { files: { current_rgb_png: 'rgb.png', hybrid_permanent_png: 'hp.png', hybrid_flood_png: 'hf.png' } },
   };
   view.sync(hybridPayload);
-  assert(!map.sources.has('water-motion'));
-  assert(!map.layers.has('water-motion'));
-
-  // Enable Natural motion: adds isolated Stack 1 (split + CanvasSource + raster + revision ticker).
-  view.setWaterMotion('natural');
-  assert.equal(lastMode, 'natural');
   assert.deepEqual(lastUrls, ['hp.png?v=2026-12-30', 'hf.png?v=2026-12-30']);
   assert.equal(map.sources.get('water-motion').type, 'canvas');
   assert.equal(map.sources.get('water-motion').animate, true);
@@ -214,14 +206,14 @@ test('3D water motion attaches isolated Stack 1 canvas source when active and re
   assert.equal(map.layers.get('water-motion-rev').terrainTileRevision, revBefore + 1);
   assert.equal(map.repaints, 1);
 
-  // Switch to Dynamic updates opacity without recreating the CanvasSource.
+  // Opacity change scales water-motion raster opacity without recreating the CanvasSource.
   const srcRef = map.sources.get('water-motion');
-  view.setWaterMotion('dynamic');
+  view.sync({ ...hybridPayload, opacity: 0.5 });
   assert.equal(map.sources.get('water-motion'), srcRef);
-  assert(map.layers.get('water-motion').paint['raster-opacity'] > WATER_MOTION_PRESETS.natural.opacity * 0.8);
+  assert.equal(map.layers.get('water-motion').paint['raster-opacity'], WATER_MOTION_NATURAL.opacity * 0.5);
 
-  // Back to Static removes all water-motion resources cleanly.
-  view.setWaterMotion('static');
+  // Turning off both water masks detaches water-motion layers cleanly.
+  view.sync({ ...hybridPayload, showPermanent: false, showFlood: false });
   assert(!map.sources.has('water-motion'));
   assert(!map.layers.has('water-motion'));
   assert(!map.layers.has('water-motion-split'));
