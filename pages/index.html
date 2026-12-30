@@ -23,11 +23,18 @@
         <option value="1">×1</option><option value="2">×2</option><option value="3" selected>×3</option><option value="5">×5</option>
       </select>
     </label>
+    <label id="waterMotionSettings" class="relief-settings hidden" title="Movimiento superficial ilustrativo exclusivamente dentro del agua observada">Agua
+      <select id="waterMotionMode" aria-label="Movimiento superficial del agua en 3D">
+        <option value="static" selected>Estático</option>
+        <option value="natural">Natural</option>
+        <option value="dynamic">Dinámico</option>
+      </select>
+    </label>
   </div>
   <p id="reliefWarning" class="relief-warning hidden" role="status"></p>
   <div id="reliefCaption" class="relief-caption hidden">
     <strong id="reliefSceneLabel">Relieve DEM</strong>
-    <span>Clic derecho + arrastrar para rotar e inclinar · Elevaciones de referencia; no representa altura actual del agua.</span>
+    <span id="reliefCaptionNote">Clic derecho + arrastrar para rotar e inclinar · Elevaciones de referencia; no representa altura actual del agua.</span>
   </div>
 
   <!-- Swipe curtain overlay handle (only visible in Antes/Despues RGB mode) -->

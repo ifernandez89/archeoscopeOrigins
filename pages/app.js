@@ -104,6 +104,7 @@
   let reliefView = null;
   let preferHybrid = true;
   let textureOpacity = 0.18;
+  let waterMotion = 'static';
   function hybridAvailable(scene) {
     return Boolean(scene?.files?.hybrid_permanent_png && scene.files.hybrid_flood_png);
   }
@@ -145,6 +146,12 @@
       ? (useHybrid(scene) ? 'Híbrido HD · ' : '') + source + ' · ' + fmtLocalTime(scene.current.datetime) + ' ARG' +
         (useHybrid(scene) ? ' · Esri sin fecha única verificada' : '')
       : 'Relieve DEM · sin pasada satelital válida';
+    const captionNote = document.getElementById('reliefCaptionNote');
+    if (captionNote) {
+      captionNote.textContent = waterMotion === 'static'
+        ? 'Clic derecho + arrastrar para rotar e inclinar · Elevaciones de referencia; no representa altura actual del agua.'
+        : 'Animación superficial ilustrativa dentro del agua observada (no mide velocidad real) · Elevaciones de referencia.';
+    }
   }
   function displayRelief(active) {
     reliefMap.classList.toggle('is-active', active);
@@ -154,6 +161,7 @@
     leafletContainer.inert = active;
     leafletContainer.setAttribute('aria-hidden', String(active));
     document.getElementById('reliefSettings').classList.toggle('hidden', !active);
+    document.getElementById('waterMotionSettings').classList.toggle('hidden', !active);
     document.getElementById('reliefCaption').classList.toggle('hidden', !active);
     document.getElementById('reliefModeNote').classList.toggle('hidden', !active);
     document.body.classList.toggle('relief-active', active);
@@ -185,6 +193,7 @@
       reliefView = await createReliefView({
         container: reliefMap, camera: { lat: center.lat, lng: center.lng, zoom: map.getZoom() },
         exaggeration: Number(document.getElementById('reliefExaggeration').value),
+        waterMotion,
         onWarning: setReliefWarning,
       });
       displayRelief(true);
@@ -202,6 +211,11 @@
   });
   document.getElementById('reliefExaggeration').addEventListener('change', event => {
     reliefView?.setExaggeration(Number(event.target.value));
+  });
+  document.getElementById('waterMotionMode').addEventListener('change', event => {
+    waterMotion = event.target.value;
+    reliefView?.setWaterMotion(waterMotion);
+    updateRelief();
   });
   window.addEventListener('resize', () => { reliefView?.resize(); });
 

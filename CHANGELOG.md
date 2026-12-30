@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Monitor Paraná — Fase 1: movimiento superficial sutil del agua en 3D (2026-12-30)
+
+- Conservado el estado base del modo Híbrido HD mediante la etiqueta Git `parana-hybrid-hd-v1` (`c2066b3`).
+- Agregado módulo procedural independiente `pages/water_motion.mjs` integrado en el visor 3D (`pages/relief.mjs`) mediante `CanvasSource` georreferenciado en una pila RTT separada (`Stack 1`), preservando en caché el modo Híbrido HD (`Stack 0`) sin alterar texturas, colores ni costas.
+- Animación ilustrativa estrictamente recortada a las máscaras reales de agua observada (con erosión de 1 px hacia el interior para excluir tierra, edificios, islas y costas): desplazamiento lento de sedimentos aguas abajo (NE → SO), microrrizos y reflejos solares suaves (~1–3 % en modo Natural), sin espuma artificial.
+- Nuevo control independiente `Agua` en la barra 3D (`Estático` predeterminado / `Natural` / `Dinámico`), pausa automática con pestaña oculta, aclaración explícita en el pie del visor y pruebas unitarias en `scripts/parana/test_relief.mjs`.
+
 ### Monitor Paraná — Híbrido HD en 3D (2026-12-30)
 
 - Híbrido activo por defecto con texturas disponibles. Esri como base, RGB Sentinel-2 al 18 % y máscaras al 82 %, con controles independientes. Se puede recuperar la paleta analítica desactivando Híbrido HD.

@@ -938,16 +938,15 @@ body.relief-active #map .leaflet-control-container { visibility: hidden; }
 }
 
 @media (max-width: 1000px) {
-  .map-tools { right: 58px; }
-  .relief-settings { position: absolute; top: 43px; right: 0; }
+  .map-tools { right: 58px; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 120px); }
   .relief-warning { top: 98px; }
   .panel-toggle-btn.is-collapsed .toggle-summary { display: none; }
 }
 @media (max-width: 760px) {
   .panel-toggle-btn, .panel-toggle-btn.is-collapsed { left: 10px; top: 12px; }
-  .map-tools { top: 12px; right: 10px; }
+  .map-tools { top: 12px; right: 10px; max-width: calc(100vw - 140px); }
   .relief-warning { right: 10px; max-width: calc(100vw - 20px); }
-  .relief-map .maplibregl-ctrl-top-right { top: 95px; right: 3px; }
+  .relief-map .maplibregl-ctrl-top-right { top: 104px; right: 3px; }
   .leaflet-top.leaflet-right { top: 56px; right: 3px; }
   .hud-panel {
     top: 56px;

@@ -1,4 +1,11 @@
 // Optional WebGL terrain view. The scientific observation layers stay unchanged.
+import {
+  WATER_MOTION_PRESETS,
+  normalizeWaterMotion,
+  waterMotionMaskUrls,
+  createWaterMotionController,
+} from './water_motion.mjs';
+
 const SDK = 'https://unpkg.com/maplibre-gl@6.23.1/dist/';
 export const DEM_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const IMAGERY_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
@@ -116,13 +123,32 @@ function loadSDK() {
 const DEFAULT_3D_PITCH = 64;
 const DEFAULT_3D_BEARING = 148;
 
-export async function createReliefView({ container, camera, exaggeration = 3, onWarning = () => {}, load = loadSDK }) {
+export async function createReliefView({
+  container,
+  camera,
+  exaggeration = 3,
+  waterMotion = 'static',
+  onWarning = () => {},
+  load = loadSDK,
+  createMotion = createWaterMotionController,
+}) {
   const lib = await load();
   let map;
   const markers = [];
   let markerSignature = '';
   let layerSignature = '';
   let layerIds = [];
+  let lastPayload = null;
+  let motionMode = normalizeWaterMotion(waterMotion);
+  let motionCtrl = null;
+  let motionRevLayer = null;
+  let motionAttached = false;
+  let motionCoordsKey = '';
+
+  const MOTION_SPLIT_ID = 'water-motion-split';
+  const MOTION_SOURCE_ID = 'water-motion';
+  const MOTION_LAYER_ID = 'water-motion';
+  const MOTION_REV_ID = 'water-motion-rev';
 
   try {
     // Leaflet uses 256 px zoom convention; MapLibre uses 512 px.
@@ -155,10 +181,87 @@ export async function createReliefView({ container, camera, exaggeration = 3, on
     throw err;
   }
 
+  function detachWaterMotion() {
+    for (const id of [MOTION_REV_ID, MOTION_LAYER_ID, MOTION_SPLIT_ID]) {
+      if (map.getLayer(id)) map.removeLayer(id);
+    }
+    if (map.getSource(MOTION_SOURCE_ID)) map.removeSource(MOTION_SOURCE_ID);
+    motionAttached = false;
+    motionCoordsKey = '';
+    motionRevLayer = null;
+  }
+
+  function ensureMotionController() {
+    if (!motionCtrl) {
+      motionCtrl = createMotion({
+        onFrame() {
+          if (motionRevLayer) {
+            motionRevLayer.terrainTileRevision = ((motionRevLayer.terrainTileRevision || 0) + 1) | 0;
+          }
+          map.triggerRepaint?.();
+        },
+      });
+    }
+    return motionCtrl;
+  }
+
+  function syncWaterMotion() {
+    const preset = WATER_MOTION_PRESETS[motionMode];
+    const maskUrls = lastPayload ? waterMotionMaskUrls(lastPayload) : [];
+    const bounds = lastPayload?.bounds;
+
+    if (!preset.enabled || !bounds || !maskUrls.length) {
+      if (motionAttached) detachWaterMotion();
+      motionCtrl?.setMode('static');
+      return;
+    }
+
+    const ctrl = ensureMotionController();
+    const coordinates = imageCorners(bounds);
+    const coordsKey = JSON.stringify(coordinates);
+    const effectiveOpacity = Math.max(0, Math.min(1, preset.opacity * (lastPayload.opacity ?? 1)));
+
+    if (!motionAttached || coordsKey !== motionCoordsKey) {
+      if (motionAttached) detachWaterMotion();
+      // Split static Stack 0 (Esri + Sentinel + hillshade + water masks) from dynamic Stack 1
+      // so MapLibre keeps Stack 0 cached in RTT while only Stack 1 refreshes per frame.
+      map.addLayer({ id: MOTION_SPLIT_ID, type: 'custom', render() {} });
+      map.addSource(MOTION_SOURCE_ID, {
+        type: 'canvas',
+        canvas: ctrl.canvas,
+        coordinates,
+        animate: true,
+      });
+      map.addLayer({
+        id: MOTION_LAYER_ID,
+        type: 'raster',
+        source: MOTION_SOURCE_ID,
+        paint: { 'raster-opacity': effectiveOpacity, 'raster-fade-duration': 0 },
+      });
+      motionRevLayer = {
+        id: MOTION_REV_ID,
+        type: 'custom',
+        terrainTileRevision: 0,
+        render() {},
+        renderToTerrainTile() {},
+      };
+      map.addLayer(motionRevLayer);
+      motionAttached = true;
+      motionCoordsKey = coordsKey;
+    } else if (map.getLayer(MOTION_LAYER_ID)) {
+      map.setPaintProperty(MOTION_LAYER_ID, 'raster-opacity', effectiveOpacity);
+    }
+
+    ctrl.setMode(motionMode);
+    ctrl.setMaskUrls(maskUrls);
+  }
+
   function sync(payload) {
+    lastPayload = payload;
     const next = observationLayers(payload);
     const signature = JSON.stringify(next.map(({ id, url, coordinates }) => [id, url, coordinates]));
     if (signature !== layerSignature) {
+      if (motionAttached) detachWaterMotion();
       for (const id of layerIds) {
         if (map.getLayer(id)) map.removeLayer(id);
         if (map.getSource(id)) map.removeSource(id);
@@ -181,6 +284,8 @@ export async function createReliefView({ container, camera, exaggeration = 3, on
       next.forEach(layer => map.setPaintProperty('observation-' + layer.id, 'raster-opacity', layer.opacity));
     }
 
+    syncWaterMotion();
+
     const landmarks = payload.showLandmarks ? payload.landmarks : [];
     const key = JSON.stringify(landmarks);
     if (key !== markerSignature) {
@@ -201,6 +306,10 @@ export async function createReliefView({ container, camera, exaggeration = 3, on
   return {
     sync,
     setExaggeration(value) { map.setTerrain({ source: 'elevation', exaggeration: value }); },
+    setWaterMotion(mode) {
+      motionMode = normalizeWaterMotion(mode);
+      syncWaterMotion();
+    },
     reset(camera) {
       map.jumpTo({
         center: [camera.lng, camera.lat],
@@ -211,6 +320,12 @@ export async function createReliefView({ container, camera, exaggeration = 3, on
     },
     camera() { const center = map.getCenter(); return { lat: center.lat, lng: center.lng, zoom: map.getZoom() + 1 }; },
     resize() { map.resize(); },
-    close() { markers.splice(0).forEach(marker => marker.remove()); map.remove(); },
+    close() {
+      if (motionAttached) detachWaterMotion();
+      motionCtrl?.destroy();
+      motionCtrl = null;
+      markers.splice(0).forEach(marker => marker.remove());
+      map.remove();
+    },
   };
 }

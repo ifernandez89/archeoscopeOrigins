@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { terrainStyle, imageCorners, observationLayers, createReliefView } from '../../pages/relief.mjs';
+import { WATER_MOTION_PRESETS, normalizeWaterMotion, waterMotionMaskUrls } from '../../pages/water_motion.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -110,4 +111,122 @@ test('hybrid keeps texture and water opacity independent, including radar withou
   assert.deepEqual(observationLayers({ ...args, textureOpacity: 1, opacity: 0 }).map(l => l.opacity), [1,0,0]);
   delete files.current_rgb_png;
   assert.deepEqual(observationLayers(args).map(l => l.id), ['permanent','flood']);
+});
+
+test('water motion presets default safely and clip strictly to active observed water masks', () => {
+  assert.equal(normalizeWaterMotion('unknown'), 'static');
+  assert.equal(WATER_MOTION_PRESETS.static.enabled, false);
+  assert.equal(WATER_MOTION_PRESETS.natural.enabled, true);
+  assert.equal(WATER_MOTION_PRESETS.dynamic.enabled, true);
+  assert(WATER_MOTION_PRESETS.natural.opacity < WATER_MOTION_PRESETS.dynamic.opacity);
+  assert(WATER_MOTION_PRESETS.natural.sedimentSpeed < WATER_MOTION_PRESETS.dynamic.sedimentSpeed);
+
+  const hybridFiles = { hybrid_permanent_png: 'h_perm.png', hybrid_flood_png: 'h_flood.png', current_rgb_png: 'rgb.png' };
+  assert.deepEqual(
+    waterMotionMaskUrls({ ...payload, hybrid: true, scene: { files: hybridFiles } }),
+    ['h_perm.png?v=2026-12-30', 'h_flood.png?v=2026-12-30'],
+  );
+  assert.deepEqual(
+    waterMotionMaskUrls({ ...payload, hybrid: true, showPermanent: false, scene: { files: hybridFiles } }),
+    ['h_flood.png?v=2026-12-30'],
+  );
+  assert.deepEqual(
+    waterMotionMaskUrls({ ...payload, hybrid: true, showPermanent: false, showFlood: false, scene: { files: hybridFiles } }),
+    [],
+  );
+  assert.deepEqual(waterMotionMaskUrls({ ...payload, scene: null }), []);
+});
+
+test('3D water motion attaches isolated Stack 1 canvas source when active and removes completely on static/close', async () => {
+  let map;
+  let frameCb = null;
+  let destroyed = false;
+  let lastMode = 'static';
+  let lastUrls = [];
+  const fakeCanvas = { width: 512, height: 452 };
+
+  class FakeMap {
+    constructor(options) {
+      map = this;
+      this.options = options;
+      this.layers = new Map();
+      this.sources = new Map();
+      this.repaints = 0;
+    }
+    addControl() {}
+    once(event, callback) { if (event === 'load') queueMicrotask(callback); }
+    on() {}
+    getLayer(id) { return this.layers.get(id); }
+    getSource(id) { return this.sources.get(id); }
+    addSource(id, source) { this.sources.set(id, source); }
+    addLayer(layer) { this.layers.set(layer.id, layer); }
+    removeLayer(id) { this.layers.delete(id); }
+    removeSource(id) { this.sources.delete(id); }
+    setPaintProperty(id, key, value) { this.layers.get(id).paint[key] = value; }
+    setTerrain(terrain) { this.options.style.terrain = terrain; }
+    triggerRepaint() { this.repaints++; }
+    getCenter() { return { lng: this.options.center[0], lat: this.options.center[1] }; }
+    getZoom() { return this.options.zoom; }
+    jumpTo(camera) { Object.assign(this.options, camera); }
+    resize() {}
+    remove() { this.removed = true; }
+  }
+
+  const view = await createReliefView({
+    container: {},
+    camera: { lat: -31.72, lng: -60.53, zoom: 13 },
+    load: async () => ({ Map: FakeMap, NavigationControl: class {} }),
+    createMotion: ({ onFrame }) => {
+      frameCb = onFrame;
+      return {
+        canvas: fakeCanvas,
+        setMode(m) { lastMode = m; },
+        setMaskUrls(u) { lastUrls = u; },
+        destroy() { destroyed = true; },
+      };
+    },
+  });
+
+  // Static default leaves Híbrido HD layers 100% untouched (zero extra sources/layers).
+  const hybridPayload = {
+    ...payload,
+    hybrid: true,
+    scene: { files: { current_rgb_png: 'rgb.png', hybrid_permanent_png: 'hp.png', hybrid_flood_png: 'hf.png' } },
+  };
+  view.sync(hybridPayload);
+  assert(!map.sources.has('water-motion'));
+  assert(!map.layers.has('water-motion'));
+
+  // Enable Natural motion: adds isolated Stack 1 (split + CanvasSource + raster + revision ticker).
+  view.setWaterMotion('natural');
+  assert.equal(lastMode, 'natural');
+  assert.deepEqual(lastUrls, ['hp.png?v=2026-12-30', 'hf.png?v=2026-12-30']);
+  assert.equal(map.sources.get('water-motion').type, 'canvas');
+  assert.equal(map.sources.get('water-motion').animate, true);
+  assert.deepEqual(map.sources.get('water-motion').coordinates, imageCorners(bounds));
+  assert(map.layers.has('water-motion-split'));
+  assert(map.layers.has('water-motion'));
+  assert(map.layers.has('water-motion-rev'));
+
+  // Frame tick bumps terrainTileRevision and triggers repaint so MapLibre refreshes Stack 1 on 3D terrain.
+  const revBefore = map.layers.get('water-motion-rev').terrainTileRevision;
+  frameCb();
+  assert.equal(map.layers.get('water-motion-rev').terrainTileRevision, revBefore + 1);
+  assert.equal(map.repaints, 1);
+
+  // Switch to Dynamic updates opacity without recreating the CanvasSource.
+  const srcRef = map.sources.get('water-motion');
+  view.setWaterMotion('dynamic');
+  assert.equal(map.sources.get('water-motion'), srcRef);
+  assert(map.layers.get('water-motion').paint['raster-opacity'] > WATER_MOTION_PRESETS.natural.opacity * 0.8);
+
+  // Back to Static removes all water-motion resources cleanly.
+  view.setWaterMotion('static');
+  assert(!map.sources.has('water-motion'));
+  assert(!map.layers.has('water-motion'));
+  assert(!map.layers.has('water-motion-split'));
+  assert(!map.layers.has('water-motion-rev'));
+
+  view.close();
+  assert.equal(destroyed, true);
 });
