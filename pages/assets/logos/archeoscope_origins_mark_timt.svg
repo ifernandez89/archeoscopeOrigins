@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ArcheoScope Origins TIMT Radar Strata Icon">
+  <defs>
+    <radialGradient id="timtBg" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#13293d"/>
+      <stop offset="68%" stop-color="#081421"/>
+      <stop offset="100%" stop-color="#040911"/>
+    </radialGradient>
+    <linearGradient id="timtCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="timtAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde08d"/>
+      <stop offset="55%" stop-color="#e59e3d"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.0"/>
+    </linearGradient>
+    <clipPath id="timtClip">
+      <circle cx="256" cy="256" r="172"/>
+    </clipPath>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#timtBg)" stroke="#1e3a5f" stroke-width="4"/>
+
+  <g clip-path="url(#timtClip)">
+    <!-- Radar sweep wedge -->
+    <path d="M 256,256 L 256,74 A 182,182 0 0 1 428,196 Z" fill="url(#sweepGrad)"/>
+
+    <!-- Concentric topographic / interferometric rings -->
+    <circle cx="256" cy="256" r="134" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="2.5"/>
+    <circle cx="256" cy="256" r="96" fill="none" stroke="#38bdf8" stroke-opacity="0.30" stroke-width="2.5" stroke-dasharray="10 8"/>
+    <circle cx="256" cy="256" r="56" fill="none" stroke="#00e5ff" stroke-opacity="0.45" stroke-width="2.5"/>
+
+    <!-- Geological strata waves flexing around central buried anomaly -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M 76,204 C 148,204 188,162 256,162 C 324,162 364,204 436,204" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="4"/>
+      <path d="M 76,256 C 144,256 184,210 256,210 C 328,210 368,256 436,256" stroke="url(#timtCyan)" stroke-width="5"/>
+      <path d="M 76,308 C 148,308 188,350 256,350 C 324,350 364,308 436,308" stroke="url(#timtAmber)" stroke-opacity="0.72" stroke-width="5"/>
+      <path d="M 76,352 C 154,352 194,388 256,388 C 318,388 358,352 436,352" stroke="#e59e3d" stroke-opacity="0.40" stroke-width="4"/>
+    </g>
+
+    <!-- Detected subsurface geometric sanctuary / diamond anomaly -->
+    <polygon points="256,196 316,256 256,316 196,256" fill="url(#timtAmber)" fill-opacity="0.22" stroke="url(#timtAmber)" stroke-width="7" stroke-linejoin="round"/>
+    <polygon points="256,226 286,256 256,286 226,256" fill="url(#timtAmber)"/>
+
+    <!-- Radar sweep arm -->
+    <line x1="256" y1="256" x2="390" y2="160" stroke="#67f3ff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="256" cy="256" r="10" fill="#081421" stroke="#00e5ff" stroke-width="4"/>
+  </g>
+
+  <!-- Outer Precision Ring -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="url(#timtCyan)" stroke-width="9"/>
+
+  <!-- Orbital Sensor Dot -->
+  <circle cx="394" cy="158" r="13" fill="#081421" stroke="#00e5ff" stroke-width="4.5"/>
+  <circle cx="394" cy="158" r="4.5" fill="#fde08d"/>
+</svg>

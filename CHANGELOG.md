@@ -7,12 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Identidad visual y logos de ArcheoScope Origins (2026-12-30)
+
+- Incorporado el emblema principal `pages/archeoscope_origins_emblem_final_1798638349800.jpg` para el logo del panel y favicon de GitHub Pages (`pages/app.js`).
+- Agregadas las tres propuestas vectoriales SVG escalables en `pages/assets/logos/` (`archeoscope_origins_icon.svg`, `archeoscope_origins_mark_ao.svg` y `archeoscope_origins_mark_timt.svg`).
+
 ### Monitor Paraná — visor de relieve y panel plegable (2026-12-30)
 
 - Vista 3D opcional con MapLibre GL JS (carga bajo demanda), imagen satelital y elevaciones Terrarium de Mapzen/AWS Open Data; navegación inclinada, rotación, centrado y exageración visual ×1/×2/×3. No modifica la máscara observada ni constituye simulación hidrológica.
 - En 3D se proyecta la pasada seleccionada y sus capas de agua sobre el terreno, con fecha visible; el comparador RGB deslizante continúa disponible en 2D. Retorno al mapa original conservando el encuadre y la selección.
 - Panel lateral desplazable hacia la izquierda en escritorio y móvil, con control permanente accesible y restauración sin cambiar las capas.
-- Integración del emblema local `pages/archeoscope_origins_emblem_final_1798638349800.jpg` como logo y favicon al cargar correctamente. El JPG aún debe incorporarse al repositorio; si falta, la interfaz sigue funcionando sin logo.
+- Integración del emblema local `pages/archeoscope_origins_emblem_final_1798638349800.jpg` como logo y favicon al cargar correctamente (si falta el archivo, la interfaz sigue funcionando sin logo).
 - Pruebas de geometría, selección de capas 3D, cámara y panel plegable.
 
 ### Monitor Paraná — fidelidad hidrológica y satelital (2026-12-30)

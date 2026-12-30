@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ArcheoScope Origins Monogram AO Icon">
+  <defs>
+    <radialGradient id="aoBg" cx="50%" cy="32%" r="76%">
+      <stop offset="0%" stop-color="#11223a"/>
+      <stop offset="65%" stop-color="#081220"/>
+      <stop offset="100%" stop-color="#040912"/>
+    </radialGradient>
+    <linearGradient id="aoGold" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#fbe094"/>
+      <stop offset="50%" stop-color="#e2a647"/>
+      <stop offset="100%" stop-color="#a8671c"/>
+    </linearGradient>
+    <linearGradient id="aoCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="55%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#a5f3fc"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#aoBg)" stroke="#1e3a5f" stroke-width="4"/>
+
+  <!-- Outer "O" Scope Ring (Origins / Orbit) -->
+  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#aoCyan)" stroke-width="14" stroke-dasharray="224 40 224 40 224 40 224 40" stroke-linecap="round"/>
+
+  <!-- Cardinal reticle ticks -->
+  <g stroke="#00e5ff" stroke-width="6" stroke-linecap="round">
+    <line x1="256" y1="64" x2="256" y2="96"/>
+    <line x1="256" y1="416" x2="256" y2="448"/>
+    <line x1="64" y1="256" x2="96" y2="256"/>
+    <line x1="416" y1="256" x2="448" y2="256"/>
+  </g>
+
+  <!-- Inner orbital nadir ring -->
+  <circle cx="256" cy="276" r="88" fill="none" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.32"/>
+
+  <!-- Bold architectural "A" apex (Archeo / Compass) -->
+  <path
+    d="M 256,112 L 366,356 L 320,356 L 256,208 L 192,356 L 146,356 Z"
+    fill="url(#aoGold)"
+  />
+
+  <!-- Crossbar as radar scan horizon + buried origin point -->
+  <line x1="158" y1="286" x2="354" y2="286" stroke="#081220" stroke-width="16" stroke-linecap="round"/>
+  <line x1="158" y1="286" x2="354" y2="286" stroke="url(#aoCyan)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Stepped subsurface echo below horizon -->
+  <rect x="206" y="314" width="100" height="12" rx="6" fill="url(#aoGold)" fill-opacity="0.72"/>
+  <rect x="228" y="338" width="56" height="10" rx="5" fill="url(#aoGold)" fill-opacity="0.42"/>
+
+  <!-- Central Origin Point -->
+  <circle cx="256" cy="286" r="14" fill="#081220" stroke="#00e5ff" stroke-width="5"/>
+  <circle cx="256" cy="286" r="5" fill="#fbe094"/>
+</svg>

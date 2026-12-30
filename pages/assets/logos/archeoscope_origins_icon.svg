@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ArcheoScope Origins Logo Icon">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#10233d"/>
+      <stop offset="62%" stop-color="#081322"/>
+      <stop offset="100%" stop-color="#050a14"/>
+    </radialGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67f3ff"/>
+      <stop offset="55%" stop-color="#00d4f0"/>
+      <stop offset="100%" stop-color="#1d6fa5"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#f7cf78"/>
+      <stop offset="55%" stop-color="#dfa243"/>
+      <stop offset="100%" stop-color="#9e621c"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.0"/>
+    </linearGradient>
+    <clipPath id="scopeClip">
+      <circle cx="256" cy="256" r="168"/>
+    </clipPath>
+  </defs>
+
+  <!-- App Icon Container -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bgGrad)" stroke="#1e3a5f" stroke-width="4"/>
+
+  <!-- Subtle outer precision compass ticks -->
+  <g stroke="#38bdf8" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round">
+    <line x1="256" y1="54" x2="256" y2="74"/>
+    <line x1="256" y1="438" x2="256" y2="458"/>
+    <line x1="54" y1="256" x2="74" y2="256"/>
+    <line x1="438" y1="256" x2="458" y2="256"/>
+  </g>
+
+  <!-- Main Scope Interior -->
+  <g clip-path="url(#scopeClip)">
+    <!-- Radar scan cone from upper orbital apex -->
+    <polygon points="256,118 118,284 394,284" fill="url(#beamGrad)"/>
+
+    <!-- Concentric radar pulse arcs above horizon -->
+    <g fill="none" stroke="#38bdf8" stroke-linecap="round">
+      <path d="M 206,192 A 72,72 0 0 1 306,192" stroke-width="3" stroke-opacity="0.35"/>
+      <path d="M 176,226 A 116,116 0 0 1 336,226" stroke-width="3.5" stroke-opacity="0.52"/>
+      <path d="M 146,260 A 158,158 0 0 1 366,260" stroke-width="3.5" stroke-opacity="0.28"/>
+    </g>
+
+    <!-- Subsurface dark earth zone -->
+    <rect x="84" y="284" width="344" height="150" fill="#060d18" fill-opacity="0.72"/>
+
+    <!-- Tomographic subsurface strata contours -->
+    <g fill="none" stroke="#e0a850" stroke-linecap="round">
+      <path d="M 96,316 Q 176,306 256,316 T 416,316" stroke-width="2.5" stroke-opacity="0.32"/>
+      <path d="M 96,348 Q 176,338 256,348 T 416,348" stroke-width="2.5" stroke-opacity="0.45"/>
+      <path d="M 96,380 Q 176,370 256,380 T 416,380" stroke-width="2.5" stroke-opacity="0.58"/>
+    </g>
+
+    <!-- Stylized geometric A / Stepped Ancient Monument emerging across horizon -->
+    <path
+      d="M 256,162 L 328,284 L 298,284 L 256,212 L 214,284 L 184,284 Z"
+      fill="url(#goldGrad)"
+    />
+    <!-- Buried stepped foundation (subsurface origin) -->
+    <polygon points="172,294 340,294 356,322 156,322" fill="url(#goldGrad)" fill-opacity="0.88"/>
+    <polygon points="146,332 366,332 384,362 128,362" fill="url(#goldGrad)" fill-opacity="0.56"/>
+    <polygon points="122,372 390,372 406,398 106,398" fill="url(#goldGrad)" fill-opacity="0.30"/>
+
+    <!-- Luminous horizontal scan datum line -->
+    <line x1="88" y1="284" x2="424" y2="284" stroke="url(#cyanGrad)" stroke-width="5"/>
+
+    <!-- Vertical nadir crosshair -->
+    <line x1="256" y1="118" x2="256" y2="392" stroke="#67f3ff" stroke-width="2" stroke-dasharray="6,6" stroke-opacity="0.65"/>
+
+    <!-- Origin / Nadir focal node -->
+    <circle cx="256" cy="284" r="10" fill="#081322" stroke="#00e5ff" stroke-width="4"/>
+    <circle cx="256" cy="284" r="3.5" fill="#f7cf78"/>
+  </g>
+
+  <!-- Primary Scope Ring -->
+  <circle cx="256" cy="256" r="172" fill="none" stroke="url(#cyanGrad)" stroke-width="9"/>
+
+  <!-- Secondary Fine Orbital Ring -->
+  <ellipse
+    cx="256"
+    cy="256"
+    rx="208"
+    ry="84"
+    transform="rotate(-28 256 256)"
+    fill="none"
+    stroke="#67f3ff"
+    stroke-width="4"
+    stroke-opacity="0.72"
+    stroke-dasharray="280 42 180 42"
+  />
+
+  <!-- Orbital Satellite Node -->
+  <g transform="translate(394, 152)">
+    <circle cx="0" cy="0" r="15" fill="#081322" stroke="#00e5ff" stroke-width="4"/>
+    <circle cx="0" cy="0" r="5" fill="#f7cf78"/>
+  </g>
+</svg>
