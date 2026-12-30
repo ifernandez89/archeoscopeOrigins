@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to ArcheoScope Origins will be documented in this file.
 
@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Monitor Paraná — correcciones del visor 3D y etiquetas (2026-12-30)
+
+- Corregido el colapso a altura 0 del lienzo 3D (`#reliefMap.relief-map`): la hoja de estilos de MapLibre GL (`maplibre-gl.css`, cargada dinámicamente al final de `<head>`) sobrescribía `.relief-map { position: fixed }` con `.maplibregl-map { position: relative }`, dejando visible el mapa 2D detrás. Ahora se antepone `maplibre-gl.css` y se fija especificidad `#reliefMap.relief-map` con `width: 100%; height: 100%` y reajuste en `resize`.
+- Eliminada la propiedad inválida `attribution` en fuentes `type: "image"` de `pages/relief.mjs` (no admitida por la especificación `source_image` de MapLibre GL 6.x), que disparaba el aviso erróneo *"Carga parcial de cartografía o relieve; revisá la conexión."* e impedía registrar las capas satelitales en 3D; el crédito Sentinel/Copernicus pasó a `attributionControl.customAttribution`.
+- Mejorada la lectura tridimensional de las barrancas de Paraná: sombreado topográfico real (`hillshade` sobre el mismo DEM Terrarium), cielo atmosférico, orientación inicial mirando hacia la barranca de Parque Urquiza (`bearing: 148°`, `pitch: 64°`) y opción de exageración visual hasta `×5` (por defecto `×3`).
+- Corregidas las etiquetas geográficas `.landmark-chip` con `display: inline-block; width: max-content` para evitar que colapsen en círculos dentro de `L.divIcon({ iconSize: [0, 0] })`.
 
 ### Identidad visual y logos de ArcheoScope Origins (2026-12-30)
 

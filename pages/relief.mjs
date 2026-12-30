@@ -4,7 +4,7 @@ export const DEM_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrariu
 const IMAGERY_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const DEM_CREDIT = '<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen Terrain Tiles / AWS Open Data</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">fuentes DEM</a>';
 
-export function terrainStyle(exaggeration = 2) {
+export function terrainStyle(exaggeration = 3) {
   return {
     version: 8,
     sources: {
@@ -16,11 +16,37 @@ export function terrainStyle(exaggeration = 2) {
         type: 'raster-dem', tiles: [DEM_TILES], encoding: 'terrarium', tileSize: 256,
         maxzoom: 14, attribution: DEM_CREDIT,
       },
+      hillshadeDem: {
+        type: 'raster-dem', tiles: [DEM_TILES], encoding: 'terrarium', tileSize: 256,
+        maxzoom: 14,
+      },
     },
     layers: [
       { id: 'background', type: 'background', paint: { 'background-color': '#0a1220' } },
       { id: 'imagery', type: 'raster', source: 'imagery' },
+      {
+        id: 'terrain-hillshade',
+        type: 'hillshade',
+        source: 'hillshadeDem',
+        paint: {
+          'hillshade-method': 'standard',
+          'hillshade-illumination-anchor': 'map',
+          'hillshade-illumination-direction': 315,
+          'hillshade-exaggeration': 0.55,
+          'hillshade-shadow-color': '#040a14',
+          'hillshade-highlight-color': '#fff7e6',
+          'hillshade-accent-color': '#081526',
+        },
+      },
     ],
+    sky: {
+      'sky-color': '#0b1829',
+      'horizon-color': '#1d3557',
+      'fog-color': '#102036',
+      'sky-horizon-blend': 0.5,
+      'horizon-fog-blend': 0.6,
+      'fog-ground-blend': 0.45,
+    },
     terrain: { source: 'elevation', exaggeration },
   };
 }
@@ -71,14 +97,18 @@ function loadSDK() {
         link.href = SDK + 'maplibre-gl.css';
         link.onload = resolve;
         link.onerror = () => { link.remove(); reject(new Error('No se pudo cargar el estilo 3D')); };
-        document.head.appendChild(link);
+        // Prepend so local styles.css always overrides .maplibregl-map defaults.
+        document.head.prepend(link);
       }),
     ]).then(([lib]) => lib).catch(err => { sdkPromise = null; throw err; });
   }
   return deadline(sdkPromise, 'El motor 3D no respondió a tiempo');
 }
 
-export async function createReliefView({ container, camera, exaggeration = 2, onWarning = () => {}, load = loadSDK }) {
+const DEFAULT_3D_PITCH = 64;
+const DEFAULT_3D_BEARING = 148;
+
+export async function createReliefView({ container, camera, exaggeration = 3, onWarning = () => {}, load = loadSDK }) {
   const lib = await load();
   let map;
   const markers = [];
@@ -88,17 +118,23 @@ export async function createReliefView({ container, camera, exaggeration = 2, on
 
   try {
     // Leaflet uses 256 px zoom convention; MapLibre uses 512 px.
+    // Bearing 148° faces SSE from the river/Santa Fe toward the Parque Urquiza bluffs.
     map = new lib.Map({
       container, style: terrainStyle(exaggeration),
       center: [camera.lng, camera.lat], zoom: camera.zoom - 1,
-      pitch: 58, bearing: 0, minZoom: 9, maxZoom: 17, maxPitch: 75,
+      pitch: DEFAULT_3D_PITCH, bearing: DEFAULT_3D_BEARING,
+      minZoom: 9, maxZoom: 17, maxPitch: 75,
       renderWorldCopies: false,
-      attributionControl: { compact: false },
+      attributionControl: {
+        compact: false,
+        customAttribution: 'Sentinel / Copernicus · detección ArcheoScope Origins',
+      },
     });
     map.addControl(new lib.NavigationControl({ visualizePitch: true }), 'top-right');
     const loaded = new Promise((resolve, reject) => {
       map.once('load', resolve);
       map.on('error', event => {
+        console.warn('Error en visor 3D:', event?.error || event);
         // Incomplete tiles must never silently be presented as fully loaded terrain.
         onWarning('Carga parcial de cartografía o relieve; revisá la conexión.');
         if (!map.isStyleLoaded() && !event.sourceId) reject(event.error || new Error('No se pudo iniciar el mapa 3D'));
@@ -120,11 +156,16 @@ export async function createReliefView({ container, camera, exaggeration = 2, on
         if (map.getSource(id)) map.removeSource(id);
       }
       layerIds = [];
+      const hillshadeId = map.getLayer('terrain-hillshade') ? 'terrain-hillshade' : undefined;
       for (const layer of next) {
         const id = 'observation-' + layer.id;
-        map.addSource(id, { type: 'image', url: layer.url, coordinates: layer.coordinates,
-          attribution: 'Sentinel / Copernicus · detección ArcheoScope Origins' });
-        map.addLayer({ id, type: 'raster', source: id, paint: { 'raster-opacity': layer.opacity, 'raster-fade-duration': 0 } });
+        // MapLibre source_image spec only permits { type, url, coordinates }.
+        map.addSource(id, { type: 'image', url: layer.url, coordinates: layer.coordinates });
+        const beforeId = layer.id === 'capture' ? hillshadeId : undefined;
+        map.addLayer(
+          { id, type: 'raster', source: id, paint: { 'raster-opacity': layer.opacity, 'raster-fade-duration': 0 } },
+          beforeId,
+        );
         layerIds.push(id);
       }
       layerSignature = signature;
@@ -152,7 +193,14 @@ export async function createReliefView({ container, camera, exaggeration = 2, on
   return {
     sync,
     setExaggeration(value) { map.setTerrain({ source: 'elevation', exaggeration: value }); },
-    reset(camera) { map.jumpTo({ center: [camera.lng, camera.lat], zoom: camera.zoom - 1, pitch: 58, bearing: 0 }); },
+    reset(camera) {
+      map.jumpTo({
+        center: [camera.lng, camera.lat],
+        zoom: camera.zoom - 1,
+        pitch: DEFAULT_3D_PITCH,
+        bearing: DEFAULT_3D_BEARING,
+      });
+    },
     camera() { const center = map.getCenter(); return { lat: center.lat, lng: center.lng, zoom: map.getZoom() + 1 }; },
     resize() { map.resize(); },
     close() { markers.splice(0).forEach(marker => marker.remove()); map.remove(); },

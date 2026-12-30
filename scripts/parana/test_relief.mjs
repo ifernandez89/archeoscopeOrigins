@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { terrainStyle, imageCorners, observationLayers, createReliefView } from '../../pages/relief.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const bounds = [[-31.78, -60.62], [-31.66, -60.46]];
 const payload = {
@@ -11,15 +16,19 @@ const payload = {
     receded_png: 'data/receded.png', sar_vv_png: 'data/radar.png' } },
 };
 
-test('terrain uses real Terrarium elevation tiles and a separate satellite texture', () => {
+test('terrain uses real Terrarium elevation tiles, hillshade and a separate satellite texture', () => {
   const style = terrainStyle(2);
   assert.equal(style.terrain.source, 'elevation');
   assert.equal(style.terrain.exaggeration, 2);
   assert.equal(style.sources.elevation.type, 'raster-dem');
   assert.equal(style.sources.elevation.encoding, 'terrarium');
   assert.match(style.sources.elevation.tiles[0], /elevation-tiles-prod\/terrarium/);
+  assert.equal(style.sources.hillshadeDem.type, 'raster-dem');
+  assert.equal(style.sources.hillshadeDem.encoding, 'terrarium');
   assert.equal(style.sources.imagery.type, 'raster');
   assert.equal(style.sources.elevation.maxzoom, 14);
+  assert(style.layers.some(l => l.id === 'terrain-hillshade' && l.type === 'hillshade'));
+  assert(style.sky && style.sky['sky-color']);
 });
 
 test('capture is georeferenced in clockwise longitude/latitude order', () => {
@@ -71,6 +80,10 @@ test('3D lifecycle syncs imagery, opacity, camera and removes resources when clo
   assert.deepEqual(view.camera(), camera);
   view.sync(payload);
   assert.deepEqual([...map.layers.keys()], ['observation-capture', 'observation-flood']);
+  // Regression: MapLibre source_image spec forbids unknown properties such as attribution.
+  for (const src of map.sources.values()) {
+    assert.deepEqual(Object.keys(src).sort(), ['coordinates', 'type', 'url']);
+  }
   const flood = map.sources.get('observation-flood');
   view.sync({ ...payload, opacity: 0.4 });
   assert.equal(map.sources.get('observation-flood'), flood);
@@ -82,4 +95,10 @@ test('3D lifecycle syncs imagery, opacity, camera and removes resources when clo
   assert.equal(map.options.style.terrain.exaggeration, 1);
   view.close();
   assert.equal(map.removed, true);
+});
+
+test('CSS protects #reliefMap against MapLibre position:relative collapse and keeps landmark chips full-width', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../../pages/styles.css'), 'utf8');
+  assert.match(css, /#reliefMap\.relief-map\s*\{[^}]*position:\s*fixed[^}]*width:\s*100%[^}]*height:\s*100%/s);
+  assert.match(css, /\.landmark-chip\s*\{[^}]*width:\s*max-content/s);
 });

@@ -184,6 +184,7 @@
   document.getElementById('reliefExaggeration').addEventListener('change', event => {
     reliefView?.setExaggeration(Number(event.target.value));
   });
+  window.addEventListener('resize', () => { reliefView?.resize(); });
 
   // Formatting helpers
   const fmtNum = (n, dec = 2) =>

@@ -72,6 +72,8 @@ html, body {
 
 /* Geographic landmark chips */
 .landmark-chip {
+  display: inline-block;
+  width: max-content;
   background: rgba(10, 16, 28, 0.80);
   color: #e2e8f0;
   border: 1px solid rgba(255, 255, 255, 0.22);
@@ -870,15 +872,17 @@ body.panel-collapsed .swipe-badge-left { left: 14px; }
 .hidden { display: none !important; }
 
 /* Optional genuine WebGL terrain map. Keep Leaflet alive behind it. */
-.relief-map {
+#reliefMap.relief-map {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 2;
   visibility: hidden;
   pointer-events: none;
   background: #0a1220;
 }
-.relief-map.is-active { visibility: visible; pointer-events: auto; }
+#reliefMap.relief-map.is-active { visibility: visible; pointer-events: auto; }
 body.relief-active #swipeControl { display: none !important; }
 body.relief-active #map .leaflet-control-container { visibility: hidden; }
 .map-tools {
