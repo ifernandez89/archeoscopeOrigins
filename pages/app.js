@@ -3,6 +3,7 @@
   const DEFAULT_ZOOM = 13;
 
   const LANDMARKS = [
+    { name: 'Paraná', coords: [-31.7305, -60.5135], cls: 'landmark-city' },
     { name: 'Isla Curupí', coords: [-31.7155, -60.5295], cls: 'landmark-water' },
     { name: 'Costanera Baja / Puerto', coords: [-31.7192, -60.5175], cls: 'landmark-water' },
     { name: 'Parque Urquiza (Barranca)', coords: [-31.7245, -60.5330], cls: 'landmark-high' },
@@ -120,7 +121,29 @@
     document.getElementById('heightValue').textContent = fmtNum(latest.height_m);
     document.getElementById('cotaIgnValue').textContent = `${fmtNum(latest.cota_ign_m)} m IGN`;
     document.getElementById('ceroIgnHint').textContent = `Cero escala: ${fmtNum(h.cero_ign_m, 3)} m IGN`;
-    document.getElementById('hydroTimestamp').textContent = `INA/PNA: ${fmtShortDate(latest.date)}`;
+    // La fecha de generación del sitio no es la fecha de observación del hidrómetro.
+    const observationDate = latest.timestart ? new Date(latest.timestart) : null;
+    const observationValid = observationDate && !Number.isNaN(observationDate.getTime());
+    const observationLabel = observationValid
+      ? new Intl.DateTimeFormat('es-AR', {
+          timeZone: 'America/Argentina/Buenos_Aires',
+          day: '2-digit', month: '2-digit', year: 'numeric',
+          hour: '2-digit', minute: '2-digit', hour12: false,
+        }).format(observationDate)
+      : fmtShortDate(latest.date);
+    document.getElementById('hydroTimestamp').textContent = `Lectura INA/PNA: ${observationLabel} (ARG)`;
+
+    const freshnessNote = document.getElementById('hydroFreshnessNote');
+    const generatedAt = data.generated_at_utc ? new Date(data.generated_at_utc) : new Date();
+    const ageHours = observationValid ? (generatedAt - observationDate) / 3600000 : NaN;
+    const stale = !Number.isFinite(ageHours) || ageHours > 24;
+    freshnessNote.classList.toggle('hidden', !stale);
+    if (stale) {
+      const freshnessText = freshnessNote.querySelector('.freshness-text');
+      freshnessText.textContent = Number.isFinite(ageHours)
+        ? `Dato de hace ${Math.floor(Math.max(0, ageHours))} h al generarse este reporte. No representa necesariamente la altura del río en este instante.`
+        : 'No se pudo confirmar la antigüedad de esta observación.';
+    }
 
     const stageBadge = document.getElementById('stageBadge');
     stageBadge.textContent = STAGE_LABELS[latest.stage] || latest.stage;
