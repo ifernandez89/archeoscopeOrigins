@@ -30,9 +30,10 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-ATLAS_VERSION = "v1"
+ATLAS_VERSION = "v2"
 ATLAS_MIN_DELTA_M = 0.15
 HIGH_GROUND_MARGIN_M = 10.0
+RISING_SURFACE_MAX_WIDTH = 700
 
 # Target stage ladder (meters on Puerto Parana PNA gauge) spanning normal waters through
 # extreme flood (2016-2026). Prefers recent 2023-2026 scenes when available in a bin,
@@ -341,44 +342,190 @@ def backtest_atlas(
     }
 
 
-def render_estimated_png(mask: np.ndarray, mode: str, out_path: Path) -> None:
+def render_estimated_png(
+    mask: np.ndarray,
+    mode: str,
+    out_path: Path,
+    turbidity_u8: np.ndarray | None = None,
+    canopy_mask: np.ndarray | None = None,
+) -> None:
     """
-    Render estimated expansion/recession as a distinct translucent hatched veil with a crisp rim.
-    International cartographic convention: hatching distinguishes estimated vs solid observed water.
+    Render estimated water expansion as realistic literal Paraná water (turbidity-modulated
+    sediment ochre -> deep lagoon teal + darkened under-canopy saturated water), with zero
+    artificial pink hatching, or damp exposed bank for recession.
     """
     h, w = mask.shape
     rgba = np.zeros((h, w, 4), dtype=np.uint8)
-    if not mask.any():
+    canopy_only = (canopy_mask & (~mask)) if canopy_mask is not None else np.zeros((h, w), dtype=bool)
+    active = mask | canopy_only
+
+    if not active.any():
         out_path.parent.mkdir(parents=True, exist_ok=True)
         temp = out_path.with_suffix(".tmp")
         Image.fromarray(rgba).save(temp, format="PNG", optimize=True)
         temp.replace(out_path)
         return
 
-    # 1-2 px inner perimeter rim for unmistakable visual boundary
-    eroded = ndimage.binary_erosion(mask, iterations=2)
-    rim = mask & (~eroded)
-    interior = mask & eroded
-
-    yy, xx = np.indices((h, w))
-    hatch = ((xx + yy) % 8) < 2
-
     if mode == "recession":
-        # Soft violet-slate hatching for estimated drained zones
-        rgba[interior] = (148, 163, 184, 78)
-        rgba[interior & hatch] = (196, 181, 253, 150)
-        rgba[rim] = (167, 139, 250, 215)
+        # Damp exposed mud/sand bank tone
+        eroded = ndimage.binary_erosion(mask, iterations=1)
+        rim = mask & (~eroded)
+        rgba[mask] = (168, 146, 118, 145)
+        rgba[rim] = (196, 174, 142, 195)
     else:
-        # Warm coral-vermilion translucent veil + subtle diagonal hatch + crisp rim
-        # Clearly distinct from brown/ochre Híbrido HD water AND cyan analytical masks
-        rgba[interior] = (244, 63, 94, 96)
-        rgba[interior & hatch] = (255, 138, 101, 178)
-        rgba[rim] = (251, 113, 133, 232)
+        # Realistic literal Paraná water modulated by Sentinel-2 NDTI turbidity:
+        # Low turbidity (filtered floodplain lagoons): deep river-teal (28, 98, 122)
+        # High turbidity (active sediment-laden Paraná overflow): warm river-ochre (150, 118, 78)
+        if turbidity_u8 is not None and turbidity_u8.shape == (h, w):
+            t_norm = turbidity_u8.astype(np.float32) / 255.0
+        else:
+            t_norm = np.full((h, w), 0.62, dtype=np.float32)
+
+        r_col = np.clip(28.0 + t_norm * (150.0 - 28.0), 0, 255).astype(np.uint8)
+        g_col = np.clip(98.0 + t_norm * (118.0 - 98.0), 0, 255).astype(np.uint8)
+        b_col = np.clip(122.0 + t_norm * (78.0 - 122.0), 0, 255).astype(np.uint8)
+
+        # Open rising water
+        if mask.any():
+            eroded = ndimage.binary_erosion(mask, iterations=2)
+            rim = mask & (~eroded)
+            rgba[mask, 0] = r_col[mask]
+            rgba[mask, 1] = g_col[mask]
+            rgba[mask, 2] = b_col[mask]
+            rgba[mask, 3] = 208
+            # Subtle glistening shoreline edge
+            rgba[rim, 0] = np.minimum(255, rgba[rim, 0].astype(np.int16) + 26).astype(np.uint8)
+            rgba[rim, 1] = np.minimum(255, rgba[rim, 1].astype(np.int16) + 24).astype(np.uint8)
+            rgba[rim, 2] = np.minimum(255, rgba[rim, 2].astype(np.int16) + 18).astype(np.uint8)
+            rgba[rim, 3] = 232
+
+        # Under-canopy / saturated island floodplain water (NDMI + connected to river)
+        if canopy_only.any():
+            rgba[canopy_only, 0] = np.clip(34.0 + t_norm[canopy_only] * 48.0, 0, 255).astype(np.uint8)
+            rgba[canopy_only, 1] = np.clip(84.0 + t_norm[canopy_only] * 18.0, 0, 255).astype(np.uint8)
+            rgba[canopy_only, 2] = np.clip(92.0 - t_norm[canopy_only] * 22.0, 0, 255).astype(np.uint8)
+            rgba[canopy_only, 3] = 172
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     temp = out_path.with_suffix(".tmp")
     Image.fromarray(rgba).save(temp, format="PNG", optimize=True)
     temp.replace(out_path)
+
+
+def build_continuous_onset_surface(
+    heights: np.ndarray,
+    min_wet_stage: np.ndarray,
+    canopy_wet_stage: np.ndarray | None,
+    dem_m: np.ndarray | None,
+    dem_river_m: float | None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """
+    Build a continuous per-pixel flood onset surface `onset_m` (float32, NaN outside
+    hydraulically connected lowland) and `canopy_only_flag` (bool) for smooth real-time
+    level-by-level visualization in the browser.
+
+    Within each empirical stage bracket (h_{k-1}, h_k], pixels are smoothly ordered by
+    Copernicus DEM elevation + hydraulic distance to the lower stage so water visually
+    rises step-by-step across islands and shorelines rather than jumping abruptly.
+    """
+    shape = min_wet_stage.shape
+    h_min = float(heights.min())
+    h_max = float(heights.max())
+    has_dem = dem_m is not None and dem_river_m is not None and np.isfinite(dem_m).any()
+    lowland_guard = (
+        ((~np.isfinite(dem_m)) | (dem_m <= float(dem_river_m) + HIGH_GROUND_MARGIN_M))
+        if has_dem
+        else np.ones(shape, dtype=bool)
+    )
+
+    # Combine empirical open-water onset with under-canopy saturated onset (where open water is absent)
+    open_valid = np.isfinite(min_wet_stage) & lowland_guard
+    canopy_valid = (
+        np.isfinite(canopy_wet_stage) & lowland_guard & (~open_valid)
+        if canopy_wet_stage is not None
+        else np.zeros(shape, dtype=bool)
+    )
+    combined_stage = np.where(open_valid, min_wet_stage, np.where(canopy_valid, canopy_wet_stage, np.nan)).astype(np.float32)
+
+    # Enforce hydraulic connectivity rooted in the permanent river channel (lowest stage)
+    # Moist vegetation alone cannot establish a water source.
+    seed = open_valid & (min_wet_stage <= h_min + 1e-4)
+    connected = _connected_to_seed(np.isfinite(combined_stage), seed, bridge_px=3)
+    combined_stage = np.where(connected, combined_stage, np.nan)
+    canopy_valid = canopy_valid & connected
+
+    onset = np.full(shape, np.nan, dtype=np.float32)
+    base_mask = np.isfinite(combined_stage) & (combined_stage <= h_min + 1e-4)
+    onset[base_mask] = h_min
+    prev_wet = base_mask.copy()
+
+    for idx in range(1, len(heights)):
+        h_prev = float(heights[idx - 1])
+        h_curr = float(heights[idx])
+        band = np.isfinite(combined_stage) & (combined_stage > h_prev + 1e-4) & (combined_stage <= h_curr + 1e-4)
+        band_idx = np.flatnonzero(band)
+        if band_idx.size == 0:
+            continue
+        dist = ndimage.distance_transform_edt(~prev_wet).astype(np.float32)
+        dist_vals = dist.ravel()[band_idx]
+        dist_norm = dist_vals / max(float(np.percentile(dist_vals, 95)), 1.0)
+        if has_dem:
+            dem_vals = np.nan_to_num(dem_m.ravel()[band_idx], nan=float(dem_river_m) + 3.0)
+            d_lo = float(np.percentile(dem_vals, 5))
+            d_hi = float(np.percentile(dem_vals, 95))
+            dem_norm = np.clip((dem_vals - d_lo) / max(d_hi - d_lo, 0.5), 0.0, 1.5)
+            score = 0.65 * dem_norm + 0.35 * dist_norm
+        else:
+            score = dist_norm
+        # Rank-normalize score in [0, 1] for smooth monotonic flooding across the bracket
+        order = np.argsort(score, kind="mergesort")
+        ranks = np.empty(band_idx.size, dtype=np.float32)
+        ranks[order] = np.linspace(0.02, 1.0, band_idx.size, dtype=np.float32)
+        onset.ravel()[band_idx] = h_prev + ranks * (h_curr - h_prev)
+        prev_wet |= band
+
+    return onset, canopy_valid
+
+
+def render_onset_surface_png(
+    onset_m: np.ndarray,
+    turbidity_u8: np.ndarray,
+    canopy_flag: np.ndarray,
+    h_min: float,
+    h_max: float,
+    out_path: Path,
+    max_width: int = RISING_SURFACE_MAX_WIDTH,
+) -> tuple[int, int]:
+    """
+    Encode continuous flood onset surface + turbidity + canopy saturation into a compact
+    lossless RGBA PNG for real-time browser rendering:
+      R = 1..255 linear height onset in [h_min, h_max] (0 = never floods)
+      G = 0..255 Sentinel-2 NDTI turbidity (0 = clear lagoon, 255 = turbid river sediment)
+      B = 0 (open water) or 200 (under-canopy / saturated floodplain)
+      A = 255 (valid floodable domain) or 0 (high ground / excluded)
+    """
+    h, w = onset_m.shape
+    span = max(float(h_max - h_min), 0.1)
+    valid = np.isfinite(onset_m)
+    r_ch = np.zeros((h, w), dtype=np.uint8)
+    if valid.any():
+        norm = np.clip((onset_m[valid] - h_min) / span, 0.0, 1.0)
+        r_ch[valid] = np.clip(np.round(1.0 + norm * 254.0), 1, 255).astype(np.uint8)
+    g_ch = turbidity_u8.astype(np.uint8)
+    b_ch = np.where(canopy_flag & valid, 200, 0).astype(np.uint8)
+    a_ch = np.where(valid, 255, 0).astype(np.uint8)
+
+    rgba = np.stack([r_ch, g_ch, b_ch, a_ch], axis=-1)
+    img = Image.fromarray(rgba, mode="RGBA")
+    if w > max_width:
+        new_h = int(round(h * max_width / w))
+        # Nearest-neighbor preserves exact encoded height/flag channels without alpha bleed
+        img = img.resize((max_width, new_h), Image.Resampling.NEAREST)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    temp = out_path.with_suffix(".tmp")
+    img.save(temp, format="PNG", optimize=True)
+    temp.replace(out_path)
+    return img.size
 
 
 def _fetch_long_ina_history(
@@ -419,16 +566,18 @@ def _compute_pc_s2_water(
     clean_binary_mask: Callable[..., np.ndarray],
     resampling_bilinear: Any,
     resampling_nearest: Any,
-) -> tuple[np.ndarray, np.ndarray, float]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, float]:
     assets = item["assets"]
     scl = read_cog_to_grid(_signed_url(assets["SCL"]["href"], sas_token), resampling_nearest)
     cloud_or_nodata = np.isin(scl, [0, 1, 3, 8, 9, 10])
     aoi_cloud_pct = float(cloud_or_nodata.mean() * 100.0)
     if aoi_cloud_pct > 10.0:
         empty = np.zeros_like(cloud_or_nodata, dtype=bool)
-        return empty, empty, round(aoi_cloud_pct, 1)
+        nan_f = np.full(cloud_or_nodata.shape, np.nan, dtype=np.float32)
+        return empty, empty, empty, nan_f, round(aoi_cloud_pct, 1)
 
     raw_g = read_cog_to_grid(_signed_url(assets["B03"]["href"], sas_token), resampling_bilinear)
+    raw_r = read_cog_to_grid(_signed_url(assets["B04"]["href"], sas_token), resampling_bilinear)
     raw_nir = read_cog_to_grid(_signed_url(assets["B08"]["href"], sas_token), resampling_bilinear)
     raw_swir = read_cog_to_grid(_signed_url(assets["B11"]["href"], sas_token), resampling_bilinear)
 
@@ -438,19 +587,32 @@ def _compute_pc_s2_water(
         return np.clip(raw.astype(np.float32) * sc + off, 0.0, 1.5), valid
 
     green, vg = scale(raw_g, "B03")
+    red, vr = scale(raw_r, "B04")
     nir, vn = scale(raw_nir, "B08")
     swir, vs = scale(raw_swir, "B11")
-    valid = vg & vn & vs & (~cloud_or_nodata)
+    valid = vg & vr & vn & vs & (~cloud_or_nodata)
 
     mndwi = (green - swir) / (green + swir + 1e-5)
     ndwi = (green - nir) / (green + nir + 1e-5)
+    ndmi = (nir - swir) / (nir + swir + 1e-5)
+    # Normalized Difference Turbidity Index (NDTI): separates ochre Paraná sediment water from clear lagoons
+    ndti = (red - green) / (red + green + 1e-5)
+
     water_raw = valid & (
         ((mndwi > 0.04) & (swir < 0.16))
         | ((ndwi > 0.02) & (mndwi > -0.06) & (swir < 0.13))
         | ((scl == 6) & (mndwi > -0.10) & (swir < 0.15))
     )
     water = clean_binary_mask(water_raw, min_pixels=6, close_holes_max=4)
-    return water, valid, round(aoi_cloud_pct, 1)
+
+    # Under-canopy / saturated island floodplain front: high NDMI moisture + low SWIR connected to open water
+    sat_cand = valid & (~water) & (ndmi > 0.14) & (swir < 0.19) & (mndwi > -0.32)
+    canopy_wet = _connected_to_seed(sat_cand, water, bridge_px=3)
+    canopy_wet = _remove_small_components(canopy_wet, min_pixels=8)
+
+    # Record NDTI only on observed water pixels (NaN elsewhere)
+    turb = np.where(water, np.clip((ndti + 0.10) / 0.28, 0.0, 1.0), np.nan).astype(np.float32)
+    return water, canopy_wet, valid, turb, round(aoi_cloud_pct, 1)
 
 
 def ensure_empirical_atlas(
@@ -479,6 +641,8 @@ def ensure_empirical_atlas(
             arrays = {
                 "heights": loaded["heights"],
                 "min_wet_stage": loaded["min_wet_stage"],
+                "canopy_wet_stage": loaded["canopy_wet_stage"] if "canopy_wet_stage" in loaded else None,
+                "turbidity_u8": loaded["turbidity_u8"] if "turbidity_u8" in loaded else None,
                 "wet_count": loaded["wet_count"],
                 "dem_m": loaded["dem_m"],
                 "dem_river_m": float(loaded["dem_river_m"]),
@@ -585,7 +749,7 @@ def ensure_empirical_atlas(
         )
         for pick in in_bin[:3]:
             try:
-                w_mask, v_mask, aoi_cloud = _compute_pc_s2_water(
+                w_mask, c_mask, v_mask, turb_grid, aoi_cloud = _compute_pc_s2_water(
                     pick["item"],
                     sas_s2,
                     read_cog_to_grid,
@@ -603,7 +767,9 @@ def ensure_empirical_atlas(
                             "height_m": pick["height_m"],
                             "aoi_cloud_pct": aoi_cloud,
                             "water": w_mask,
+                            "canopy_wet": c_mask,
                             "valid": v_mask,
+                            "turbidity": turb_grid,
                         }
                     )
                     print(
@@ -620,6 +786,23 @@ def ensure_empirical_atlas(
 
     stage_tuples = [(s["height_m"], s["water"], s["valid"]) for s in selected_bins]
     heights, min_wet_stage, wet_count = build_empirical_onset_grid(stage_tuples)
+
+    # Empirical onset for under-canopy saturated / flooded vegetation (NDMI + hydraulically connected)
+    canopy_tuples = [(s["height_m"], s["water"] | s["canopy_wet"], s["valid"]) for s in selected_bins]
+    _, canopy_wet_stage, _ = build_empirical_onset_grid(canopy_tuples)
+
+    # Aggregate Sentinel-2 NDTI turbidity across wet stages and propagate smoothly to floodable margins
+    turb_stack = np.stack([s["turbidity"] for s in selected_bins], axis=0)
+    with np.errstate(all="ignore"):
+        turb_med = np.nanmedian(turb_stack, axis=0)
+    has_turb = np.isfinite(turb_med)
+    if has_turb.any():
+        _, nearest_idx = ndimage.distance_transform_edt(~has_turb, return_indices=True)
+        turb_filled = turb_med[nearest_idx[0], nearest_idx[1]]
+        turb_smooth = ndimage.gaussian_filter(turb_filled.astype(np.float32), sigma=1.5)
+        turbidity_u8 = np.clip(np.round(turb_smooth * 255.0), 0, 255).astype(np.uint8)
+    else:
+        turbidity_u8 = np.full(min_wet_stage.shape, 155, dtype=np.uint8)
 
     # Estimate median river elevation on DEM using the lowest-stage permanent channel
     lowest_stage = min(selected_bins, key=lambda s: s["height_m"])
@@ -638,6 +821,8 @@ def ensure_empirical_atlas(
         tmp_npz,
         heights=heights,
         min_wet_stage=min_wet_stage,
+        canopy_wet_stage=canopy_wet_stage,
+        turbidity_u8=turbidity_u8,
         wet_count=wet_count,
         dem_m=dem_m,
         dem_river_m=np.float32(dem_river_m),
@@ -676,6 +861,8 @@ def ensure_empirical_atlas(
     arrays = {
         "heights": heights,
         "min_wet_stage": min_wet_stage,
+        "canopy_wet_stage": canopy_wet_stage,
+        "turbidity_u8": turbidity_u8,
         "wet_count": wet_count,
         "dem_m": dem_m,
         "dem_river_m": dem_river_m,
@@ -713,6 +900,46 @@ def compute_hydro_dynamic_for_archive(
 
     dem_m = atlas_arrays["dem_m"]
     has_dem = dem_m is not None and np.isfinite(dem_m).any()
+    turbidity_u8 = atlas_arrays.get("turbidity_u8")
+    canopy_wet_stage = atlas_arrays.get("canopy_wet_stage")
+    heights = atlas_arrays["heights"]
+    h_min = float(heights.min())
+    h_max = float(heights.max())
+
+    # Build and export continuous rising-water surface PNG (for real-time measurement-by-measurement animation)
+    onset_m, canopy_only_flag = build_continuous_onset_surface(
+        heights=heights,
+        min_wet_stage=atlas_arrays["min_wet_stage"],
+        canopy_wet_stage=canopy_wet_stage,
+        dem_m=dem_m if has_dem else None,
+        dem_river_m=atlas_arrays["dem_river_m"] if has_dem else None,
+    )
+    turb_for_surface = (
+        turbidity_u8
+        if turbidity_u8 is not None and turbidity_u8.shape == onset_m.shape
+        else np.full(onset_m.shape, 155, dtype=np.uint8)
+    )
+    surface_png = hd_dir / "onset_surface.png"
+    surf_w, surf_h = render_onset_surface_png(
+        onset_m=onset_m,
+        turbidity_u8=turb_for_surface,
+        canopy_flag=canopy_only_flag,
+        h_min=h_min,
+        h_max=h_max,
+        out_path=surface_png,
+    )
+    rising_surface = {
+        "url": "data/" + surface_png.relative_to(out_dir).as_posix(),
+        "min_m": round(h_min, 2),
+        "max_m": round(h_max, 2),
+        "width": int(surf_w),
+        "height": int(surf_h),
+        "latest_height_m": round(h_target, 2),
+        "latest_date": target_date,
+        "includes_canopy_saturation": bool(canopy_wet_stage is not None),
+        "includes_turbidity_ndti": bool(turbidity_u8 is not None),
+    }
+
     by_sensor: dict[str, Any] = {}
 
     for sensor, scene in latest_sats.items():
@@ -736,15 +963,35 @@ def compute_hydro_dynamic_for_archive(
             valid_mask=valid_mask,
             h_sat=float(h_sat),
             h_target=h_target,
-            heights=atlas_arrays["heights"],
+            heights=heights,
             min_wet_stage=atlas_arrays["min_wet_stage"],
             dem_m=dem_m if has_dem else None,
             dem_river_m=atlas_arrays["dem_river_m"] if has_dem else None,
             px_area_km2=px_area_km2,
         )
 
+        # Merge under-canopy / saturated floodplain advance at h_target into the literal water layer
+        canopy_est = None
+        if est_meta["mode"] == "expansion" and canopy_wet_stage is not None:
+            h_eff = min(h_target, h_max)
+            lowland_guard = (
+                ((~np.isfinite(dem_m)) | (dem_m <= float(atlas_arrays["dem_river_m"]) + HIGH_GROUND_MARGIN_M))
+                if has_dem
+                else np.ones_like(current_water, dtype=bool)
+            )
+            c_raw = (~current_water) & (~est_mask) & valid_mask & lowland_guard & np.isfinite(canopy_wet_stage) & (canopy_wet_stage <= h_eff + 1e-4)
+            canopy_est = _connected_to_seed(c_raw, current_water | est_mask, bridge_px=2)
+            canopy_est = _remove_small_components(canopy_est, min_pixels=8)
+            est_meta["canopy_saturated_area_km2"] = round(float(canopy_est.sum()) * px_area_km2, 2)
+
         out_png = hd_dir / f"estimated_{sensor}.png"
-        render_estimated_png(est_mask, est_meta["mode"], out_png)
+        render_estimated_png(
+            est_mask,
+            est_meta["mode"],
+            out_png,
+            turbidity_u8=turbidity_u8,
+            canopy_mask=canopy_est,
+        )
 
         bracket_hi = est_meta.get("bracket_high_m") or 0.0
         uses_2016 = any(
@@ -752,6 +999,9 @@ def compute_hydro_dynamic_for_archive(
             for s in atlas_meta.get("stages", [])
         )
 
+        has_est_visual = est_meta["mode"] != "aligned" and (
+            est_meta["estimated_area_km2"] > 0 or (est_meta.get("canopy_saturated_area_km2") or 0) > 0
+        )
         entry = {
             **est_meta,
             "sensor": sensor,
@@ -760,23 +1010,23 @@ def compute_hydro_dynamic_for_archive(
             "reference_scene_datetime": scene["current"].get("datetime"),
             "target_date": target_date,
             "uses_historical_2016": uses_2016,
-            "estimated_png": "data/" + out_png.relative_to(out_dir).as_posix()
-            if est_meta["mode"] != "aligned" and est_meta["estimated_area_km2"] > 0
-            else None,
+            "estimated_png": "data/" + out_png.relative_to(out_dir).as_posix() if has_est_visual else None,
         }
         by_sensor[sensor] = entry
         print(
             f"[HYDRO-DYNAMIC] {sensor}: {h_sat:.2f}m -> {h_target:.2f}m (delta={est_meta['delta_m']:+.2f}m) "
             f"| mode={est_meta['mode']} | est_area={est_meta['estimated_area_km2']:.2f} km2"
+            f" | canopy_sat={est_meta.get('canopy_saturated_area_km2', 0.0):.2f} km2"
         )
 
-    if not by_sensor:
+    if not by_sensor and not rising_surface:
         return None
 
     return {
         "version": ATLAS_VERSION,
         "status": "ready",
-        "method": "Atlas empírico multi-pasada Sentinel-2 (2016–2026) + ordenamiento Copernicus DEM GLO-30 + conectividad hidráulica",
+        "method": "Atlas empírico Sentinel-2 (2016–2026) + turbidez NDTI + agua bajo monte NDMI + Copernicus DEM GLO-30 + conectividad hidráulica",
         "atlas": atlas_meta,
+        "rising_surface": rising_surface,
         "by_sensor": by_sensor,
     }

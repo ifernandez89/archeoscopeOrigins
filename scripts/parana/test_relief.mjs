@@ -231,6 +231,21 @@ test('3D view activates natural water motion by default in Stack 1 and detaches 
   assert.equal(map.sources.get('water-motion'), srcRef);
   assert.equal(map.layers.get('water-motion').paint['raster-opacity'], WATER_MOTION_NATURAL.opacity * 0.5);
 
+  const rising = { ...hybridPayload, risingActive: true, risingCanvas: fakeCanvas, showReceded: true };
+  view.sync(rising);
+  assert(!map.sources.has('water-motion'));
+  assert.deepEqual(observationLayers(rising).map(layer => layer.id), ['capture']);
+  const surface = map.sources.get('rising-water-canvas');
+  assert.equal(surface.canvas, fakeCanvas);
+  assert.deepEqual(surface.coordinates, imageCorners(bounds));
+  const rev = map.layers.get('rising-water-rev').terrainTileRevision;
+  view.sync(rising);
+  assert.equal(map.sources.get('rising-water-canvas'), surface);
+  assert.equal(map.layers.get('rising-water-rev').terrainTileRevision, rev + 1);
+  view.sync(hybridPayload);
+  assert(!map.sources.has('rising-water-canvas'));
+  assert(map.sources.has('water-motion'));
+
   // Turning off both water masks detaches water-motion layers cleanly.
   view.sync({ ...hybridPayload, showPermanent: false, showFlood: false });
   assert(!map.sources.has('water-motion'));

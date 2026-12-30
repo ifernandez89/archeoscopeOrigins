@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Monitor Paraná — Creciente interactiva en 2D y relieve 3D (2026-12-30)
+
+- El atlas v2 muestra una sola superficie estimada al último nivel INA. Permite reproducir mediciones, explorar otras alturas y volver a la última lectura.
+- El color representa turbidez relativa según el NDTI histórico de Sentinel-2. El tono oscuro indica humedad probable según NDMI. La humedad aislada no inicia una inundación en el modelo.
+- Se corrigieron la actualización automática del nivel, el cursor del gráfico, la pausa al consultar escenas históricas y la superposición de movimiento de pasadas anteriores en 3D.
+- La cobertura se interpola entre niveles del atlas con apoyo del DEM Copernicus. El relieve muestra la extensión estimada sobre el terreno. El mapa no confirma inundaciones bajo vegetación ni mide profundidad.
+
 ### Monitor Paraná — Fase 2: HYDRO-DYNAMIC, expansión estimada a altura diaria INA (2026-12-30)
 
 - Agregado motor `scripts/parana/hydro_atlas.py` integrado en `update_parana_water.py`: construye y cachea en `pages/data/atlas/` un **atlas empírico multi-pasada** con escenas reales Sentinel-2 L2A (2016–2026, 2,70 m a 6,13 m vía Planetary Computer sin credenciales), combinado con **Copernicus DEM GLO-30** (exclusión de barrancas y ordenamiento fino dentro del escalón), **conectividad hidráulica** enraizada en el cauce observado y **autovalidación *leave-one-stage-out*** (IoU/F1).

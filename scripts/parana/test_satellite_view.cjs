@@ -36,6 +36,7 @@ async function harness(data) {
       addEventListener(n, cb) { handlers[n] = cb; },
       click() { if (!this.disabled) handlers.click?.({ target: this }); },
       change(value) { this.value = value; handlers.change?.({ target: this }); },
+      input(value) { this.value = value; handlers.input?.({ target: this }); },
       querySelector: () => element(), setAttribute() {}, replaceChildren() { this.children = []; },
       appendChild(child) { this.children.push(child); }, getBoundingClientRect: () => rectangle,
     };
@@ -55,19 +56,55 @@ async function harness(data) {
     once() {}, getElement: () => element(), setOpacity() {} });
   let current = data;
   const intervals = new Map();
-  vm.runInNewContext(app, {
+  const frames = [];
+  vm.runInNewContext(app.replace("import('./rising_water.mjs')", 'waterModule'), {
+    waterModule: { createRisingWaterController: ({ onReady }) => ({
+      isReady: () => true, loadSurface: onReady,
+      renderAtHeight: (h, options) => frames.push([h, options.style]),
+    }) },
     L: { map: () => map, control: { zoom: layer }, tileLayer: layer, layerGroup: layer,
       divIcon: () => ({}), marker: layer, rectangle: layer, imageOverlay: layer },
-    document: { body, getElementById: get, createElement: element,
+    document: { body, getElementById: get, createElement: element, createElementNS: element,
       querySelectorAll: selector => selector === '.mode-chip' ? Object.values(modes) : [] },
     window: { addEventListener() {} }, requestAnimationFrame: cb => cb(),
-    setInterval: (cb, ms) => intervals.set(ms, cb),
+    setInterval: (cb, ms) => { intervals.set(ms, cb); return ms; },
+    clearInterval: ms => intervals.delete(ms),
     fetch: async () => ({ ok: true, json: async () => current }),
     console,
   });
   await new Promise(resolve => setImmediate(resolve));
-  return { get, body, modes, layers, refresh: async next => { current = next; await intervals.get(600000)(); } };
+  return { get, body, modes, layers, frames, intervals, refresh: async next => { current = next; await intervals.get(600000)(); } };
 }
+
+test('rising water follows fresh INA reports, preserves manual levels and stops on older scenes', async () => {
+  const data = report([], [scene('new', 'sentinel2'), scene('old', 'sentinel2')]);
+  data.hydro_dynamic = { rising_surface: { url: 'onset.png', min_m: 2.7, max_m: 5.96 } };
+  data.hydrometry.thresholds = { aguas_bajas_m: 1.61, alerta_m: 4.7, evacuacion_m: 5 };
+  data.hydrometry.history_90d = [{ date: '2026-12-28', valor: 5.6 }, { date: '2026-12-29', valor: 5.71 }];
+  const { get, frames, intervals, refresh } = await harness(data);
+  assert.deepEqual(frames.at(-1), [5.71, 'natural']);
+  const next = structuredClone(data);
+  next.generated_at_utc = '2026-12-30T00:00:00Z';
+  Object.assign(next.hydrometry.latest, { height_m: 5.81, date: '2026-12-30' });
+  next.hydrometry.history_90d.push({ date: '2026-12-30', valor: 5.81 });
+  await refresh(next);
+  assert.equal(frames.at(-1)[0], 5.81);
+  get('risingSlider').input('5.82');
+  assert.match(get('risingDateLabel').textContent, /Proyección/);
+  await refresh({ ...next, generated_at_utc: '2026-12-30T03:00:00Z' });
+  get('btnRisingTurbidity').click();
+  assert.deepEqual(frames.at(-1), [5.82, 'turbidity']);
+  get('btnRisingPlay').click();
+  assert.equal(frames.at(-1)[0], 5.6);
+  intervals.get(160)();
+  assert.equal(frames.at(-1)[0], 5.71);
+  get('sceneSelect').change('1');
+  assert(!intervals.has(160));
+  assert(get('risingBar').classes.has('hidden'));
+  get('sceneSelect').change('0');
+  get('btnRisingToday').click();
+  assert.equal(frames.at(-1)[0], 5.81);
+});
 
 test('RGB starts by default even when radar is recommended; sensor modes are restored', async () => {
   const ui = await harness(report([scene('r1', 'sentinel1')], [scene('o1', 'sentinel2')]));

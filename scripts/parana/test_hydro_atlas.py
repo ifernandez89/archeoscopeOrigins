@@ -8,9 +8,11 @@ from PIL import Image
 from hydro_atlas import (
     _pc_s2_offset,
     backtest_atlas,
+    build_continuous_onset_surface,
     build_empirical_onset_grid,
     estimate_water_change,
     render_estimated_png,
+    render_onset_surface_png,
 )
 
 
@@ -126,6 +128,55 @@ class HydroAtlasTests(unittest.TestCase):
             self.assertEqual(arr.shape, (32, 32, 4))
             self.assertGreater(int(arr[15, 15, 3]), 0)
             self.assertEqual(int(arr[0, 0, 3]), 0)
+            # Literal Paraná water tone (ochre-brown/teal, NOT pink coral R=244 G=63 B=94)
+            self.assertLess(int(arr[15, 15, 0]), 190)
+
+    def test_isolated_moisture_cannot_seed_flooding(self):
+        stages = np.array([2.7, 5.0])
+        water = np.full((12, 12), np.nan)
+        water[:, 0] = 2.7
+        moisture = np.full_like(water, np.nan)
+        moisture[:, 1] = moisture[:, 10] = 2.7
+        onset, canopy = build_continuous_onset_surface(stages, water, moisture, None, None)
+        self.assertTrue(canopy[:, 1].all())
+        self.assertFalse(canopy[:, 10].any())
+        self.assertTrue(np.isnan(onset[:, 10]).all())
+
+    def test_continuous_onset_surface_turbidity_and_canopy_encoding(self):
+        stages, dem, dem_river = _synthetic_stage_ladder()
+        heights, min_wet, _ = build_empirical_onset_grid(stages)
+        # Add under-canopy saturated strip just inland of floodplain (cols 26..27) at 6.00m
+        canopy = min_wet.copy()
+        canopy[:, 26:28] = 6.00
+        onset, canopy_only = build_continuous_onset_surface(heights, min_wet, canopy, dem, dem_river)
+
+        # Permanent river channel starts at h_min (2.70m)
+        self.assertAlmostEqual(float(onset[10, 4]), 2.70, places=2)
+        # Onset increases monotonically inland across the floodplain
+        self.assertLess(float(onset[10, 12]), float(onset[10, 20]))
+        self.assertLess(float(onset[10, 20]), float(onset[10, 25]))
+        # High bluff (cols >= 28) never floods
+        self.assertTrue(np.isnan(onset[:, 28:]).all())
+        # Under-canopy strip flagged cleanly
+        self.assertTrue(canopy_only[10, 26])
+        self.assertFalse(canopy_only[10, 4])
+
+        turb = np.full(onset.shape, 200, dtype=np.uint8)
+        with tempfile.TemporaryDirectory() as tmp:
+            surf_path = Path(tmp) / "onset_surface.png"
+            w, h = render_onset_surface_png(onset, turb, canopy_only, 2.70, 6.00, surf_path, max_width=40)
+            self.assertEqual((w, h), (40, 40))
+            with Image.open(surf_path) as img:
+                arr = np.array(img)
+            # Channel is encoded R=1, G=200, B=0, A=255
+            self.assertEqual(int(arr[10, 4, 0]), 1)
+            self.assertEqual(int(arr[10, 4, 1]), 200)
+            self.assertEqual(int(arr[10, 4, 2]), 0)
+            self.assertEqual(int(arr[10, 4, 3]), 255)
+            # Canopy strip has B=200
+            self.assertEqual(int(arr[10, 26, 2]), 200)
+            # Bluff has A=0
+            self.assertEqual(int(arr[10, 35, 3]), 0)
 
 
 if __name__ == "__main__":

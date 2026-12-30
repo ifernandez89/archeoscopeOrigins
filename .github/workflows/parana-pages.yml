@@ -58,7 +58,7 @@ jobs:
       - name: Verificar normalización, archivo y vista satelital
         run: |
           python -m unittest discover -s scripts/parana -p "test_*.py"
-          node --test scripts/parana/test_satellite_view.cjs scripts/parana/test_relief.mjs
+          node --test scripts/parana/test_satellite_view.cjs scripts/parana/test_relief.mjs scripts/parana/test_rising_water.mjs
 
       - name: Actualizar hidrometría INA y recortes satelitales Sentinel-1/2 (COG)
         run: |

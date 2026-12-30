@@ -73,6 +73,11 @@ export function observationLayers(payload) {
       coordinates: imageCorners(bounds), opacity: alpha });
   };
   const add = (id, key, alpha) => addUrl(id, files[key], alpha);
+  if (payload.risingActive) {
+    if (payload.hybrid) add('capture', 'current_rgb_png', payload.textureOpacity ?? 0.18);
+    else if (mode === 'sar') add('capture', 'sar_vv_png', 0.94);
+    return result;
+  }
   const estPng = payload.showEstimated ? payload.hydroDynamic?.estimated_png : null;
 
   if (payload.hybrid) {
@@ -146,11 +151,17 @@ export async function createReliefView({
   let motionRevLayer = null;
   let motionAttached = false;
   let motionCoordsKey = '';
+  let risingAttached = false;
+  let risingCoordsKey = '';
+  let risingRevLayer = null;
 
   const MOTION_SPLIT_ID = 'water-motion-split';
   const MOTION_SOURCE_ID = 'water-motion';
   const MOTION_LAYER_ID = 'water-motion';
   const MOTION_REV_ID = 'water-motion-rev';
+  const RISING_SOURCE_ID = 'rising-water-canvas';
+  const RISING_LAYER_ID = 'rising-water-canvas';
+  const RISING_REV_ID = 'rising-water-rev';
 
   try {
     // Leaflet uses 256 px zoom convention; MapLibre uses 512 px.
@@ -208,7 +219,7 @@ export async function createReliefView({
   }
 
   function syncWaterMotion() {
-    const maskUrls = lastPayload ? waterMotionMaskUrls(lastPayload) : [];
+    const maskUrls = lastPayload && !lastPayload.risingActive ? waterMotionMaskUrls(lastPayload) : [];
     const bounds = lastPayload?.bounds;
 
     if (!bounds || !maskUrls.length) {
@@ -257,12 +268,67 @@ export async function createReliefView({
     ctrl.setMaskUrls(maskUrls);
   }
 
+  function detachRisingCanvas() {
+    for (const id of [RISING_REV_ID, RISING_LAYER_ID]) {
+      if (map.getLayer(id)) map.removeLayer(id);
+    }
+    if (map.getSource(RISING_SOURCE_ID)) map.removeSource(RISING_SOURCE_ID);
+    risingAttached = false;
+    risingCoordsKey = '';
+    risingRevLayer = null;
+  }
+
+  function syncRisingCanvas() {
+    const canvas = lastPayload?.risingActive ? lastPayload?.risingCanvas : null;
+    const bounds = lastPayload?.bounds;
+    if (!canvas || !bounds) {
+      if (risingAttached) detachRisingCanvas();
+      return;
+    }
+    const coordinates = imageCorners(bounds);
+    const coordsKey = JSON.stringify(coordinates);
+    const effectiveOpacity = Math.max(0, Math.min(1, (lastPayload.opacity ?? 0.82) * 0.95));
+
+    if (!risingAttached || risingCoordsKey !== coordsKey) {
+      if (risingAttached) detachRisingCanvas();
+      map.addSource(RISING_SOURCE_ID, {
+        type: 'canvas',
+        canvas,
+        coordinates,
+        animate: true,
+      });
+      map.addLayer({
+        id: RISING_LAYER_ID,
+        type: 'raster',
+        source: RISING_SOURCE_ID,
+        paint: { 'raster-opacity': effectiveOpacity, 'raster-fade-duration': 0 },
+      });
+      risingRevLayer = {
+        id: RISING_REV_ID,
+        type: 'custom',
+        terrainTileRevision: 0,
+        render() {},
+        renderToTerrainTile() {},
+      };
+      map.addLayer(risingRevLayer);
+      risingAttached = true;
+      risingCoordsKey = coordsKey;
+    } else if (map.getLayer(RISING_LAYER_ID)) {
+      map.setPaintProperty(RISING_LAYER_ID, 'raster-opacity', effectiveOpacity);
+    }
+    if (risingRevLayer) {
+      risingRevLayer.terrainTileRevision = ((risingRevLayer.terrainTileRevision || 0) + 1) | 0;
+    }
+    map.triggerRepaint?.();
+  }
+
   function sync(payload) {
     lastPayload = payload;
     const next = observationLayers(payload);
     const signature = JSON.stringify(next.map(({ id, url, coordinates }) => [id, url, coordinates]));
     if (signature !== layerSignature) {
       if (motionAttached) detachWaterMotion();
+      if (risingAttached) detachRisingCanvas();
       for (const id of layerIds) {
         if (map.getLayer(id)) map.removeLayer(id);
         if (map.getSource(id)) map.removeSource(id);
@@ -285,6 +351,7 @@ export async function createReliefView({
       next.forEach(layer => map.setPaintProperty('observation-' + layer.id, 'raster-opacity', layer.opacity));
     }
 
+    syncRisingCanvas();
     syncWaterMotion();
 
     const landmarks = payload.showLandmarks ? payload.landmarks : [];
@@ -318,6 +385,7 @@ export async function createReliefView({
     camera() { const center = map.getCenter(); return { lat: center.lat, lng: center.lng, zoom: map.getZoom() + 1 }; },
     resize() { map.resize(); },
     close() {
+      if (risingAttached) detachRisingCanvas();
       if (motionAttached) detachWaterMotion();
       motionCtrl?.destroy();
       motionCtrl = null;

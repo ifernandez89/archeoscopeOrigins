@@ -41,6 +41,31 @@
     <div class="swipe-badge swipe-badge-right" id="swipeRightLabel">Última pasada</div>
   </div>
 
+  <!-- Interactive Rising Water timeline bar (literal Paraná water advancing measurement by measurement) -->
+  <div id="risingBar" class="rising-bar hidden" role="region" aria-label="Avance del agua medición a medición">
+    <button id="btnRisingPlay" class="rising-play-btn" type="button" title="Reproducir avance de la creciente día por día">
+      <span id="risingPlayIcon" aria-hidden="true">▶</span>
+      <span id="risingPlayText">Creciente</span>
+    </button>
+    <div class="rising-slider-wrap">
+      <div class="rising-meta">
+        <span id="risingDateLabel" class="rising-date">Hoy INA</span>
+        <strong id="risingHeightLabel" class="rising-height">--,-- m</strong>
+        <span id="risingStagePill" class="rising-stage-pill">—</span>
+      </div>
+      <input id="risingSlider" class="rising-slider" type="range" min="2.70" max="6.13" step="0.01" value="5.71" aria-label="Nivel del río proyectado en metros" />
+      <div class="rising-ticks">
+        <span id="risingMinTick">2,7 m</span>
+        <span>Cobertura estimada</span>
+        <span id="risingMaxTick">6,1 m</span>
+      </div>
+    </div>
+    <div class="rising-actions">
+      <button id="btnRisingToday" class="rising-chip active" type="button" title="Volver al nivel actual de hoy">Hoy</button>
+      <button id="btnRisingTurbidity" class="rising-chip" type="button" aria-pressed="false" title="Turbidez relativa según NDTI histórico de Sentinel-2, interpolado en los márgenes">Turbidez</button>
+    </div>
+  </div>
+
   <!-- Persistent panel control, accessible even while the HUD is collapsed. -->
   <button id="panelToggleBtn" class="panel-toggle-btn" type="button" aria-expanded="true" aria-controls="hudPanel" title="Ocultar panel lateral">
     <span class="toggle-chevron" aria-hidden="true">‹</span>
@@ -271,7 +296,7 @@
           y <strong>Sentinel-2 L2A</strong> (índice MNDWI/NDWI + máscara de nubes SCL, 10–20 m), comparadas contra una escena real de aguas normales (~2,5–2,8 m).
         </p>
         <ul>
-          <li><strong>Expansión estimada (Fase 2 — HYDRO-DYNAMIC):</strong> cuando la altura diaria INA difiere en ≥ 15 cm respecto de la última pasada satelital, se estima el avance o retroceso mediante un <em>atlas empírico multi-pasada</em> (escenas reales Sentinel-2 de 2016–2026 entre 2,7 m y 6,13 m), conectividad hidráulica al cauce observado y ordenamiento fino por <a href="https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30" target="_blank" rel="noopener noreferrer">Copernicus DEM GLO-30</a> (con exclusión de barrancas). Se dibuja aparte en trama coral y nunca se mezcla con los km² observados. Las cotas altas (&gt; 5,44 m) incluyen pasadas de 2016, por lo que bancos de arena o defensas modificadas desde entonces pueden diferir.</li>
+          <li><strong>Proyección de agua en avance (Fase 2 — HYDRO-DYNAMIC):</strong> combina un <em>atlas empírico multi-pasada</em> (escenas reales Sentinel-2 de 2016–2026 entre 2,7 m y 6,13 m), <strong>agua bajo vegetación / suelo saturado</strong> (NDMI conectado al cauce), <strong>turbidez real del Paraná</strong> (índice NDTI Rojo/Verde para distinguir agua turbia del cauce principal de lagunas interiores), conectividad hidráulica y ordenamiento fino por <a href="https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30" target="_blank" rel="noopener noreferrer">Copernicus DEM GLO-30</a> (con exclusión de barrancas). Permite visualizar el agua literal subiendo medición a medición y siempre se mantiene separada de los km² observados. Las cotas altas (&gt; 5,44 m) incluyen pasadas de 2016, por lo que bancos de arena o defensas modificadas desde entonces pueden diferir.</li>
           <li><strong>Desfase temporal:</strong> el archivo diario INA puede demorar respecto de las lecturas de Prefectura; Sentinel-2 pasa cada ~5 días (si no hay nubes) y Sentinel-1 cada ~6–12 días. El mapa no interpola inundación entre pasadas. La altura asociada a cada escena es la observación diaria del mismo día local, no una medición simultánea.</li>
           <li><strong>Relieve 3D:</strong> elevaciones de referencia de <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles / AWS Open Data</a>, con exageración visual ajustable. No contiene edificios 3D, no recalcula la inundación y no permite inferir cotas de agua ni anegamientos actuales.</li>
           <li><strong>Monte denso / islas arboladas:</strong> bajo copas cerradas (interior de Isla Curupí o islas santafesinas) el agua puede quedar parcialmente oculta para óptico y radar banda C.</li>
