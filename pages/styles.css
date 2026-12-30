@@ -611,6 +611,15 @@ html, body {
   cursor: pointer;
 }
 
+.check-item:has(input:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.check-item input[type="checkbox"]:disabled {
+  cursor: default;
+}
+
 .swatch {
   width: 12px;
   height: 12px;

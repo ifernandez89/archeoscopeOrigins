@@ -131,13 +131,14 @@
         </label>
         <!-- View mode selector -->
         <div class="mode-row">
-          <button class="mode-chip active" type="button" data-mode="mask">Máscara de agua</button>
+          <button class="mode-chip" type="button" data-mode="mask">Máscara de agua</button>
           <button id="btnModeSwipe" class="mode-chip" type="button" data-mode="swipe">Antes / Después RGB</button>
           <button id="btnModeSar" class="mode-chip" type="button" data-mode="sar">Imagen Radar VV</button>
         </div>
 
         <!-- Satellite pass honesty box -->
         <div id="satPassDetail" class="pass-detail"></div>
+        <p class="source-note">Las alturas corresponden al registro diario INA en Puerto Paraná, no a mediciones del satélite. La extensión del agua es la detectada en la pasada, no una simulación del nivel de hoy.</p>
 
         <!-- Real area metrics (km2) -->
         <div class="area-grid" id="areaMetrics">
@@ -184,6 +185,8 @@
             <span>Referencias (Paraná, Isla Curupí, Costanera…)</span>
           </label>
         </div>
+
+        <p id="rgbLayerNote" class="source-note hidden">En RGB solo se superpone el agua nueva; las demás capas están disponibles en Máscara de agua o Radar VV.</p>
 
         <div class="opacity-row">
           <label for="opacitySlider">Opacidad capas</label>

@@ -1,0 +1,106 @@
+// Smoke-test the real app in a minimal DOM/Leaflet harness (offline).
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const app = fs.readFileSync(path.join(__dirname, '../../pages/app.js'), 'utf8');
+const scene = (id, sensor) => ({
+  snapshot_id: id,
+  current: { datetime: '2026-12-06T14:11:00Z', date: '2026-12-06', river_height_at_capture_m: 5.16 },
+  baseline: { datetime: '2026-05-15T14:11:00Z', date: '2026-05-15', river_height_at_capture_m: 2.4 },
+  files: { flood_png: id + '-flood.png', permanent_png: id + '-permanent.png',
+    ...(sensor === 'sentinel2'
+      ? { current_rgb_png: id + '-current.png', baseline_rgb_png: id + '-baseline.png' }
+      : { sar_vv_png: id + '-radar.png' }) },
+});
+const report = (s1, s2, generated = '2026-12-29T00:00:00Z') => ({
+  generated_at_utc: generated,
+  recommended_sensor: s1.length ? 'sentinel1' : s2.length ? 'sentinel2' : null,
+  aoi: { leaflet_bounds: [[-31.78, -60.62], [-31.66, -60.46]] },
+  hydrometry: { latest: { height_m: 5.71, stage: 'evacuacion', date: '2026-12-29' },
+    thresholds: {}, history_90d: [] },
+  satellites: { sentinel1: s1[0] || null, sentinel2: s2[0] || null },
+  satellite_history: { sentinel1: s1, sentinel2: s2 },
+});
+
+async function harness(data) {
+  const rectangle = { left: 0, width: 1200 };
+  function element() {
+    const classes = new Set(), handlers = {};
+    return {
+      classes, dataset: {}, style: {}, disabled: false, children: [],
+      classList: { add: n => classes.add(n), remove: n => classes.delete(n),
+        toggle(n, force = !classes.has(n)) { force ? classes.add(n) : classes.delete(n); return force; } },
+      addEventListener(n, cb) { handlers[n] = cb; },
+      click() { if (!this.disabled) handlers.click?.({ target: this }); },
+      change(value) { this.value = value; handlers.change?.({ target: this }); },
+      querySelector: () => element(), setAttribute() {}, replaceChildren() { this.children = []; },
+      appendChild(child) { this.children.push(child); }, getBoundingClientRect: () => rectangle,
+    };
+  }
+  const elements = new Map();
+  const get = id => { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); };
+  const modes = { mask: get('modeMask'), swipe: get('btnModeSwipe'), sar: get('btnModeSar') };
+  for (const [mode, node] of Object.entries(modes)) node.dataset.mode = mode;
+  const panes = new Map(), layers = new Set();
+  const map = {
+    createPane(name) { panes.set(name, element()); }, getPane: name => panes.get(name),
+    on() {}, hasLayer: layer => layers.has(layer), removeLayer: layer => layers.delete(layer),
+    getSize: () => ({ x: rectangle.width }), getContainer: () => element(),
+  };
+  const layer = url => ({ url, addTo(target) { if (target === map) layers.add(this); return this; },
+    once() {}, getElement: () => element(), setOpacity() {} });
+  let current = data;
+  const intervals = new Map();
+  vm.runInNewContext(app, {
+    L: { map: () => map, control: { zoom: layer }, tileLayer: layer, layerGroup: layer,
+      divIcon: () => ({}), marker: layer, rectangle: layer, imageOverlay: layer },
+    document: { getElementById: get, createElement: element,
+      querySelectorAll: selector => selector === '.mode-chip' ? Object.values(modes) : [] },
+    window: { addEventListener() {} }, requestAnimationFrame: cb => cb(),
+    setInterval: (cb, ms) => intervals.set(ms, cb),
+    fetch: async () => ({ ok: true, json: async () => current }),
+    console,
+  });
+  await new Promise(resolve => setImmediate(resolve));
+  return { get, modes, layers, refresh: async next => { current = next; await intervals.get(600000)(); } };
+}
+
+test('RGB starts by default even when radar is recommended; sensor modes are restored', async () => {
+  const ui = await harness(report([scene('r1', 'sentinel1')], [scene('o1', 'sentinel2')]));
+  assert(ui.get('btnSensorS2').classes.has('active'));
+  assert(ui.modes.swipe.classes.has('active'));
+  assert(!ui.get('swipeControl').classes.has('hidden'));
+  assert(ui.get('chkPermanent').disabled);
+  assert([...ui.layers].some(l => String(l.url).startsWith('o1-current.png')));
+  ui.get('btnSensorS1').click();
+  assert(ui.modes.mask.classes.has('active'));
+  assert(!ui.get('chkPermanent').disabled);
+  ui.modes.sar.click();
+  ui.get('btnSensorS2').click();
+  assert(ui.modes.swipe.classes.has('active'));
+  ui.get('btnSensorS1').click();
+  assert(ui.modes.sar.classes.has('active'));
+});
+
+test('radar fallback is usable when no optical comparison exists', async () => {
+  const ui = await harness(report([scene('r1', 'sentinel1')], []));
+  assert(ui.get('btnSensorS1').classes.has('active'));
+  assert(ui.modes.mask.classes.has('active'));
+  assert(ui.modes.swipe.disabled);
+  assert(ui.get('swipeControl').classes.has('hidden'));
+});
+
+test('refresh follows the newest pass but retains a historical selection', async () => {
+  const s1 = [scene('r1', 'sentinel1')];
+  const o1 = scene('o1', 'sentinel2'), o2 = scene('o2', 'sentinel2'), o3 = scene('o3', 'sentinel2');
+  const ui = await harness(report(s1, [o1]));
+  await ui.refresh(report(s1, [o2, o1], '2026-12-29T01:00:00Z'));
+  assert([...ui.layers].some(l => String(l.url).startsWith('o2-current.png')));
+  ui.get('sceneSelect').change('1');
+  await ui.refresh(report(s1, [o3, o2, o1], '2026-12-29T02:00:00Z'));
+  assert.equal(ui.get('sceneSelect').value, '2');
+  assert([...ui.layers].some(l => String(l.url).startsWith('o1-current.png')));
+});

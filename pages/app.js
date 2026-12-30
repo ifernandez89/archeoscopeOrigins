@@ -24,7 +24,8 @@
     sceneIndex: 0,
     showUnknown: false,
     sensor: null,       // 'sentinel1' | 'sentinel2'
-    mode: 'mask',       // 'mask' | 'swipe' | 'sar'
+    mode: 'mask',       // effective mode for the selected scene
+    preferredModes: { sentinel2: 'swipe', sentinel1: 'mask' },
     opacity: 0.82,
     swipeRatio: 0.56,
     showFlood: true,
@@ -122,9 +123,28 @@
     }).format(d) : '—';
   }
 
+  function scenesFor(data, sensor) {
+    const history = data?.satellite_history?.[sensor];
+    const latest = data?.satellites?.[sensor];
+    return history?.length ? history : latest ? [latest] : [];
+  }
+
   function sceneList() {
-    return state.data?.satellite_history?.[state.sensor] ??
-      (state.data?.satellites?.[state.sensor] ? [state.data.satellites[state.sensor]] : []);
+    return scenesFor(state.data, state.sensor);
+  }
+
+  function hasRgbPair(scene) {
+    return Boolean(scene?.files?.current_rgb_png && scene?.files?.baseline_rgb_png);
+  }
+
+  function initialSatelliteSelection(data) {
+    const optical = scenesFor(data, 'sentinel2');
+    const rgbIndex = optical.findIndex(hasRgbPair);
+    if (rgbIndex >= 0) return { sensor: 'sentinel2', sceneIndex: rgbIndex };
+    // Don't hide a valid radar or mask-only comparison when RGB is unavailable.
+    const sensor = [data?.recommended_sensor, 'sentinel1', 'sentinel2']
+      .find(candidate => candidate && scenesFor(data, candidate).length);
+    return { sensor: sensor || null, sceneIndex: 0 };
   }
 
   function updateScenePicker() {
@@ -349,13 +369,13 @@
     document.getElementById('btnSensorS2').classList.toggle('active', state.sensor === 'sentinel2');
 
     // Mode availability per sensor
-    const canSwipe = state.sensor === 'sentinel2' && sat.files?.current_rgb_png && sat.files?.baseline_rgb_png;
+    const canSwipe = state.sensor === 'sentinel2' && hasRgbPair(sat);
     const canSar = state.sensor === 'sentinel1' && sat.files?.sar_vv_png;
     document.getElementById('btnModeSwipe').disabled = !canSwipe;
     document.getElementById('btnModeSar').disabled = !canSar;
 
-    if (state.mode === 'swipe' && !canSwipe) state.mode = 'mask';
-    if (state.mode === 'sar' && !canSar) state.mode = 'mask';
+    const preferred = state.preferredModes[state.sensor];
+    state.mode = preferred === 'swipe' && canSwipe ? 'swipe' : preferred === 'sar' && canSar ? 'sar' : 'mask';
 
     document.querySelectorAll('.mode-chip').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.mode === state.mode);
@@ -390,7 +410,19 @@
     document.getElementById('coverageNote').textContent = Number.isFinite(m.valid_comparison_pct)
       ? `Cobertura comparable: ${fmtNum(m.valid_comparison_pct, 1)}% · cambio neto: ${fmtSigned(m.net_change_km2).replace(' m', ' km²')} · no extrapolado.`
       : 'Cobertura comparable no registrada en esta escena.';
-    document.getElementById('chkUnknown').disabled = !sat.files?.unknown_png || state.mode === 'swipe';
+    // The RGB view intentionally only draws the new-water mask, so the
+    // unmodified RGB is still readable. Retain the other toggles for mask/SAR.
+    const rgbMode = state.mode === 'swipe';
+    for (const [id, fileKey, enabled] of [
+      ['chkPermanent', 'permanent_png', state.showPermanent],
+      ['chkReceded', 'receded_png', state.showReceded],
+      ['chkUnknown', 'unknown_png', state.showUnknown],
+    ]) {
+      const checkbox = document.getElementById(id);
+      checkbox.disabled = rgbMode || !sat.files?.[fileKey];
+      checkbox.checked = !checkbox.disabled && enabled;
+    }
+    document.getElementById('rgbLayerNote').classList.toggle('hidden', !rgbMode);
 
     // Add overlays based on mode
     const cacheBust = `?v=${encodeURIComponent(data.generated_at_utc || '')}`;
@@ -457,9 +489,9 @@
     }
   }
 
-  function updateSensorButtons(satellites) {
-    const s1 = satellites?.sentinel1;
-    const s2 = satellites?.sentinel2;
+  function updateSensorButtons(data) {
+    const s1 = scenesFor(data, 'sentinel1')[0];
+    const s2 = scenesFor(data, 'sentinel2')[0];
     const b1 = document.getElementById('btnSensorS1');
     const b2 = document.getElementById('btnSensorS2');
 
@@ -477,14 +509,14 @@
 
   // Event wiring
   document.getElementById('btnSensorS1').addEventListener('click', () => {
-    if (!state.data?.satellites?.sentinel1) return;
+    if (!scenesFor(state.data, 'sentinel1').length) return;
     state.sensor = 'sentinel1';
     state.sceneIndex = 0;
     renderSatelliteLayers();
   });
 
   document.getElementById('btnSensorS2').addEventListener('click', () => {
-    if (!state.data?.satellites?.sentinel2) return;
+    if (!scenesFor(state.data, 'sentinel2').length) return;
     state.sensor = 'sentinel2';
     state.sceneIndex = 0;
     renderSatelliteLayers();
@@ -493,7 +525,7 @@
   document.querySelectorAll('.mode-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (btn.disabled) return;
-      state.mode = btn.dataset.mode;
+      state.preferredModes[state.sensor] = btn.dataset.mode;
       if (state.data?.hydrometry?.latest?.stage === 'aguas_bajas') {
         state.showReceded = true;
         document.getElementById('chkReceded').checked = true;
@@ -601,11 +633,9 @@
       state.data = data;
 
       renderHydrometry(data);
-      updateSensorButtons(data.satellites);
+      updateSensorButtons(data);
 
-      state.sensor =
-        data.recommended_sensor ||
-        (data.satellites?.sentinel1 ? 'sentinel1' : data.satellites?.sentinel2 ? 'sentinel2' : null);
+      Object.assign(state, initialSatelliteSelection(data));
 
       if (data.hydrometry?.latest?.stage === 'aguas_bajas') {
         state.showReceded = true;
@@ -628,12 +658,17 @@
       if (!response.ok) return;
       const next = await response.json();
       if (!state.data || Date.parse(next.generated_at_utc) > Date.parse(state.data.generated_at_utc)) {
-        const selected = sceneList()[state.sceneIndex]?.snapshot_id;
+        // Follow new captures when viewing the latest scene. Keep an explicitly
+        // selected historical scene if it is still in the retained archive.
+        const selected = state.sceneIndex > 0 ? sceneList()[state.sceneIndex]?.snapshot_id : null;
         state.data = next;
-        state.sensor = next.satellites?.[state.sensor] ? state.sensor : next.recommended_sensor;
-        state.sceneIndex = selected ? Math.max(0, sceneList().findIndex(item => item.snapshot_id === selected)) : 0;
+        if (!sceneList().length) {
+          Object.assign(state, initialSatelliteSelection(next));
+        } else {
+          state.sceneIndex = selected ? Math.max(0, sceneList().findIndex(item => item.snapshot_id === selected)) : 0;
+        }
         renderHydrometry(next);
-        updateSensorButtons(next.satellites);
+        updateSensorButtons(next);
         renderSatelliteLayers();
       }
     } catch (err) { console.warn('No se pudo renovar el reporte:', err); }

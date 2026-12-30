@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Monitor Paraná — fidelidad hidrológica y satelital (2026-12-30)
 
+- Vista inicial óptica Antes / Después RGB de Sentinel-2 cuando existe un par válido, con radar o máscara como alternativa. Conserva la preferencia de vista por sensor y en la actualización sigue la pasada más reciente si no se seleccionó una histórica. En RGB solo se ofrece la superposición de agua nueva; las otras capas quedan disponibles en los modos compatibles. Aclaración explícita: la altura corresponde al INA del día, no al sensor satelital.
+
 - Lectura más reciente de Prefectura vía recuadro oficial autorizado de Copernicus Argentina, con atribución y enlace; independiente del archivo diario INA. Sin scraping, API privada ni sustitución de mediciones.
 - Hora argentina, antigüedad calculada al visualizar, alerta de dato retenido y consulta automática del reporte cada 10 min. Deltas diarios solo con fechas exactas; no se confunde fecha de generación con observación.
 - Historial de hasta ocho comparaciones por sensor con archivos fechados, selector de pasada, recuperación de escenas completas desde caché y preservación ante fallos. Cron INA cada 3 h, búsqueda satelital cada 6 h; GitHub Actions puede demorar.

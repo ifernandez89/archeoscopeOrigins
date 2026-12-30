@@ -55,8 +55,10 @@ jobs:
           restore-keys: |
             parana-observations-v1-
 
-      - name: Verificar normalización y archivo
-        run: python -m unittest discover -s scripts/parana -p "test_*.py"
+      - name: Verificar normalización, archivo y vista satelital
+        run: |
+          python -m unittest discover -s scripts/parana -p "test_*.py"
+          node --test scripts/parana/test_satellite_view.cjs
 
       - name: Actualizar hidrometría INA y recortes satelitales Sentinel-1/2 (COG)
         run: |
