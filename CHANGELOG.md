@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Monitor Paraná — fidelidad hidrológica y satelital (2026-12-30)
+
+- Lectura más reciente de Prefectura vía recuadro oficial autorizado de Copernicus Argentina, con atribución y enlace; independiente del archivo diario INA. Sin scraping, API privada ni sustitución de mediciones.
+- Hora argentina, antigüedad calculada al visualizar, alerta de dato retenido y consulta automática del reporte cada 10 min. Deltas diarios solo con fechas exactas; no se confunde fecha de generación con observación.
+- Historial de hasta ocho comparaciones por sensor con archivos fechados, selector de pasada, recuperación de escenas completas desde caché y preservación ante fallos. Cron INA cada 3 h, búsqueda satelital cada 6 h; GitHub Actions puede demorar.
+- Altura de escena asociada a la lectura diaria del mismo día local, no a días vecinos; áreas limitadas a cobertura común válida, máscara opcional de píxeles no comparables, comparación SAR con misma órbita y dirección, cambio neto separado de nueva superficie bajo agua.
+- Gráfico INA sin unir días faltantes, controles y fechas corregidas; acceso a fuentes de contexto de cuenca. El monitor no simula inundación en tiempo real ni atribuye causalidad a lluvias u operación de represas.
+- Pruebas de normalización, datos ausentes y persistencia del archivo satelital. La primera actualización debe generar las escenas; la caché es acotada y puede expirar.
+
 - [TF-002](benchmarks/tf-002/README.md) cierra Tenerife con 10.395 celdas evaluables de 31.428. El filtro de persistencia térmica y radar dejó 0 de 61 para seguimiento. Incluye controles, contraste nocturno y revisión visual de TF-002-08.
 
 - [TF-001](benchmarks/tf-001/README.md) y [seis regiones preliminares](benchmarks/cave-volcano-screening/README.md). Primer barrido de Tenerife con Landsat, Sentinel-2 y Sentinel-1. Una celda para revisión entre 1.735 evaluables de 2.828.
@@ -126,3 +135,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Dependencias instaladas en `.venv` (Python 3.13); `pip check` sin conflictos.
 - Pruebas unitarias en `backend/tests` (`unittest`) y endpoints `/`, `/status/detailed` y `/docs` validados con HTTP 200 sin credenciales ni base de datos activa.
+

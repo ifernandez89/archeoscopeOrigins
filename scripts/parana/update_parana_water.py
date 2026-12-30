@@ -15,12 +15,16 @@ Outputs static JSON + georeferenced EPSG:3857 PNG layers ready for GitHub Pages 
 from __future__ import annotations
 
 import argparse
+import tempfile
 import json
 import math
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
+
+from snapshot_archive import load_archive, preserve_snapshot, refresh_archive
 
 import numpy as np
 import rasterio
@@ -37,6 +41,7 @@ from scipy import ndimage
 BBOX_WGS84 = (-60.62, -31.78, -60.46, -31.66)  # (west, south, east, north)
 OUT_WIDTH = 1400
 
+ARG_TZ = ZoneInfo("America/Argentina/Buenos_Aires")
 INA_STATION_ID = 29
 INA_SERIES_ID = 29
 INA_STATION_URL = f"https://alerta.ina.gob.ar/a5/obs/puntual/estaciones/{INA_STATION_ID}"
@@ -115,7 +120,6 @@ def fetch_ina_data() -> tuple[dict[str, Any], dict[str, float]]:
     rows = raw_obs if isinstance(raw_obs, list) else raw_obs.get("observaciones", [])
 
     cleaned: list[dict[str, Any]] = []
-    by_date: dict[str, float] = {}
     for r in rows:
         val = r.get("valor")
         ts = r.get("timestart")
@@ -127,8 +131,13 @@ def fetch_ina_data() -> tuple[dict[str, Any], dict[str, float]]:
             continue
         if not (-2.0 <= fval <= 12.0):
             continue
-        day = ts[:10]
-        by_date[day] = fval
+        try:
+            obs_time = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+            if obs_time.tzinfo is None or obs_time > now_utc:
+                continue
+        except (ValueError, TypeError, AttributeError):
+            continue
+        day = obs_time.astimezone(ARG_TZ).date().isoformat()
         cleaned.append(
             {
                 "date": day,
@@ -138,7 +147,10 @@ def fetch_ina_data() -> tuple[dict[str, Any], dict[str, float]]:
             }
         )
 
-    cleaned.sort(key=lambda x: x["timestart"])
+    cleaned.sort(key=lambda x: (
+        datetime.fromisoformat(x["timestart"].replace("Z", "+00:00")),
+        x["timeupdate"] or "",
+    ))
     if not cleaned:
         raise RuntimeError("INA Alerta5 returned zero valid observations for station 29")
 
@@ -148,6 +160,7 @@ def fetch_ina_data() -> tuple[dict[str, Any], dict[str, float]]:
         dedup_map[item["date"]] = item
     daily = [dedup_map[d] for d in sorted(dedup_map.keys())]
 
+    by_date = {item["date"]: item["valor"] for item in daily}
     latest = daily[-1]
     cero_ign = float(station.get("cero_ign") or 9.432)
     alerta = float(station.get("nivel_alerta") or 4.70)
@@ -156,11 +169,7 @@ def fetch_ina_data() -> tuple[dict[str, Any], dict[str, float]]:
 
     def value_days_ago(days: int) -> float | None:
         target = datetime.fromisoformat(latest["date"]) - timedelta(days=days)
-        for offset in (0, -1, 1, -2, 2):
-            key = (target + timedelta(days=offset)).strftime("%Y-%m-%d")
-            if key in by_date:
-                return by_date[key]
-        return None
+        return by_date.get(target.date().isoformat())
 
     h_now = latest["valor"]
     prev_1d = value_days_ago(1)
@@ -179,7 +188,7 @@ def fetch_ina_data() -> tuple[dict[str, Any], dict[str, float]]:
         else:
             trend = "estacionario"
     else:
-        trend = "estacionario"
+        trend = "sin_datos"
 
     if h_now >= evacuacion:
         stage = "evacuacion"
@@ -197,11 +206,13 @@ def fetch_ina_data() -> tuple[dict[str, Any], dict[str, float]]:
             "valor": item["valor"],
             "cota_ign": round(item["valor"] + cero_ign, 2),
         }
-        for item in daily[-90:]
+        for item in daily if item["date"] >= (datetime.fromisoformat(latest["date"]) - timedelta(days=89)).date().isoformat()
     ]
 
     hydrometry = {
         "source": "INA Alerta5 (SIyAH) / Prefectura Naval Argentina",
+        "retrieved_at_utc": now_utc.isoformat(),
+        "cadence": "daily",
         "station_id": INA_STATION_ID,
         "series_id": INA_SERIES_ID,
         "station_name": station.get("nombre", "Paraná"),
@@ -234,12 +245,11 @@ def fetch_ina_data() -> tuple[dict[str, Any], dict[str, float]]:
 
 
 def lookup_height(by_date: dict[str, float], iso_date: str) -> float | None:
-    dt = datetime.fromisoformat(iso_date[:10])
-    for offset in (0, -1, 1, -2, 2, -3, 3):
-        key = (dt + timedelta(days=offset)).strftime("%Y-%m-%d")
-        if key in by_date:
-            return round(by_date[key], 2)
-    return None
+    # Satellite scenes are timestamped in UTC; INA daily dates are Argentina local.
+    dt = datetime.fromisoformat(iso_date.replace("Z", "+00:00"))
+    if dt.tzinfo is not None:
+        dt = dt.astimezone(ARG_TZ)
+    return by_date.get(dt.date().isoformat())
 
 
 def read_cog_to_grid(
@@ -422,7 +432,7 @@ def process_sentinel2(
     for f in res_base.get("features", []):
         if not bbox_contains(f.get("bbox", [0, 0, 0, 0]), BBOX_WGS84):
             continue
-        dt = f["properties"]["datetime"][:10]
+        dt = f["properties"]["datetime"]
         h = lookup_height(by_date, dt)
         if h is None:
             continue
@@ -442,8 +452,6 @@ def process_sentinel2(
         except Exception:  # noqa: BLE001
             continue
 
-    if chosen_base is None and base_scored:
-        chosen_base = base_scored[0][1]
     if chosen_base is None:
         print("[S2] No baseline scene found.")
         return None
@@ -458,6 +466,8 @@ def process_sentinel2(
     base_water, base_valid, base_cloud = compute_s2_water(chosen_base)
 
     both_valid = curr_valid & base_valid
+    if not both_valid.any():
+        raise RuntimeError("No common valid pixels for Sentinel-2")
     permanent = curr_water & base_water & both_valid
     new_flood = curr_water & (~base_water) & both_valid
     receded = (~curr_water) & base_water & both_valid
@@ -466,6 +476,7 @@ def process_sentinel2(
     save_mask_png(permanent, (28, 109, 196, 138), out_dir / "s2_water_permanent.png")
     save_mask_png(new_flood, (0, 229, 255, 212), out_dir / "s2_water_flood.png")
     save_mask_png(receded, (245, 158, 11, 185), out_dir / "s2_water_receded.png")
+    save_mask_png(~both_valid, (163, 163, 163, 135), out_dir / "s2_unknown.png")
 
     curr_rgb = read_cog_to_grid(chosen_curr["assets"]["visual"]["href"], Resampling.bilinear, indexes=[1, 2, 3])
     base_rgb = read_cog_to_grid(chosen_base["assets"]["visual"]["href"], Resampling.bilinear, indexes=[1, 2, 3])
@@ -499,6 +510,7 @@ def process_sentinel2(
         },
         "metrics": {
             "aoi_area_km2": round(OUT_WIDTH * OUT_HEIGHT * PX_AREA_KM2, 1),
+            "valid_comparison_pct": round(float(both_valid.mean()) * 100, 1),
             "current_water_km2": curr_area,
             "baseline_water_km2": base_area,
             "new_flood_km2": new_area,
@@ -510,6 +522,7 @@ def process_sentinel2(
             "permanent_png": "data/s2_water_permanent.png",
             "flood_png": "data/s2_water_flood.png",
             "receded_png": "data/s2_water_receded.png",
+            "unknown_png": "data/s2_unknown.png",
             "current_rgb_png": "data/s2_current_rgb.png",
             "baseline_rgb_png": "data/s2_baseline_rgb.png",
         },
@@ -590,13 +603,16 @@ def process_sentinel1(
             continue
         if "vv" not in f.get("assets", {}) or "vh" not in f.get("assets", {}):
             continue
-        same_orbit_penalty = 0.0 if f["properties"].get("sat:relative_orbit") == rel_orbit else 5.0
-        dt = f["properties"]["datetime"][:10]
+        if rel_orbit is None or f["properties"].get("sat:relative_orbit") != rel_orbit:
+            continue
+        if f["properties"].get("sat:orbit_state") != orbit_state:
+            continue
+        dt = f["properties"]["datetime"]
         h = lookup_height(by_date, dt)
         if h is None:
             continue
         if 1.9 <= h <= 3.15:
-            base_scored.append((abs(h - 2.55) + same_orbit_penalty, f, h))
+            base_scored.append((abs(h - 2.55), f, h))
 
     base_scored.sort(key=lambda x: x[0])
     if not base_scored:
@@ -619,6 +635,8 @@ def process_sentinel1(
     base_vh, v_bvh = read_s1_db(chosen_base["assets"]["vh"]["href"], sas_token)
 
     valid = v_cvv & v_cvh & v_bvv & v_bvh
+    if not valid.any():
+        raise RuntimeError("No common valid pixels for Sentinel-1")
 
     # Specular water thresholds in gamma0 dB (robust against light wind on river surface)
     base_water_raw = valid & (
@@ -647,6 +665,7 @@ def process_sentinel1(
     save_mask_png(permanent, (28, 109, 196, 138), out_dir / "s1_water_permanent.png")
     save_mask_png(new_flood, (0, 229, 255, 212), out_dir / "s1_water_flood.png")
     save_mask_png(receded, (245, 158, 11, 185), out_dir / "s1_water_receded.png")
+    save_mask_png(~valid, (163, 163, 163, 135), out_dir / "s1_unknown.png")
 
     # Grayscale VV radar preview (-23 dB .. -4 dB -> 0 .. 255)
     vv_norm = np.clip((np.nan_to_num(curr_vv, nan=-23.0) + 23.0) / 19.0, 0.0, 1.0)
@@ -683,6 +702,7 @@ def process_sentinel1(
         },
         "metrics": {
             "aoi_area_km2": round(OUT_WIDTH * OUT_HEIGHT * PX_AREA_KM2, 1),
+            "valid_comparison_pct": round(float(valid.mean()) * 100, 1),
             "current_water_km2": curr_area,
             "baseline_water_km2": base_area,
             "new_flood_km2": new_area,
@@ -694,6 +714,7 @@ def process_sentinel1(
             "permanent_png": "data/s1_water_permanent.png",
             "flood_png": "data/s1_water_flood.png",
             "receded_png": "data/s1_water_receded.png",
+            "unknown_png": "data/s1_unknown.png",
             "sar_vv_png": "data/s1_sar_vv.png",
         },
     }
@@ -708,34 +729,43 @@ def main() -> None:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    hydrometry, by_date = fetch_ina_data()
+    status_path = out_dir / "parana_status.json"
+    previous = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
+    try:
+        hydrometry, by_date = fetch_ina_data()
+        previous_hydro = previous.get("hydrometry")
+        if previous_hydro and datetime.fromisoformat(previous_hydro["latest"]["timestart"].replace("Z", "+00:00")) > datetime.fromisoformat(hydrometry["latest"]["timestart"].replace("Z", "+00:00")):
+            raise RuntimeError("INA returned an older observation than the cached report")
+        hydro_status = "updated"
+    except Exception as exc:
+        if not previous.get("hydrometry"):
+            raise
+        print(f"[INA] WARNING: retaining last known observation: {exc}")
+        hydrometry = previous["hydrometry"]
+        by_date = {}
+        hydro_status = "retained"
     latest_h = float(hydrometry["latest"]["height_m"])
-
-    s2_meta = None
-    s1_meta = None
-
-    if not args.skip_satellite:
-        try:
-            s2_meta = process_sentinel2(out_dir, by_date, latest_h)
-        except Exception as exc:  # noqa: BLE001
-            print(f"[S2] WARNING: Sentinel-2 processing failed: {exc}")
-
-        try:
-            s1_meta = process_sentinel1(out_dir, by_date, latest_h)
-        except Exception as exc:  # noqa: BLE001
-            print(f"[S1] WARNING: Sentinel-1 processing failed: {exc}")
-
-    # Pick recommended default satellite layer:
-    # Prefer whichever sensor has the most recent pass (or closest height to today if both exist)
-    recommended_sensor = None
-    if s2_meta and s1_meta:
-        s2_date = s2_meta["current"]["date"]
-        s1_date = s1_meta["current"]["date"]
-        recommended_sensor = "sentinel2" if s2_date >= s1_date else "sentinel1"
-    elif s1_meta:
-        recommended_sensor = "sentinel1"
-    elif s2_meta:
-        recommended_sensor = "sentinel2"
+    archive = load_archive(out_dir)
+    satellite_status = {}
+    for sensor, processor in (("sentinel2", process_sentinel2), ("sentinel1", process_sentinel1)):
+        satellite_status[sensor] = "not_checked"
+        if not args.skip_satellite and hydro_status == "updated":
+            try:
+                # Partial writes never replace previously valid layers.
+                with tempfile.TemporaryDirectory() as tmp:
+                    result = processor(Path(tmp), by_date, latest_h)
+                    if result:
+                        preserve_snapshot(out_dir, Path(tmp), archive, sensor, result)
+                        satellite_status[sensor] = "updated"
+                    else:
+                        satellite_status[sensor] = "no_usable_scene"
+            except Exception as exc:
+                satellite_status[sensor] = "failed"
+                print(f"[{sensor}] WARNING: retaining prior scenes: {exc}")
+    archive = refresh_archive(out_dir, archive, hydrometry["latest"], by_date)
+    latest_sats = {sensor: (items[0] if items else None) for sensor, items in archive.items()}
+    available = [sensor for sensor, meta in latest_sats.items() if meta]
+    recommended_sensor = max(available, key=lambda sensor: latest_sats[sensor]["current"]["datetime"]) if available else None
 
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -751,16 +781,19 @@ def main() -> None:
         },
         "hydrometry": hydrometry,
         "recommended_sensor": recommended_sensor,
-        "satellites": {
-            "sentinel2": s2_meta,
-            "sentinel1": s1_meta,
-        },
+        "hydrometry_status": hydro_status,
+        "satellite_status": satellite_status,
+        "satellites": latest_sats,
+        "satellite_history": archive,
     }
 
     status_path = out_dir / "parana_status.json"
-    status_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    temp_status = status_path.with_suffix(".tmp")
+    temp_status.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    temp_status.replace(status_path)
     print(f"[OK] Wrote {status_path} (recommended={recommended_sensor})")
 
 
 if __name__ == "__main__":
     main()
+

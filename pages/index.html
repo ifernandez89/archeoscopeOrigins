@@ -33,14 +33,21 @@
   <aside id="hudPanel" class="hud-panel" aria-label="Panel de datos hidrométricos y capas satelitales">
     <header class="hud-header">
       <div>
-        <div class="eyebrow">MONITOR SATELITAL + HIDROMETRÍA OFICIAL</div>
+        <div class="eyebrow">ARCHEOSCOPE ORIGINS · MONITOR HIDROLÓGICO</div>
         <h1>Río Paraná <span class="sub-loc">Paraná · Isla Curupí · Santa Fe</span></h1>
       </div>
       <span id="stageBadge" class="stage-badge stage-normal">Cargando…</span>
     </header>
 
+    <section class="live-report" aria-label="Última lectura publicada por Copernicus">
+      <div class="section-title-row"><h2>Última lectura de escala</h2></div>
+      <iframe src="https://copernicus.com.ar/widget/rio/parana-entre-rios"
+        title="Altura del río Paraná en Paraná — Copernicus" width="100%" height="236" loading="eager"></iframe>
+      <p class="source-note">Fuente: <a href="https://copernicus.com.ar/rio/parana-entre-rios" target="_blank" rel="noopener noreferrer">Copernicus — reporte del río en Paraná</a>. Lectura independiente del archivo diario INA.</p>
+    </section>
     <!-- Primary Hydrometric Reading (Puerto Parana only — clean, no station clutter) -->
-    <section class="hydro-card" aria-label="Altura actual Puerto Paraná">
+    <section class="hydro-card" aria-label="Última lectura diaria INA Puerto Paraná">
+      <div class="section-title-row"><h2>Archivo diario INA · Puerto Paraná</h2></div>
       <div class="hydro-main">
         <div class="metric-primary">
           <div class="metric-value-row">
@@ -53,7 +60,7 @@
         </div>
         <div class="trend-block">
           <div id="trendPill" class="trend-pill">—</div>
-          <div id="deltaSub" class="trend-deltas">24h: — · 72h: —</div>
+          <div id="deltaSub" class="trend-deltas">1 día: — · 3 días: —</div>
         </div>
       </div>
 
@@ -79,7 +86,7 @@
       </div>
       <div id="hydroFreshnessNote" class="hydro-freshness hidden" role="status">
         <span class="freshness-text"></span>
-        <a href="https://copernicus.com.ar/rio/parana-entre-rios" target="_blank" rel="noopener noreferrer">Contrastar con reporte PNA en Copernicus</a>
+        <a href="https://copernicus.com.ar/rio/parana-entre-rios" target="_blank" rel="noopener noreferrer">Consultar reporte de Copernicus</a>
       </div>
 
       <!-- 90-day hydrometric sparkline with satellite pass markers -->
@@ -98,12 +105,12 @@
     <!-- Satellite Water Extent Controls -->
     <section class="sat-section" aria-label="Capas de extensión real del agua">
       <div class="section-title-row">
-        <h2>Extensión real del agua (10 m)</h2>
+        <h2>Agua detectada por satélite</h2>
         <span id="satLagBadge" class="lag-badge">Sin capa</span>
       </div>
 
       <div id="noSatNotice" class="notice-box hidden">
-        Las capas satelitales Sentinel-1/2 (COG) se generan automáticamente en el primer despliegue de <strong>GitHub Actions</strong> (<code>parana-pages.yml</code>).
+        No hay comparaciones satelitales válidas disponibles. El fondo del mapa no es una imagen de inundación actual.
       </div>
 
       <!-- Sensor selector -->
@@ -119,6 +126,9 @@
           </button>
         </div>
 
+        <label class="scene-picker" for="sceneSelect">Pasada disponible
+          <select id="sceneSelect"></select>
+        </label>
         <!-- View mode selector -->
         <div class="mode-row">
           <button class="mode-chip active" type="button" data-mode="mask">Máscara de agua</button>
@@ -145,6 +155,7 @@
           </div>
         </div>
 
+        <p id="coverageNote" class="source-note"></p>
         <!-- Layer toggles & opacity -->
         <div class="layer-toggles">
           <label class="check-item">
@@ -163,9 +174,14 @@
             <span>Bancos expuestos (bajante)</span>
           </label>
           <label class="check-item">
+            <input type="checkbox" id="chkUnknown" />
+            <span class="swatch swatch-unknown"></span>
+            <span>Sin cobertura comparable</span>
+          </label>
+          <label class="check-item">
             <input type="checkbox" id="chkLandmarks" checked />
             <span class="swatch swatch-pin"></span>
-            <span>Referencias (Isla Curupí, Costanera, Pque. Urquiza)</span>
+            <span>Referencias (Paraná, Isla Curupí, Costanera…)</span>
           </label>
         </div>
 
@@ -186,6 +202,14 @@
       </div>
     </section>
 
+    <details class="honesty-details">
+      <summary>Contexto de cuenca · lluvias y embalses</summary>
+      <div class="honesty-body">
+        <p>Consultar las escalas aguas arriba y los partes hidrológicos; los cambios de caudal, precipitaciones y operación de embalses requieren observaciones independientes. Este visor no atribuye causas ni predice la altura local.</p>
+        <p><a href="https://copernicus.com.ar/rio/parana" target="_blank" rel="noopener noreferrer">Escalas del Paraná (Copernicus)</a> ·
+        <a href="https://alerta.ina.gob.ar/" target="_blank" rel="noopener noreferrer">INA · alturas, caudales, lluvias y pronósticos</a></p>
+      </div>
+    </details>
     <!-- Honesty / Methodology disclosure -->
     <details class="honesty-details">
       <summary>¿Qué tan real es este mapa? · Fuentes y límites</summary>
@@ -196,16 +220,16 @@
           y <strong>Sentinel-2 L2A</strong> (índice MNDWI/NDWI + máscara de nubes SCL, 10–20 m), comparadas contra una escena real de aguas normales (~2,5–2,8 m).
         </p>
         <ul>
-          <li><strong>Desfase temporal:</strong> el hidrómetro del INA actualiza a diario; Sentinel-2 pasa cada ~5 días (si no hay nubes) y Sentinel-1 cada ~6–12 días. Ver siempre el desfase mostrado arriba.</li>
+          <li><strong>Desfase temporal:</strong> el archivo diario INA puede demorar respecto de las lecturas de Prefectura; Sentinel-2 pasa cada ~5 días (si no hay nubes) y Sentinel-1 cada ~6–12 días. El mapa no interpola inundación entre pasadas. La altura asociada a cada escena es la observación diaria del mismo día local, no una medición simultánea.</li>
           <li><strong>Monte denso / islas arboladas:</strong> bajo copas cerradas (interior de Isla Curupí o islas santafesinas) el agua puede quedar parcialmente oculta para óptico y radar banda C.</li>
-          <li><strong>Zonas urbanas ribereñas (10 m/px):</strong> útil para el borde general (Costanera Baja, Puerto Viejo, Bajada Grande), no para determinar anegamiento calle por calle o casa por casa.</li>
+          <li><strong>Zonas urbanas ribereñas (10 m/px):</strong> útil para el borde general (Costanera Baja, Puerto Viejo, Bajada Grande), no para determinar anegamiento calle por calle o casa por casa. Las áreas se comparan únicamente en píxeles válidos en ambas escenas. No reemplaza los avisos de Defensa Civil.</li>
         </ul>
         <p class="footer-meta">
           Datos: <a href="https://alerta.ina.gob.ar/" target="_blank" rel="noopener">INA Alerta5 / PNA</a> ·
           <a href="https://earth-search.aws.element84.com/v1" target="_blank" rel="noopener">Element 84 AWS</a> ·
           <a href="https://planetarycomputer.microsoft.com/" target="_blank" rel="noopener">Planetary Computer</a>
           <br />
-          <span id="generatedAtText">Actualizado: —</span>
+          <span id="generatedAtText">Reporte generado: —</span>
         </p>
       </div>
     </details>
@@ -215,3 +239,4 @@
   <script src="app.js"></script>
 </body>
 </html>
+

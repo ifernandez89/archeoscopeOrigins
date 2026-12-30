@@ -21,6 +21,8 @@
 
   const state = {
     data: null,
+    sceneIndex: 0,
+    showUnknown: false,
     sensor: null,       // 'sentinel1' | 'sentinel2'
     mode: 'mask',       // 'mask' | 'swipe' | 'sar'
     opacity: 0.82,
@@ -112,6 +114,31 @@
     return Math.round((b - a) / 86400000);
   }
 
+  function fmtLocalTime(value) {
+    const d = new Date(value);
+    return value && Number.isFinite(d.getTime()) ? new Intl.DateTimeFormat('es-AR', {
+      timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit',
+      year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).format(d) : '—';
+  }
+
+  function sceneList() {
+    return state.data?.satellite_history?.[state.sensor] ??
+      (state.data?.satellites?.[state.sensor] ? [state.data.satellites[state.sensor]] : []);
+  }
+
+  function updateScenePicker() {
+    const select = document.getElementById('sceneSelect');
+    select.replaceChildren();
+    sceneList().forEach((scene, i) => {
+      const option = document.createElement('option');
+      option.value = String(i);
+      option.textContent = fmtLocalTime(scene.current.datetime) + (i === 0 ? ' · última disponible' : '');
+      select.appendChild(option);
+    });
+    select.value = String(state.sceneIndex);
+  }
+
   // Render Hydrometry HUD
   function renderHydrometry(data) {
     const h = data.hydrometry;
@@ -121,37 +148,25 @@
     document.getElementById('heightValue').textContent = fmtNum(latest.height_m);
     document.getElementById('cotaIgnValue').textContent = `${fmtNum(latest.cota_ign_m)} m IGN`;
     document.getElementById('ceroIgnHint').textContent = `Cero escala: ${fmtNum(h.cero_ign_m, 3)} m IGN`;
-    // La fecha de generación del sitio no es la fecha de observación del hidrómetro.
     const observationDate = latest.timestart ? new Date(latest.timestart) : null;
-    const observationValid = observationDate && !Number.isNaN(observationDate.getTime());
-    const observationLabel = observationValid
-      ? new Intl.DateTimeFormat('es-AR', {
-          timeZone: 'America/Argentina/Buenos_Aires',
-          day: '2-digit', month: '2-digit', year: 'numeric',
-          hour: '2-digit', minute: '2-digit', hour12: false,
-        }).format(observationDate)
-      : fmtShortDate(latest.date);
-    document.getElementById('hydroTimestamp').textContent = `Lectura INA/PNA: ${observationLabel} (ARG)`;
-
+    const observationValid = observationDate && Number.isFinite(observationDate.getTime());
+    const observationLabel = observationValid ? fmtLocalTime(latest.timestart) : fmtShortDate(latest.date);
+    document.getElementById('hydroTimestamp').textContent = `INA: ${observationLabel} (ARG)`;
     const freshnessNote = document.getElementById('hydroFreshnessNote');
-    const generatedAt = data.generated_at_utc ? new Date(data.generated_at_utc) : new Date();
-    const ageHours = observationValid ? (generatedAt - observationDate) / 3600000 : NaN;
-    const stale = !Number.isFinite(ageHours) || ageHours > 24;
+    const ageHours = observationValid ? (Date.now() - observationDate) / 3600000 : NaN;
+    const stale = !Number.isFinite(ageHours) || ageHours < 0 || ageHours >= 24 || data.hydrometry_status === 'retained';
     freshnessNote.classList.toggle('hidden', !stale);
-    if (stale) {
-      const freshnessText = freshnessNote.querySelector('.freshness-text');
-      freshnessText.textContent = Number.isFinite(ageHours)
-        ? `Dato de hace ${Math.floor(Math.max(0, ageHours))} h al generarse este reporte. No representa necesariamente la altura del río en este instante.`
-        : 'No se pudo confirmar la antigüedad de esta observación.';
-    }
-
+    freshnessNote.querySelector('.freshness-text').textContent =
+      (Number.isFinite(ageHours) && ageHours >= 0 ? `Observación de hace ${Math.floor(ageHours)} h. ` : 'Fecha sin verificar. ') +
+      (data.hydrometry_status === 'retained' ? 'Falló la actualización INA; se conserva el último dato disponible. ' : '') +
+      'No es una lectura en tiempo real.';
     const stageBadge = document.getElementById('stageBadge');
-    stageBadge.textContent = STAGE_LABELS[latest.stage] || latest.stage;
+    stageBadge.textContent = 'INA · ' + (STAGE_LABELS[latest.stage] || latest.stage);
     stageBadge.className = `stage-badge stage-${latest.stage}`;
 
     // Mobile toggle pill summary
     document.getElementById('toggleSummary').textContent =
-      `Paraná ${fmtNum(latest.height_m)} m · ${STAGE_LABELS[latest.stage] || ''}`;
+      `INA ${fmtNum(latest.height_m)} m · ${STAGE_LABELS[latest.stage] || ''}`;
 
     // Trend badge
     const trendEl = document.getElementById('trendPill');
@@ -161,20 +176,23 @@
     } else if (latest.trend === 'descenso') {
       trendEl.textContent = '↓ En descenso';
       trendEl.className = 'trend-pill trend-down';
-    } else {
+    } else if (latest.trend === 'estacionario' && latest.delta_24h_m != null) {
       trendEl.textContent = '→ Estacionario';
+      trendEl.className = 'trend-pill trend-flat';
+    } else {
+      trendEl.textContent = 'Sin comparación diaria';
       trendEl.className = 'trend-pill trend-flat';
     }
 
     document.getElementById('deltaSub').textContent =
-      `24h: ${fmtSigned(latest.delta_24h_m)} · 72h: ${fmtSigned(latest.delta_72h_m)}`;
+      `1 día: ${fmtSigned(latest.delta_24h_m)} · 3 días: ${fmtSigned(latest.delta_72h_m)}`;
 
     // Progress bar (0m .. 6.5m)
     const pct = Math.max(0, Math.min(100, (latest.height_m / 6.5) * 100));
     document.getElementById('thresholdFill').style.width = `${pct.toFixed(1)}%`;
 
     const genDate = data.generated_at_utc ? data.generated_at_utc.replace('T', ' ').replace('Z', ' UTC') : '—';
-    document.getElementById('generatedAtText').textContent = `Actualizado: ${genDate}`;
+    document.getElementById('generatedAtText').textContent = `Reporte generado: ${genDate}`;
 
     renderSparkline(h.history_90d || [], th, data.satellites);
   }
@@ -194,10 +212,10 @@
     const plotH = H - padT - padB;
 
     const vals = history.map((d) => d.valor);
-    const minV = Math.max(0, Math.floor(Math.min(...vals, thresholds.aguas_bajas_m) - 0.4));
+    const minV = Math.floor(Math.min(...vals, thresholds.aguas_bajas_m) - 0.4);
     const maxV = Math.ceil(Math.max(...vals, thresholds.evacuacion_m + 0.5));
 
-    const xOf = (idx) => padL + (idx / Math.max(1, history.length - 1)) * plotW;
+    const xOf = (idx) => padL + (daysBetween(history[0].date, history[idx].date) / Math.max(1, daysBetween(history[0].date, history.at(-1).date))) * plotW;
     const yOf = (v) => padT + (1 - (v - minV) / Math.max(0.5, maxV - minV)) * plotH;
 
     const ns = 'http://www.w3.org/2000/svg';
@@ -226,11 +244,12 @@
       addEl('line', { x1: padL, x2: W - padR, y1: yE, y2: yE, stroke: '#ef4444', 'stroke-width': 1, 'stroke-dasharray': '3,2', opacity: 0.85 });
     }
 
-    // Area fill under curve
-    const pts = history.map((d, i) => `${xOf(i).toFixed(1)},${yOf(d.valor).toFixed(1)}`);
-    const areaD = `M ${padL},${padT + plotH} L ${pts.join(' L ')} L ${xOf(history.length - 1).toFixed(1)},${padT + plotH} Z`;
-    addEl('path', { d: areaD, fill: 'rgba(0, 229, 255, 0.12)' });
-    addEl('path', { d: `M ${pts.join(' L ')}`, fill: 'none', stroke: '#38bdf8', 'stroke-width': 2, 'stroke-linejoin': 'round' });
+    // Break the line when an observation is absent; no invented daily samples.
+    const path = history.map((d, i) => {
+      const command = i === 0 || daysBetween(history[i - 1].date, d.date) !== 1 ? 'M' : 'L';
+      return `${command} ${xOf(i).toFixed(1)},${yOf(d.valor).toFixed(1)}`;
+    }).join(' ');
+    addEl('path', { d: path, fill: 'none', stroke: '#38bdf8', 'stroke-width': 2, 'stroke-linejoin': 'round' });
 
     // Satellite capture vertical markers
     const satDates = [];
@@ -300,7 +319,8 @@
     if (!data) return;
 
     const bounds = data.aoi.leaflet_bounds;
-    const sat = state.sensor ? data.satellites?.[state.sensor] : null;
+    const sat = sceneList()[state.sceneIndex];
+    updateScenePicker();
 
     // Draw subtle AOI frame
     if (state.aoiRect && map.hasLayer(state.aoiRect)) map.removeLayer(state.aoiRect);
@@ -317,7 +337,7 @@
     if (!sat) {
       noSatNotice.classList.remove('hidden');
       satControlsWrap.classList.add('hidden');
-      document.getElementById('satLagBadge').textContent = 'Pendiente de Action';
+      document.getElementById('satLagBadge').textContent = 'Sin pasada válida';
       return;
     }
 
@@ -342,20 +362,15 @@
     });
 
     // Update satellite lag badge & honesty box
-    const latestDate = data.hydrometry.latest.date;
-    const lagDays = daysBetween(sat.current.date, latestDate);
-    const lagLabel = lagDays <= 0 ? 'Mismo día' : lagDays === 1 ? 'Hace 1 día' : `Hace ${lagDays} días`;
-    document.getElementById('satLagBadge').textContent = `${fmtDayMonth(sat.current.date)} · ${lagLabel}`;
-
-    const deltaH = sat.current.delta_vs_latest_m;
-    const deltaMsg =
-      deltaH == null
-        ? ''
-        : Math.abs(deltaH) < 0.05
-          ? 'Misma altura que la última lectura.'
-          : deltaH > 0
-            ? `<span class="pass-delta-warn">Hoy el río está ${fmtSigned(deltaH)} más alto que en esta pasada.</span>`
-            : `<span class="pass-delta-warn">Hoy el río bajó ${fmtNum(Math.abs(deltaH))} m desde esta pasada.</span>`;
+    const captureTime = Date.parse(sat.current.datetime);
+    const ageDays = Math.floor((Date.now() - captureTime) / 86400000);
+    const lagLabel = !Number.isFinite(ageDays) || ageDays < 0 ? 'Fecha sin verificar' : ageDays === 0 ? 'Hace <1 día' : `Hace ${ageDays} d`;
+    document.getElementById('satLagBadge').textContent = lagLabel;
+    const captureHeight = sat.current.river_height_at_capture_m;
+    const deltaH = Number.isFinite(captureHeight) ? data.hydrometry.latest.height_m - captureHeight : null;
+    const deltaMsg = deltaH == null
+      ? 'Sin lectura diaria del INA para esa fecha.'
+      : `<span class="pass-delta-warn">Diferencia con archivo INA (${fmtShortDate(data.hydrometry.latest.date)}): ${fmtSigned(deltaH)}.</span>`;
 
     const cloudNote =
       state.sensor === 'sentinel2'
@@ -363,16 +378,19 @@
         : ` · Radar todo tiempo (órbita ${sat.orbit?.relative_orbit ?? '—'})`;
 
     document.getElementById('satPassDetail').innerHTML =
-      `<strong>Pasada:</strong> ${fmtShortDate(sat.current.date)} (río en <strong>${fmtNum(sat.current.river_height_at_capture_m)} m</strong>${cloudNote})<br>` +
-      `<strong>Referencia normal:</strong> ${fmtShortDate(sat.baseline.date)} (río en ${fmtNum(sat.baseline.river_height_at_capture_m)} m)<br>` +
-      deltaMsg;
+      `<strong>Pasada:</strong> ${fmtLocalTime(sat.current.datetime)} ARG (INA día: <strong>${fmtNum(sat.current.river_height_at_capture_m)} m</strong>${cloudNote})<br>` +
+      `<strong>Referencia normal:</strong> ${fmtLocalTime(sat.baseline.datetime)} ARG (INA día: ${fmtNum(sat.baseline.river_height_at_capture_m)} m)<br>` +
+      deltaMsg + (data.satellite_status?.[state.sensor] === "failed" || data.satellite_status?.[state.sensor] === "no_usable_scene" ? "<br>Se conserva una pasada previa: sin nueva comparación válida." : "");
 
     // Area metrics
     const m = sat.metrics || {};
     document.getElementById('areaBase').textContent = `${fmtNum(m.baseline_water_km2, 1)} km²`;
     document.getElementById('areaCurr').textContent = `${fmtNum(m.current_water_km2, 1)} km²`;
-    const pctStr = m.pct_change != null ? ` (${m.pct_change >= 0 ? '+' : ''}${fmtNum(m.pct_change, 0)}%)` : '';
-    document.getElementById('areaNew').textContent = `+${fmtNum(m.new_flood_km2, 1)} km²${pctStr}`;
+    document.getElementById('areaNew').textContent = `+${fmtNum(m.new_flood_km2, 1)} km²`;
+    document.getElementById('coverageNote').textContent = Number.isFinite(m.valid_comparison_pct)
+      ? `Cobertura comparable: ${fmtNum(m.valid_comparison_pct, 1)}% · cambio neto: ${fmtSigned(m.net_change_km2).replace(' m', ' km²')} · no extrapolado.`
+      : 'Cobertura comparable no registrada en esta escena.';
+    document.getElementById('chkUnknown').disabled = !sat.files?.unknown_png || state.mode === 'swipe';
 
     // Add overlays based on mode
     const cacheBust = `?v=${encodeURIComponent(data.generated_at_utc || '')}`;
@@ -428,6 +446,9 @@
         pane: 'waterFloodPane',
       }).addTo(map);
     }
+    if (state.showUnknown && sat.files.unknown_png) {
+      state.overlays.unknown = L.imageOverlay(sat.files.unknown_png + cacheBust, bounds, { opacity: op, pane: 'waterFloodPane' }).addTo(map);
+    }
     if (state.showReceded && sat.files.receded_png) {
       state.overlays.receded = L.imageOverlay(sat.files.receded_png + cacheBust, bounds, {
         opacity: op,
@@ -458,12 +479,14 @@
   document.getElementById('btnSensorS1').addEventListener('click', () => {
     if (!state.data?.satellites?.sentinel1) return;
     state.sensor = 'sentinel1';
+    state.sceneIndex = 0;
     renderSatelliteLayers();
   });
 
   document.getElementById('btnSensorS2').addEventListener('click', () => {
     if (!state.data?.satellites?.sentinel2) return;
     state.sensor = 'sentinel2';
+    state.sceneIndex = 0;
     renderSatelliteLayers();
   });
 
@@ -471,13 +494,22 @@
     btn.addEventListener('click', () => {
       if (btn.disabled) return;
       state.mode = btn.dataset.mode;
-      if (data.hydrometry?.latest?.stage === 'aguas_bajas') {
+      if (state.data?.hydrometry?.latest?.stage === 'aguas_bajas') {
         state.showReceded = true;
         document.getElementById('chkReceded').checked = true;
       }
 
       renderSatelliteLayers();
     });
+  });
+
+  document.getElementById('sceneSelect').addEventListener('change', (e) => {
+    state.sceneIndex = Number(e.target.value);
+    renderSatelliteLayers();
+  });
+  document.getElementById('chkUnknown').addEventListener('change', (e) => {
+    state.showUnknown = e.target.checked;
+    renderSatelliteLayers();
   });
 
   document.getElementById('chkFlood').addEventListener('change', (e) => {
@@ -503,7 +535,7 @@
     state.opacity = val / 100;
     document.getElementById('opacityValue').textContent = `${val}%`;
     const eff = state.mode === 'swipe' ? state.opacity * 0.65 : state.mode === 'sar' ? state.opacity * 0.72 : state.opacity;
-    ['permanent', 'flood', 'receded'].forEach((k) => {
+    ['permanent', 'flood', 'receded', 'unknown'].forEach((k) => {
       if (state.overlays[k]) state.overlays[k].setOpacity(eff);
     });
   });
@@ -589,4 +621,22 @@
   }
 
   boot();
+  setInterval(() => { if (state.data) renderHydrometry(state.data); }, 60000);
+  setInterval(async () => {
+    try {
+      const response = await fetch(`data/parana_status.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!response.ok) return;
+      const next = await response.json();
+      if (!state.data || Date.parse(next.generated_at_utc) > Date.parse(state.data.generated_at_utc)) {
+        const selected = sceneList()[state.sceneIndex]?.snapshot_id;
+        state.data = next;
+        state.sensor = next.satellites?.[state.sensor] ? state.sensor : next.recommended_sensor;
+        state.sceneIndex = selected ? Math.max(0, sceneList().findIndex(item => item.snapshot_id === selected)) : 0;
+        renderHydrometry(next);
+        updateSensorButtons(next.satellites);
+        renderSatelliteLayers();
+      }
+    } catch (err) { console.warn('No se pudo renovar el reporte:', err); }
+  }, 10 * 60 * 1000);
 })();
+
