@@ -8,12 +8,15 @@
   const LANDMARKS = [
     { name: 'Paraná', coords: [-31.7305, -60.5135], cls: 'landmark-city' },
     { name: 'Isla Curupí', coords: [-31.7155, -60.5295], cls: 'landmark-water' },
-    { name: 'Costanera Baja / Puerto', coords: [-31.7192, -60.5175], cls: 'landmark-water' },
+    { name: 'Costanera Baja', coords: [-31.7192, -60.5175], cls: 'landmark-water' },
     { name: 'Parque Urquiza', coords: [-31.7245, -60.5330], cls: 'landmark-high' },
     { name: 'Bajada Grande', coords: [-31.7345, -60.5665], cls: 'landmark-water' },
-    { name: 'Llanura aluvial Santa Fe', coords: [-31.6980, -60.5680], cls: 'landmark-water landmark-secondary' },
-    { name: 'Hospital San Roque', coords: [-31.7365, -60.5170], cls: 'landmark-high landmark-secondary' },
+    { name: 'Llanura Santa Fe', coords: [-31.6980, -60.5680], cls: 'landmark-water' },
+    { name: 'Hospital San Roque', coords: [-31.7365, -60.5170], cls: 'landmark-high' },
   ];
+
+  const ASSET_VERSION = '20261231b';
+  const isMobileViewport = () => Boolean(window.matchMedia?.('(max-width: 900px)')?.matches);
 
   const INA_LIVE_SERIES_URL = 'https://alerta.ina.gob.ar/a5/obs/puntual/series/29/observaciones';
 
@@ -299,7 +302,7 @@
     const bar = document.getElementById('risingBar');
     const meta = risingMeta();
     if (!bar) return;
-    if (!meta || !state.data?.hydrometry?.latest) {
+    if (!meta || !state.data?.hydrometry?.latest || (reliefView && isMobileViewport())) {
       bar.classList.add('hidden');
       return;
     }
@@ -388,7 +391,7 @@
       if (!risingCtrl) {
         const loader = typeof window.__loadRisingWaterModule === 'function'
           ? window.__loadRisingWaterModule
-          : () => import('./rising_water.mjs');
+          : () => import(`./rising_water.mjs?v=${ASSET_VERSION}`);
         const mod = await loader();
         risingCtrl = mod.createRisingWaterController({
           onReady: () => {
@@ -528,8 +531,9 @@
     const leafletContainer = map.getContainer();
     leafletContainer.inert = active;
     leafletContainer.setAttribute('aria-hidden', String(active));
-    document.getElementById('reliefCaption').classList.toggle('hidden', !active);
+    document.getElementById('reliefCaption').classList.toggle('hidden', !active || isMobileViewport());
     document.body.classList.toggle('relief-active', active);
+    if (active && isMobileViewport()) stopRisingPlayback();
     renderSatelliteLayers();
     reliefButton.setAttribute('aria-pressed', String(active));
     reliefLabel.textContent = active ? 'Volver a 2D' : 'Relieve 3D';
@@ -554,7 +558,7 @@
     reliefLabel.textContent = 'Cargando 3D…';
     setReliefWarning();
     try {
-      const { createReliefView } = await import('./relief.mjs');
+      const { createReliefView } = await import(`./relief.mjs?v=${ASSET_VERSION}`);
       const center = map.getCenter();
       reliefView = await createReliefView({
         container: reliefMap,

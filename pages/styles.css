@@ -1201,10 +1201,10 @@ body:has(.rising-bar:not(.hidden)) .relief-caption {
 .swatch-canopy { background: #245658; border: 1px solid #5eead4; }
 .swatch-veg { background: #2e5d34; border: 1px solid #65a30d; }
 @media (max-width: 900px) {
-  /* Mobile clean-up: remove oversized bottom caption and keep rising bar hidden while HUD panel is open */
+  /* Mobile clean-up: hide BOTH bottom overlays in 3D view, and hide rising bar while HUD panel is open */
   .relief-caption { display: none !important; }
+  body.relief-active .rising-bar,
   body:not(.panel-collapsed) .rising-bar { display: none !important; }
-  body.relief-active .rising-bar { bottom: 10px; }
 
   .rising-bar {
     left: 50%;
@@ -1235,13 +1235,25 @@ body:has(.rising-bar:not(.hidden)) .relief-caption {
   .rising-actions { flex-direction: row; }
   .rising-chip { padding: 6px 9px; font-size: 11px; }
 
-  /* Smaller, cleaner landmark chips on mobile & hide secondary labels to prevent overlap */
+  /* Compact, crisp landmark chips on mobile (all names readable, much smaller footprint) */
   .landmark-chip {
-    font-size: 9.5px;
-    padding: 2px 6px;
-    border-radius: 6px;
+    font-size: 8.5px !important;
+    line-height: 1.1 !important;
+    padding: 1.5px 5px !important;
+    border-radius: 6px !important;
+    letter-spacing: 0 !important;
+    background: rgba(10, 16, 28, 0.72) !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
   }
-  .landmark-secondary { display: none !important; }
+  .landmark-chip.landmark-city {
+    font-size: 9.5px !important;
+    padding: 2px 6px !important;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5) !important;
+  }
+  .terrain-marker .landmark-chip {
+    transform: scale(0.84) !important;
+    transform-origin: center center;
+  }
 
   /* Keep map attribution compact on small screens */
   .leaflet-control-attribution {

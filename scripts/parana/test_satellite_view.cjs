@@ -275,9 +275,12 @@ test('syncLiveInaHydrometry updates height, Phase 2 card, and rising water canva
   assert.equal(frames.at(-1)[0], 6.02);
 });
 
-test('mobile CSS hides oversized bottom captions, hides rising bar when panel is open, and slims landmarks', () => {
+test('mobile CSS hides BOTH bottom boxes in 3D view, hides rising bar when panel is open, and shrinks landmark chips', () => {
   const css = fs.readFileSync(path.join(__dirname, '../../pages/styles.css'), 'utf8');
   assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*\.relief-caption\s*\{\s*display:\s*none\s*!important;/);
-  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*body:not\(\.panel-collapsed\)\s*\.rising-bar\s*\{\s*display:\s*none\s*!important;/);
-  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*\.landmark-secondary\s*\{\s*display:\s*none\s*!important;/);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*body\.relief-active\s+\.rising-bar,[\s\S]*body:not\(\.panel-collapsed\)\s+\.rising-bar\s*\{\s*display:\s*none\s*!important;/);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*\.landmark-chip\s*\{[\s\S]*font-size:\s*8\.5px\s*!important;/);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*\.terrain-marker\s+\.landmark-chip\s*\{[\s\S]*transform:\s*scale\(0\.84\)\s*!important;/);
+  assert.match(html, /styles\.css\?v=/);
+  assert.match(html, /app\.js\?v=/);
 });
