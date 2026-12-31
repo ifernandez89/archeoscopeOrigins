@@ -181,8 +181,8 @@ export async function createReliefView({
       minZoom: 9, maxZoom: 17, maxPitch: 75,
       renderWorldCopies: false,
       attributionControl: {
-        compact: false,
-        customAttribution: 'Sentinel / Copernicus · detección ArcheoScope Origins',
+        compact: true,
+        customAttribution: 'Sentinel / Copernicus · ArcheoScope Origins',
       },
     });
     map.addControl(new lib.NavigationControl({ visualizePitch: true }), 'top-right');

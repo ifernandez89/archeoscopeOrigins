@@ -92,11 +92,18 @@ class HydroAtlasTests(unittest.TestCase):
         # Confirmed 5.60m cols (18..21) are flooded
         self.assertTrue(est_rise[20, 19])
 
-        # Target above atlas max (6.50m > 6.00m) caps honestly
+        # Target above DEM extension ceiling (6.80m > 6.50m) caps honestly
         _, meta_cap = estimate_water_change(
-            curr_516, valid, 5.16, 6.50, heights, min_wet, dem, dem_river, 0.001
+            curr_516, valid, 5.16, 6.80, heights, min_wet, dem, dem_river, 0.001
         )
         self.assertTrue(meta_cap["extrapolated_capped"])
+
+        # Target slightly above empirical max (6.15m > 6.00m) extends smoothly via DEM without touching bluffs
+        est_ext, meta_ext = estimate_water_change(
+            curr_516, valid, 5.16, 6.15, heights, min_wet, dem, dem_river, 0.001
+        )
+        self.assertTrue(meta_ext.get("dem_extended_above_atlas"))
+        self.assertFalse(est_ext[:, 28:].any())
 
     def test_estimate_recession_when_river_drops(self):
         stages, dem, dem_river = _synthetic_stage_ladder()

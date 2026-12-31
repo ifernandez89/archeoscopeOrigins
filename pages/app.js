@@ -9,11 +9,13 @@
     { name: 'Paraná', coords: [-31.7305, -60.5135], cls: 'landmark-city' },
     { name: 'Isla Curupí', coords: [-31.7155, -60.5295], cls: 'landmark-water' },
     { name: 'Costanera Baja / Puerto', coords: [-31.7192, -60.5175], cls: 'landmark-water' },
-    { name: 'Parque Urquiza (Barranca)', coords: [-31.7245, -60.5330], cls: 'landmark-high' },
+    { name: 'Parque Urquiza', coords: [-31.7245, -60.5330], cls: 'landmark-high' },
     { name: 'Bajada Grande', coords: [-31.7345, -60.5665], cls: 'landmark-water' },
-    { name: 'Llanura aluvial Santa Fe', coords: [-31.6980, -60.5680], cls: 'landmark-water' },
-    { name: 'Hospital San Roque', coords: [-31.7365, -60.5170], cls: 'landmark-high' },
+    { name: 'Llanura aluvial Santa Fe', coords: [-31.6980, -60.5680], cls: 'landmark-water landmark-secondary' },
+    { name: 'Hospital San Roque', coords: [-31.7365, -60.5170], cls: 'landmark-high landmark-secondary' },
   ];
+
+  const INA_LIVE_SERIES_URL = 'https://alerta.ina.gob.ar/a5/obs/puntual/series/29/observaciones';
 
   const STAGE_LABELS = {
     evacuacion: 'Evacuación',
@@ -31,9 +33,157 @@
     risingPlaying: false,
     risingPlayTimer: null,
     risingPlayIdx: 0,
+    liveInaSynced: false,
     overlays: {},
     aoiRect: null,
   };
+
+  function toArgDateISO(isoTs) {
+    const d = new Date(isoTs);
+    if (!Number.isFinite(d.getTime())) return null;
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Argentina/Buenos_Aires',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+    }).formatToParts(d);
+    const getP = (t) => parts.find((p) => p.type === t)?.value;
+    return `${getP('year')}-${getP('month')}-${getP('day')}`;
+  }
+
+  // Merge fresh live readings from INA Alerta5 API (CORS: *) into loaded data so the
+  // displayed height, 90d curve, Phase 2 card, and rising water layer always reflect today.
+  function applyLiveInaObservations(data, rawObs) {
+    const rows = Array.isArray(rawObs) ? rawObs : rawObs?.observaciones;
+    if (!Array.isArray(rows) || !rows.length || !data?.hydrometry?.latest) return false;
+
+    const nowMs = Date.now();
+    const cleaned = [];
+    for (const r of rows) {
+      const fval = Number(r?.valor);
+      const ts = r?.timestart;
+      if (!Number.isFinite(fval) || fval < -2 || fval > 12 || !ts) continue;
+      const tMs = Date.parse(ts);
+      if (!Number.isFinite(tMs) || tMs > nowMs + 6 * 3600 * 1000) continue;
+      const day = toArgDateISO(ts);
+      if (!day) continue;
+      cleaned.push({
+        date: day,
+        timestart: ts,
+        timeupdate: r.timeupdate || '',
+        valor: Math.round(fval * 100) / 100,
+        tMs,
+      });
+    }
+    if (!cleaned.length) return false;
+
+    cleaned.sort((a, b) => (a.tMs - b.tMs) || a.timeupdate.localeCompare(b.timeupdate));
+    const byDateMap = new Map();
+    for (const item of cleaned) byDateMap.set(item.date, item);
+
+    const freshLatest = cleaned[cleaned.length - 1];
+    const currLatest = data.hydrometry.latest;
+    const currMs = Date.parse(currLatest.timestart || `${currLatest.date}T03:00:00Z`) || 0;
+    const isNewer = freshLatest.tMs > currMs
+      || (freshLatest.date >= currLatest.date && Math.abs(freshLatest.valor - currLatest.valor) >= 0.005);
+
+    const ceroIgn = Number(data.hydrometry.cero_ign_m ?? 9.432);
+    const th = data.hydrometry.thresholds || {};
+
+    // Merge fresh daily values into history_90d
+    const histMap = new Map();
+    for (const pt of (data.hydrometry.history_90d || [])) {
+      histMap.set(pt.date, pt);
+    }
+    for (const [day, item] of byDateMap.entries()) {
+      histMap.set(day, {
+        date: day,
+        valor: item.valor,
+        cota_ign: Math.round((item.valor + ceroIgn) * 100) / 100,
+      });
+    }
+    const mergedHist = [...histMap.values()].sort((a, b) => a.date.localeCompare(b.date));
+    data.hydrometry.history_90d = mergedHist.slice(-90);
+
+    if (!isNewer) return false;
+
+    const valDaysAgo = (days) => {
+      const target = new Date(`${freshLatest.date}T00:00:00Z`);
+      target.setUTCDate(target.getUTCDate() - days);
+      const iso = target.toISOString().slice(0, 10);
+      return histMap.get(iso)?.valor ?? null;
+    };
+    const hNow = freshLatest.valor;
+    const p1 = valDaysAgo(1);
+    const p3 = valDaysAgo(3);
+    const p7 = valDaysAgo(7);
+    const d24 = p1 != null ? Math.round((hNow - p1) * 100) / 100 : currLatest.delta_24h_m;
+    const d72 = p3 != null ? Math.round((hNow - p3) * 100) / 100 : currLatest.delta_72h_m;
+    const d7d = p7 != null ? Math.round((hNow - p7) * 100) / 100 : currLatest.delta_7d_m;
+
+    const trend = d24 != null
+      ? (d24 > 0.015 ? 'ascenso' : d24 < -0.015 ? 'descenso' : 'estacionario')
+      : currLatest.trend;
+    const stage = hNow >= (th.evacuacion_m ?? 5.0) ? 'evacuacion'
+      : hNow >= (th.alerta_m ?? 4.7) ? 'alerta'
+      : hNow <= (th.aguas_bajas_m ?? 1.61) ? 'aguas_bajas' : 'normal';
+
+    data.hydrometry.latest = {
+      ...currLatest,
+      height_m: hNow,
+      cota_ign_m: Math.round((hNow + ceroIgn) * 100) / 100,
+      date: freshLatest.date,
+      timestart: freshLatest.timestart,
+      timeupdate: freshLatest.timeupdate || currLatest.timeupdate,
+      trend,
+      stage,
+      delta_24h_m: d24,
+      delta_72h_m: d72,
+      delta_7d_m: d7d,
+    };
+    data.hydrometry_status = 'live';
+
+    // Keep Phase 2 metadata aligned with the live height
+    if (data.hydro_dynamic?.rising_surface) {
+      data.hydro_dynamic.rising_surface.latest_height_m = hNow;
+      data.hydro_dynamic.rising_surface.latest_date = freshLatest.date;
+    }
+    if (data.hydro_dynamic?.by_sensor) {
+      for (const entry of Object.values(data.hydro_dynamic.by_sensor)) {
+        if (!entry || entry.reference_height_m == null) continue;
+        entry.target_height_m = hNow;
+        entry.target_date = freshLatest.date;
+        entry.delta_m = Math.round((hNow - Number(entry.reference_height_m)) * 100) / 100;
+      }
+    }
+    return true;
+  }
+
+  async function syncLiveInaHydrometry() {
+    if (!state.data?.hydrometry?.latest) return;
+    try {
+      const now = new Date();
+      const start = new Date(now.getTime() - 14 * 86400000).toISOString().slice(0, 10);
+      const end = new Date(now.getTime() + 2 * 86400000).toISOString().slice(0, 10);
+      const url = `${INA_LIVE_SERIES_URL}?timestart=${start}&timeend=${end}`;
+      const resp = await fetch(url, { cache: 'no-store' });
+      if (!resp.ok) return;
+      const raw = await resp.json();
+      const changed = applyLiveInaObservations(state.data, raw);
+      state.liveInaSynced = true;
+      if (changed) {
+        if (!state.risingManual && !state.risingPlaying) {
+          state.risingHeightM = state.data.hydrometry.latest.height_m;
+          state.risingDate = state.data.hydrometry.latest.date;
+        }
+        renderHydrometry(state.data);
+        renderSatelliteLayers();
+        refreshRisingCanvasOnly();
+      } else {
+        updateRisingBarUI();
+      }
+    } catch (err) {
+      console.warn('INA en vivo no disponible; se conserva reporte en caché:', err);
+    }
+  }
 
   // Real-time literal rising-water canvas controller (loaded lazily in browser)
   let risingCtrl = null;
@@ -174,8 +324,8 @@
     const isToday = !state.risingManual && !state.risingPlaying && Math.abs(h - latest.height_m) < 0.015;
     const dLbl = document.getElementById('risingDateLabel');
     if (dLbl) {
-      if (isToday) dLbl.textContent = `${fmtDayMonth(latest.date)} · Hoy INA`;
-      else if (state.risingDate) dLbl.textContent = `${fmtDayMonth(state.risingDate)} · Medición INA`;
+      if (isToday) dLbl.textContent = `${fmtDayMonth(latest.date)} · ${state.liveInaSynced ? 'En vivo INA' : 'Hoy INA'}`;
+      else if (state.risingDate) dLbl.textContent = `${fmtDayMonth(state.risingDate)} · INA`;
       else if (h > latest.height_m + 0.015) dLbl.textContent = `Proyección +${fmtNum(h - latest.height_m, 2)} m`;
       else dLbl.textContent = 'Cota proyectada';
     }
@@ -856,6 +1006,8 @@
       renderHydrometry(data);
       renderSatelliteLayers();
       initRisingSurface(data);
+      // Immediately fetch live INA / Prefectura reading (CORS-open) so height & water match Copernicus
+      syncLiveInaHydrometry();
     } catch (err) {
       console.error('Error cargando datos del río Paraná:', err);
       document.getElementById('stageBadge').textContent = 'Error de carga';
@@ -865,6 +1017,7 @@
 
   boot();
   setInterval(() => { if (state.data) renderHydrometry(state.data); }, 60000);
+  setInterval(() => { syncLiveInaHydrometry(); }, 5 * 60 * 1000);
   setInterval(async () => {
     try {
       const response = await fetch(`data/parana_status.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -875,6 +1028,7 @@
         renderHydrometry(next);
         renderSatelliteLayers();
         initRisingSurface(next);
+        syncLiveInaHydrometry();
       }
     } catch (err) { console.warn('No se pudo renovar el reporte:', err); }
   }, 10 * 60 * 1000);

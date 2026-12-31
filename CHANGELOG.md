@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Monitor Paraná — Sincronización INA en tiempo real (> 6 m) y limpieza de UI móvil (2026-12-31)
+
+- **Hidrometría en tiempo real desde el navegador (`pages/app.js`):** al abrir el visor (y cada 5 minutos) consulta directamente la API oficial de **INA Alerta5 / Prefectura** (`alerta.ina.gob.ar/a5/obs/puntual/series/29/observaciones`, CORS abierto `*`) para reflejar al instante la última lectura del día (por ej. `6,02 m` junto con Copernicus), actualizando la altura, el gráfico de 90 días, la tarjeta de proyección Fase 2 y el nivel de agua literal sobre el mapa 2D/3D sin esperar al cron de GitHub Actions. Además se duplicó la frecuencia del respaldo estático INA en `.github/workflows/parana-pages.yml` (cada 2 h).
+- **Extensión controlada por encima de 6,00 m (`scripts/parana/hydro_atlas.py`, atlas `v3`):** extiende la superficie continua `onset_surface.png` y la proyección Fase 2 desde el techo empírico (`5,96 m`) hasta **`6,50 m`** mediante conectividad hidráulica sobre **Copernicus DEM GLO-30** (con guarda estricta de barrancas altas), permitiendo proyectar crecidas por encima de 6 m en vivo.
+- **Limpieza de la interfaz móvil (`pages/styles.css`, `pages/relief.mjs`, `pages/app.js`):** eliminada la caja inferior gigante `#reliefCaption` en móviles (`≤ 900 px`), ocultada la barra inferior `#risingBar` mientras el panel lateral está abierto, compactada en una sola fila delgada sin saltos de línea ni ticks sobrantes al ver el mapa, atribuciones compactas en 2D y 3D (`compact: true`) y etiquetas geográficas reducidas ocultando referencias secundarias en pantallas angostas.
+- **Pruebas:** `10/10` Python (`test_hydro_atlas.py` cubre extensión DEM `> 6 m` con guarda de barrancas) y `19/19` Node (`test_satellite_view.cjs` valida sincronización en vivo `5,81 m → 6,02 m` y reglas CSS móviles).
+
 ### Monitor Paraná — Interfaz directa sin selectores, últimos datos automáticos y vegetación NDVI bajo sombreado 3D (2026-12-30)
 
 - Simplificada la interfaz del visor (`pages/index.html`, `pages/app.js`, `pages/styles.css`): eliminados todos los selectores manuales de sensor (`Sentinel-1`/`Sentinel-2`), pasadas históricas, modos (`Máscara`/`Antes-Después`/`Radar`), checkboxes de capas, opacidad y fondos. El monitor presenta automáticamente los **últimos datos más actualizados** de INA y satélites junto a los cálculos Fase 2, dejando únicamente la vista **2D / Relieve 3D**, **Centrar** y la barra de avance **medición a medición** (`▶ Creciente`, slider de cota y botón `Hoy`).

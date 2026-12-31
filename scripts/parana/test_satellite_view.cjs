@@ -41,7 +41,7 @@ const report = (s1, s2, generated = '2026-12-30T15:00:00Z', recommended = null) 
   satellite_history: { sentinel1: s1, sentinel2: s2 },
 });
 
-async function harness(data, { risingModule } = {}) {
+async function harness(data, { risingModule, liveInaRows } = {}) {
   function element() {
     const classes = new Set(), handlers = {};
     return {
@@ -101,7 +101,13 @@ async function harness(data, { risingModule } = {}) {
     requestAnimationFrame: cb => cb(),
     setInterval: (cb, ms) => { intervals.set(ms, cb); return ms; },
     clearInterval: id => intervals.delete(id),
-    fetch: async () => ({ ok: true, json: async () => current }),
+    fetch: async (url) => {
+      if (String(url).includes('alerta.ina.gob.ar')) {
+        if (liveInaRows) return { ok: true, json: async () => liveInaRows };
+        return { ok: false, status: 503 };
+      }
+      return { ok: true, json: async () => current };
+    },
     console,
   };
   vm.runInNewContext(app, ctx);
@@ -222,4 +228,56 @@ test('desktop HUD can be hidden to the left and restored cleanly', async () => {
   assert(!ui.get('hudPanel').classes.has('collapsed'));
   assert(!ui.body.classes.has('panel-collapsed'));
   assert.equal(ui.get('hudPanel').inert, false);
+});
+
+test('syncLiveInaHydrometry updates height, Phase 2 card, and rising water canvas to live 6.02 m reading', async () => {
+  const frames = [];
+  let ready = false;
+  const risingModule = {
+    createRisingWaterController() {
+      return {
+        canvas: { style: {} },
+        isReady: () => ready,
+        async loadSurface() { ready = true; return true; },
+        renderAtHeight(h, opts) { frames.push([h, opts.style]); return { wetPixels: 100 }; },
+      };
+    },
+  };
+  const staleData = {
+    ...report([scene('r1', 'sentinel1')], [scene('o1', 'sentinel2')]),
+    hydro_dynamic: {
+      status: 'ready',
+      rising_surface: { url: 'data/hydro_dynamic/onset_surface.png', min_m: 2.7, max_m: 6.5, latest_height_m: 5.81 },
+      by_sensor: {
+        sentinel1: {
+          mode: 'expansion',
+          snapshot_id: 'r1',
+          reference_height_m: 5.13,
+          reference_scene_date: '2026-12-18',
+          target_height_m: 5.81,
+          delta_m: 0.68,
+          estimated_area_km2: 34.46,
+          estimated_png: 'data/hydro_dynamic/estimated_sentinel1.png',
+        },
+      },
+    },
+  };
+  const liveInaRows = [
+    { timestart: '2026-12-30T03:00:00.000Z', timeupdate: '2026-12-30T14:47:21.197Z', valor: 5.81 },
+    { timestart: '2026-12-31T03:00:00.000Z', timeupdate: '2026-12-31T14:42:58.659Z', valor: 6.0 },
+    { timestart: '2026-12-31T03:09:00.000Z', timeupdate: '2026-12-31T13:42:44.870Z', valor: 6.02 },
+  ];
+  const ui = await harness(staleData, { risingModule, liveInaRows });
+  assert.equal(ui.get('heightValue').textContent, '6,02');
+  assert.match(ui.get('hdTitle').textContent, /6,02 m/);
+  assert.equal(ui.get('risingHeightLabel').textContent, '6,02 m');
+  assert.match(ui.get('risingDateLabel').textContent, /En vivo INA/);
+  assert.equal(frames.at(-1)[0], 6.02);
+});
+
+test('mobile CSS hides oversized bottom captions, hides rising bar when panel is open, and slims landmarks', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../../pages/styles.css'), 'utf8');
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*\.relief-caption\s*\{\s*display:\s*none\s*!important;/);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*body:not\(\.panel-collapsed\)\s*\.rising-bar\s*\{\s*display:\s*none\s*!important;/);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*\.landmark-secondary\s*\{\s*display:\s*none\s*!important;/);
 });

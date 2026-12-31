@@ -8,9 +8,9 @@ on:
       - "scripts/parana/**"
       - ".github/workflows/parana-pages.yml"
   schedule:
-    # Argentina UTC-3: INA cada 3 h; búsqueda satelital cada 6 h.
+    # Argentina UTC-3: INA cada 2 h; búsqueda satelital completa cada 6 h.
     - cron: "15 1,7,13,19 * * *"
-    - cron: "15 4,10,16,22 * * *"
+    - cron: "15 3,5,9,11,15,17,21,23 * * *"
   workflow_dispatch:
 
 permissions:
@@ -62,7 +62,7 @@ jobs:
 
       - name: Actualizar hidrometría INA y recortes satelitales Sentinel-1/2 (COG)
         run: |
-          if [[ "${{ github.event.schedule }}" == "15 4,10,16,22 * * *" ]]; then
+          if [[ "${{ github.event.schedule }}" == "15 3,5,9,11,15,17,21,23 * * *" ]]; then
             python scripts/parana/update_parana_water.py --out pages/data --skip-satellite
           else
             python scripts/parana/update_parana_water.py --out pages/data

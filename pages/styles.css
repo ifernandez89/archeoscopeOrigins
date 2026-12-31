@@ -1127,6 +1127,7 @@ body:has(.rising-bar:not(.hidden)) .relief-caption {
   font-family: var(--font-mono);
   font-size: 13.5px;
   color: #f3d5a5;
+  white-space: nowrap;
 }
 .rising-stage-pill {
   font-size: 10px;
@@ -1200,16 +1201,54 @@ body:has(.rising-bar:not(.hidden)) .relief-caption {
 .swatch-canopy { background: #245658; border: 1px solid #5eead4; }
 .swatch-veg { background: #2e5d34; border: 1px solid #65a30d; }
 @media (max-width: 900px) {
+  /* Mobile clean-up: remove oversized bottom caption and keep rising bar hidden while HUD panel is open */
+  .relief-caption { display: none !important; }
+  body:not(.panel-collapsed) .rising-bar { display: none !important; }
+  body.relief-active .rising-bar { bottom: 10px; }
+
   .rising-bar {
     left: 50%;
     bottom: 10px;
-    max-width: calc(100vw - 20px);
-    padding: 8px 10px;
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    padding: 6px 9px;
     gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+    border-radius: 12px;
   }
-  .rising-slider-wrap { min-width: 180px; }
+  .rising-play-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  #risingPlayText { display: none; }
+  .rising-slider-wrap {
+    min-width: 0;
+    gap: 2px;
+  }
+  .rising-meta {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .rising-height { font-size: 12.5px; }
+  .rising-ticks,
+  .rising-stage-pill { display: none; }
   .rising-actions { flex-direction: row; }
-  body:has(.rising-bar:not(.hidden)) .relief-caption { bottom: 200px; }
+  .rising-chip { padding: 6px 9px; font-size: 11px; }
+
+  /* Smaller, cleaner landmark chips on mobile & hide secondary labels to prevent overlap */
+  .landmark-chip {
+    font-size: 9.5px;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .landmark-secondary { display: none !important; }
+
+  /* Keep map attribution compact on small screens */
+  .leaflet-control-attribution {
+    font-size: 8.5px !important;
+    max-width: 60vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }

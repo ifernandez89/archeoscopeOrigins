@@ -30,10 +30,11 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-ATLAS_VERSION = "v2"
+ATLAS_VERSION = "v3"
 ATLAS_MIN_DELTA_M = 0.15
 HIGH_GROUND_MARGIN_M = 10.0
 RISING_SURFACE_MAX_WIDTH = 700
+ATLAS_DEM_EXTEND_MAX_M = 6.50
 
 # Target stage ladder (meters on Puerto Parana PNA gauge) spanning normal waters through
 # extreme flood (2016-2026). Prefers recent 2023-2026 scenes when available in a bin,
@@ -239,7 +240,30 @@ def estimate_water_change(
                 chosen = band_idx[np.argpartition(score, min(k_take - 1, band_idx.size - 1))[:k_take]]
                 interpolated.ravel()[chosen] = True
 
-        raw_est = confirmed | interpolated
+        # Tier 3: Controlled hydraulic DEM extension above empirical atlas max (e.g. > 5.96 m up to 6.50 m)
+        dem_extended = np.zeros_like(current_water, dtype=bool)
+        if float(h_target) > h_max + 0.02 and has_dem:
+            h_ext_target = min(float(h_target), ATLAS_DEM_EXTEND_MAX_M)
+            base_wet_at_max = current_water | confirmed | interpolated
+            edge_at_max = base_wet_at_max & (~ndimage.binary_erosion(base_wet_at_max, iterations=2))
+            edge_elevs = dem_m[edge_at_max & np.isfinite(dem_m)]
+            if edge_elevs.size >= 20:
+                ref_dem = float(np.percentile(edge_elevs, 60))
+                extra_rise = h_ext_target - h_max
+                dem_cand = (
+                    (~current_water)
+                    & (~confirmed)
+                    & (~interpolated)
+                    & valid_mask
+                    & lowland_guard
+                    & np.isfinite(dem_m)
+                    & (dem_m <= ref_dem + extra_rise)
+                )
+                dem_extended = _connected_to_seed(dem_cand, base_wet_at_max, bridge_px=2)
+                base_meta["dem_extended_above_atlas"] = True
+                base_meta["extrapolated_capped"] = float(h_target) > ATLAS_DEM_EXTEND_MAX_M + 0.02
+
+        raw_est = confirmed | interpolated | dem_extended
         connected = _connected_to_seed(raw_est, current_water, bridge_px=2)
         cleaned = _remove_small_components(connected, min_pixels=6)
 
@@ -483,6 +507,22 @@ def build_continuous_onset_surface(
         ranks[order] = np.linspace(0.02, 1.0, band_idx.size, dtype=np.float32)
         onset.ravel()[band_idx] = h_prev + ranks * (h_curr - h_prev)
         prev_wet |= band
+
+    # Controlled DEM-guided hydraulic extension above empirical h_max up to ATLAS_DEM_EXTEND_MAX_M (6.50 m)
+    # so live floods exceeding the highest cloud-free Sentinel-2 stage (e.g., 6.02 m > 5.96 m) keep advancing.
+    if has_dem and h_max < ATLAS_DEM_EXTEND_MAX_M - 0.05 and prev_wet.any():
+        edge_at_max = prev_wet & (~ndimage.binary_erosion(prev_wet, iterations=2))
+        edge_elevs = dem_m[edge_at_max & np.isfinite(dem_m)]
+        if edge_elevs.size >= 20:
+            ref_dem = float(np.percentile(edge_elevs, 60))
+            max_extra = ATLAS_DEM_EXTEND_MAX_M - h_max
+            ext_cand = (~prev_wet) & lowland_guard & np.isfinite(dem_m) & (dem_m <= ref_dem + max_extra)
+            ext_conn = _connected_to_seed(ext_cand, prev_wet, bridge_px=2)
+            ext_conn = _remove_small_components(ext_conn, min_pixels=6)
+            ext_idx = np.flatnonzero(ext_conn)
+            if ext_idx.size > 0:
+                extra_h = np.clip(dem_m.ravel()[ext_idx] - ref_dem, 0.02, max_extra)
+                onset.ravel()[ext_idx] = h_max + extra_h
 
     return onset, canopy_valid
 
@@ -914,6 +954,10 @@ def compute_hydro_dynamic_for_archive(
         dem_m=dem_m if has_dem else None,
         dem_river_m=atlas_arrays["dem_river_m"] if has_dem else None,
     )
+    finite_onset = onset_m[np.isfinite(onset_m)]
+    surface_max_m = max(h_max, float(finite_onset.max())) if finite_onset.size > 0 else h_max
+    surface_max_m = min(ATLAS_DEM_EXTEND_MAX_M, round(surface_max_m, 2))
+
     turb_for_surface = (
         turbidity_u8
         if turbidity_u8 is not None and turbidity_u8.shape == onset_m.shape
@@ -925,13 +969,14 @@ def compute_hydro_dynamic_for_archive(
         turbidity_u8=turb_for_surface,
         canopy_flag=canopy_only_flag,
         h_min=h_min,
-        h_max=h_max,
+        h_max=surface_max_m,
         out_path=surface_png,
     )
     rising_surface = {
         "url": "data/" + surface_png.relative_to(out_dir).as_posix(),
         "min_m": round(h_min, 2),
-        "max_m": round(h_max, 2),
+        "max_m": round(surface_max_m, 2),
+        "empirical_max_m": round(h_max, 2),
         "width": int(surf_w),
         "height": int(surf_h),
         "latest_height_m": round(h_target, 2),
