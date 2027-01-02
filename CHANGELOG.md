@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Cydonia — revisión interna de MARS-005 (2027-01-02)
+
+- Incorporamos el contraste de la geometría de Torun, los montículos de la Ciudad y siete ventanas regionales MOLA. [Método y límites](benchmarks/mars005/review/README.md).
+- Reprodujimos el ajuste de seis puntos y comprobamos su sensibilidad a la selección de centros. La [lámina de B](benchmarks/mars005/review/punto-b.png) distingue la referencia visual de la posición calculada retrospectivamente.
+- El análisis permanece separado de Pages. Esta entrega no modifica la interfaz ni activa un despliegue.
+
 ### Monitor Paraná — Sincronización INA en tiempo real (> 6 m) y limpieza de UI móvil (2026-12-31)
 
 - **Hidrometría en tiempo real desde el navegador (`pages/app.js`):** al abrir el visor (y cada 5 minutos) consulta directamente la API oficial de **INA Alerta5 / Prefectura** (`alerta.ina.gob.ar/a5/obs/puntual/series/29/observaciones`, CORS abierto `*`) para reflejar al instante la última lectura del día (por ej. `6,02 m` junto con Copernicus), actualizando la altura, el gráfico de 90 días, la tarjeta de proyección Fase 2 y el nivel de agua literal sobre el mapa 2D/3D sin esperar al cron de GitHub Actions. Además se duplicó la frecuencia del respaldo estático INA en `.github/workflows/parana-pages.yml` (cada 2 h).

@@ -1,0 +1,1378 @@
+{
+  "campaign": "MARS-004",
+  "hrsc_da4_sha256": "1ff3bac8af184551238869ec0125916c7d7941cce9829925a1cfcc182006f0e1",
+  "landmarks": {
+    "D&M_origins": {
+      "S003_summit_1500m": {
+        "lat": 40.399177214685935,
+        "lon": -9.542292305622583,
+        "offset_m": 1030.7764064044152
+      },
+      "S003_summit_1000m": {
+        "lat": 40.398333637234664,
+        "lon": -9.541190339834948,
+        "offset_m": 996.2429422585637
+      },
+      "S003_catalog_MOLA": {
+        "lat": 40.40321,
+        "lon": -9.51974
+      },
+      "D&M_mosaic_PIA04745": {
+        "lat": 40.411409087729304,
+        "lon": -9.537223499162
+      },
+      "S003_centroid_25pct": {
+        "lat": 40.40599761615878,
+        "lon": -9.536827151470414
+      }
+    },
+    "Face_targets": {
+      "Face_S002_summit": {
+        "lat": 40.739982505000114,
+        "lon": -9.458679331783781,
+        "offset_m": 403.11288741492746
+      },
+      "Face_S002_centroid_25pct": {
+        "lat": 40.746507722030096,
+        "lon": -9.464182868685295
+      },
+      "Face_S002_catalog": {
+        "lat": 40.74697,
+        "lon": -9.45723
+      }
+    },
+    "City_targets": {
+      "CitySquare_HRSC_12m": {
+        "lat": 40.582655310337756,
+        "lon": -9.842051712581295
+      },
+      "City_S004_MainPyramid": {
+        "lat": 40.62197,
+        "lon": -9.81662
+      },
+      "City_cluster_centroid": {
+        "lat": 40.595403999999995,
+        "lon": -9.861932
+      }
+    },
+    "Tholus": {
+      "lat": 40.64540605995524,
+      "lon": -8.730656659682843,
+      "mola_peak_m": -4064.0,
+      "mola_relief_m": 140.0,
+      "verification": "Photographically matched to Hancock p.209 Viking diagram (11 o'clock impact crater + concentric dome) across Viking MDIM21, THEMIS 100m, and MOLA 463m."
+    }
+  },
+  "macro_triangulation": {
+    "S003_summit_1500m": {
+      "origin": {
+        "lat": 40.399177214685935,
+        "lon": -9.542292305622583,
+        "offset_m": 1030.7764064044152
+      },
+      "Face": {
+        "km": 20.547791281322965,
+        "bearing": 10.529588113706192
+      },
+      "CitySquare": {
+        "km": 17.344775604487825,
+        "bearing": 308.92558874079083
+      },
+      "Tholus": {
+        "km": 39.37301696738848,
+        "bearing": 67.97995189891822
+      },
+      "angle_City_DM_Face_deg": 61.604,
+      "angle_Face_DM_Tholus_deg": 57.45,
+      "angle_City_DM_Tholus_deg": 119.054,
+      "err_left_from_60_deg": 1.604,
+      "err_right_from_60_deg": 2.55,
+      "max_err_from_60_deg": 2.55,
+      "err_span_from_120_deg": 0.946,
+      "cardinal_offset_DM_to_Face_deg": 10.53
+    },
+    "S003_summit_1000m": {
+      "origin": {
+        "lat": 40.398333637234664,
+        "lon": -9.541190339834948,
+        "offset_m": 996.2429422585637
+      },
+      "Face": {
+        "km": 20.587940965960783,
+        "bearing": 10.368778281183719
+      },
+      "CitySquare": {
+        "km": 17.414889357731507,
+        "bearing": 308.95145514693934
+      },
+      "Tholus": {
+        "km": 39.345704441015684,
+        "bearing": 67.88601366865028
+      },
+      "angle_City_DM_Face_deg": 61.417,
+      "angle_Face_DM_Tholus_deg": 57.517,
+      "angle_City_DM_Tholus_deg": 118.935,
+      "err_left_from_60_deg": 1.417,
+      "err_right_from_60_deg": 2.483,
+      "max_err_from_60_deg": 2.483,
+      "err_span_from_120_deg": 1.065,
+      "cardinal_offset_DM_to_Face_deg": 10.369
+    },
+    "S003_catalog_MOLA": {
+      "origin": {
+        "lat": 40.40321,
+        "lon": -9.51974
+      },
+      "Face": {
+        "km": 20.14938659922412,
+        "bearing": 7.821768774380696
+      },
+      "CitySquare": {
+        "km": 18.00534009154297,
+        "bearing": 306.31206760239576
+      },
+      "Tholus": {
+        "km": 38.34003140523365,
+        "bearing": 67.75557553502772
+      },
+      "angle_City_DM_Face_deg": 61.51,
+      "angle_Face_DM_Tholus_deg": 59.934,
+      "angle_City_DM_Tholus_deg": 121.444,
+      "err_left_from_60_deg": 1.51,
+      "err_right_from_60_deg": 0.066,
+      "max_err_from_60_deg": 1.51,
+      "err_span_from_120_deg": 1.444,
+      "cardinal_offset_DM_to_Face_deg": 7.822
+    },
+    "D&M_mosaic_PIA04745": {
+      "origin": {
+        "lat": 40.411409087729304,
+        "lon": -9.537223499162
+      },
+      "Face": {
+        "km": 19.793405790656248,
+        "bearing": 10.265371852958591
+      },
+      "CitySquare": {
+        "km": 17.08187693870692,
+        "bearing": 306.5542681816035
+      },
+      "Tholus": {
+        "km": 38.893542338994166,
+        "bearing": 68.84701295273129
+      },
+      "angle_City_DM_Face_deg": 63.711,
+      "angle_Face_DM_Tholus_deg": 58.582,
+      "angle_City_DM_Tholus_deg": 122.293,
+      "err_left_from_60_deg": 3.711,
+      "err_right_from_60_deg": 1.418,
+      "max_err_from_60_deg": 3.711,
+      "err_span_from_120_deg": 2.293,
+      "cardinal_offset_DM_to_Face_deg": 10.265
+    },
+    "S003_centroid_25pct": {
+      "origin": {
+        "lat": 40.40599761615878,
+        "lon": -9.536827151470414
+      },
+      "Face": {
+        "km": 20.105968074667192,
+        "bearing": 10.05258383317586
+      },
+      "CitySquare": {
+        "km": 17.28904187013509,
+        "bearing": 307.3730972643788
+      },
+      "Tholus": {
+        "km": 38.993800528399596,
+        "bearing": 68.39826610366353
+      },
+      "angle_City_DM_Face_deg": 62.679,
+      "angle_Face_DM_Tholus_deg": 58.346,
+      "angle_City_DM_Tholus_deg": 121.025,
+      "err_left_from_60_deg": 2.679,
+      "err_right_from_60_deg": 1.654,
+      "max_err_from_60_deg": 2.679,
+      "err_span_from_120_deg": 1.025,
+      "cardinal_offset_DM_to_Face_deg": 10.053
+    }
+  },
+  "city_definition_sensitivity": {
+    "CitySquare_HRSC_12m": {
+      "km": 17.345,
+      "bearing": 308.926,
+      "angle_to_Face_deg": 61.604,
+      "err_from_60_deg": 1.604
+    },
+    "City_S004_MainPyramid": {
+      "km": 18.089,
+      "bearing": 316.978,
+      "angle_to_Face_deg": 53.552,
+      "err_from_60_deg": 6.448
+    },
+    "City_cluster_centroid": {
+      "km": 18.516,
+      "bearing": 309.018,
+      "angle_to_Face_deg": 61.512,
+      "err_from_60_deg": 1.512
+    }
+  },
+  "equidistance_19_5_arcmin_check": {
+    "claimed_19_5_arcmin_km": 19.264,
+    "claimed_1_360_polar_diam_km": 18.757,
+    "Face_to_CitySquare_km": 19.598,
+    "Face_to_DM_summit_km": 20.548,
+    "Face_to_DM_mosaic_km": 19.793,
+    "Face_to_DM_north_edge_approx_km": 18.293,
+    "equidistance_diff_summit_km": 0.95,
+    "equidistance_diff_mosaic_km": 0.196
+  },
+  "torun_latitude_check": {
+    "torun_p211_claimed_lat_N": [
+      40.868,
+      40.893
+    ],
+    "hrsc_dm_mosaic_planetocentric_N": 40.4114,
+    "hrsc_dm_mosaic_planetographic_N": 40.7456,
+    "note": "Torun/Viking used Mars planetographic latitude (~0.33\u00b0 higher than planetocentric), plus Viking control-network shift (~0.14\u00b0)."
+  },
+  "dm_hrsc_ridges_and_facets": {
+    "S003_summit_1500m": {
+      "n_ridges": 3,
+      "ridges": [
+        {
+          "azimuth_deg": 81.0,
+          "score": 1.4922048087671393,
+          "prominence": 2.6314065654461922
+        },
+        {
+          "azimuth_deg": 224.0,
+          "score": -0.40284602545940135,
+          "prominence": 0.7330792445596976
+        },
+        {
+          "azimuth_deg": 9.0,
+          "score": 1.338756664285021,
+          "prominence": 0.23185296332048133
+        }
+      ],
+      "best_60deg_triad": {
+        "center_az": 81.0,
+        "left_err_deg": 12.0,
+        "right_err_deg": 83.0,
+        "max_err_deg": 83.0
+      },
+      "facet_sharpness": 0.0958,
+      "facet_peaks": [
+        {
+          "aspect_deg": 262.5,
+          "weight": 0.043434297493779306,
+          "prominence": 0.04239136322591788
+        },
+        {
+          "aspect_deg": 142.5,
+          "weight": 0.043271350425132804,
+          "prominence": 0.04105464865356608
+        },
+        {
+          "aspect_deg": 32.5,
+          "weight": 0.0246442535356201,
+          "prominence": 0.02089150407975829
+        },
+        {
+          "aspect_deg": 187.5,
+          "weight": 0.021177049953721685,
+          "prominence": 0.006324341693695496
+        },
+        {
+          "aspect_deg": 332.5,
+          "weight": 0.016976619564275933,
+          "prominence": 0.012222468280228653
+        }
+      ],
+      "alignment_to_Face_City_Tholus": {
+        "per_target": {
+          "Face": {
+            "target_bearing_deg": 10.53,
+            "nearest_ridge_deg": 9.0,
+            "signed_diff_deg": -1.53,
+            "abs_diff_deg": 1.53,
+            "ridge_prominence": 0.232
+          },
+          "CitySquare": {
+            "target_bearing_deg": 308.93,
+            "nearest_ridge_deg": 9.0,
+            "signed_diff_deg": 60.07,
+            "abs_diff_deg": 60.07,
+            "ridge_prominence": 0.232
+          },
+          "Tholus": {
+            "target_bearing_deg": 67.98,
+            "nearest_ridge_deg": 81.0,
+            "signed_diff_deg": 13.02,
+            "abs_diff_deg": 13.02,
+            "ridge_prominence": 2.631
+          }
+        },
+        "max_abs_err_deg": 60.07,
+        "mean_abs_err_deg": 24.87,
+        "distinct_ridges": false
+      }
+    },
+    "D&M_mosaic_PIA04745": {
+      "n_ridges": 2,
+      "ridges": [
+        {
+          "azimuth_deg": 206.0,
+          "score": 1.8288166943637187,
+          "prominence": 3.1141538010653713
+        },
+        {
+          "azimuth_deg": 114.0,
+          "score": 0.9679130813588113,
+          "prominence": 0.3888868725320602
+        }
+      ],
+      "best_60deg_triad": null,
+      "facet_sharpness": 0.088,
+      "facet_peaks": [
+        {
+          "aspect_deg": 142.5,
+          "weight": 0.04153386320627464,
+          "prominence": 0.04012413105889647
+        },
+        {
+          "aspect_deg": 262.5,
+          "weight": 0.04059076044426156,
+          "prominence": 0.03868797834795846
+        },
+        {
+          "aspect_deg": 32.5,
+          "weight": 0.024916095571903753,
+          "prominence": 0.02028004119944695
+        },
+        {
+          "aspect_deg": 322.5,
+          "weight": 0.016794126309114796,
+          "prominence": 0.01008186570237208
+        }
+      ],
+      "alignment_to_Face_City_Tholus": {
+        "per_target": {
+          "Face": {
+            "target_bearing_deg": 10.27,
+            "nearest_ridge_deg": 114.0,
+            "signed_diff_deg": 103.73,
+            "abs_diff_deg": 103.73,
+            "ridge_prominence": 0.389
+          },
+          "CitySquare": {
+            "target_bearing_deg": 306.55,
+            "nearest_ridge_deg": 206.0,
+            "signed_diff_deg": -100.55,
+            "abs_diff_deg": 100.55,
+            "ridge_prominence": 3.114
+          },
+          "Tholus": {
+            "target_bearing_deg": 68.85,
+            "nearest_ridge_deg": 114.0,
+            "signed_diff_deg": 45.15,
+            "abs_diff_deg": 45.15,
+            "ridge_prominence": 0.389
+          }
+        },
+        "max_abs_err_deg": 103.73,
+        "mean_abs_err_deg": 83.14,
+        "distinct_ridges": false
+      }
+    },
+    "S003_centroid_25pct": {
+      "n_ridges": 4,
+      "ridges": [
+        {
+          "azimuth_deg": 218.0,
+          "score": 2.1871266167911276,
+          "prominence": 3.5421767994959223
+        },
+        {
+          "azimuth_deg": 101.0,
+          "score": 1.5769087337337941,
+          "prominence": 2.4199032189844947
+        },
+        {
+          "azimuth_deg": 298.0,
+          "score": 0.31358452944254067,
+          "prominence": 1.2112282371686782
+        },
+        {
+          "azimuth_deg": 358.0,
+          "score": -0.4099679702264701,
+          "prominence": 0.0824730229414023
+        }
+      ],
+      "best_60deg_triad": {
+        "center_az": 298.0,
+        "left_err_deg": 20.0,
+        "right_err_deg": 0.0,
+        "max_err_deg": 20.0
+      },
+      "facet_sharpness": 0.085,
+      "facet_peaks": [
+        {
+          "aspect_deg": 142.5,
+          "weight": 0.040606311401432255,
+          "prominence": 0.03906566626958936
+        },
+        {
+          "aspect_deg": 262.5,
+          "weight": 0.040578632000255424,
+          "prominence": 0.03851140855985066
+        },
+        {
+          "aspect_deg": 32.5,
+          "weight": 0.02551785785929719,
+          "prominence": 0.021150340267448282
+        },
+        {
+          "aspect_deg": 187.5,
+          "weight": 0.019520507285065245,
+          "prominence": 0.005253435946777404
+        },
+        {
+          "aspect_deg": 332.5,
+          "weight": 0.016043799038836067,
+          "prominence": 0.009102225053015008
+        }
+      ],
+      "alignment_to_Face_City_Tholus": {
+        "per_target": {
+          "Face": {
+            "target_bearing_deg": 10.05,
+            "nearest_ridge_deg": 358.0,
+            "signed_diff_deg": -12.05,
+            "abs_diff_deg": 12.05,
+            "ridge_prominence": 0.082
+          },
+          "CitySquare": {
+            "target_bearing_deg": 307.37,
+            "nearest_ridge_deg": 298.0,
+            "signed_diff_deg": -9.37,
+            "abs_diff_deg": 9.37,
+            "ridge_prominence": 1.211
+          },
+          "Tholus": {
+            "target_bearing_deg": 68.4,
+            "nearest_ridge_deg": 101.0,
+            "signed_diff_deg": 32.6,
+            "abs_diff_deg": 32.6,
+            "ridge_prominence": 2.42
+          }
+        },
+        "max_abs_err_deg": 32.6,
+        "mean_abs_err_deg": 18.01,
+        "distinct_ridges": true
+      }
+    },
+    "S003_catalog_MOLA": {
+      "n_ridges": 2,
+      "ridges": [
+        {
+          "azimuth_deg": 253.0,
+          "score": 1.7093469048875325,
+          "prominence": 2.842091083775775
+        },
+        {
+          "azimuth_deg": 97.0,
+          "score": -0.6976383462107499,
+          "prominence": 0.2949461893802896
+        }
+      ],
+      "best_60deg_triad": null,
+      "facet_sharpness": 0.091,
+      "facet_peaks": [
+        {
+          "aspect_deg": 142.5,
+          "weight": 0.046215271182247164,
+          "prominence": 0.044370779888103756
+        },
+        {
+          "aspect_deg": 32.5,
+          "weight": 0.030476441619896225,
+          "prominence": 0.028212205263884654
+        },
+        {
+          "aspect_deg": 262.5,
+          "weight": 0.026117562583107212,
+          "prominence": 0.02420792683694342
+        },
+        {
+          "aspect_deg": 337.5,
+          "weight": 0.014966478616759746,
+          "prominence": 0.009443458195887561
+        }
+      ],
+      "alignment_to_Face_City_Tholus": {
+        "per_target": {
+          "Face": {
+            "target_bearing_deg": 7.82,
+            "nearest_ridge_deg": 97.0,
+            "signed_diff_deg": 89.18,
+            "abs_diff_deg": 89.18,
+            "ridge_prominence": 0.295
+          },
+          "CitySquare": {
+            "target_bearing_deg": 306.31,
+            "nearest_ridge_deg": 253.0,
+            "signed_diff_deg": -53.31,
+            "abs_diff_deg": 53.31,
+            "ridge_prominence": 2.842
+          },
+          "Tholus": {
+            "target_bearing_deg": 67.76,
+            "nearest_ridge_deg": 97.0,
+            "signed_diff_deg": 29.24,
+            "abs_diff_deg": 29.24,
+            "ridge_prominence": 0.295
+          }
+        },
+        "max_abs_err_deg": 89.18,
+        "mean_abs_err_deg": 57.24,
+        "distinct_ridges": false
+      }
+    }
+  },
+  "hrsc_46_hills_control": {
+    "count": 46,
+    "S003_catalog_triad_rank": 28,
+    "S003_mosaic_triad_rank": 28,
+    "S003_catalog_facet_sharpness_rank": 13,
+    "S003_mosaic_facet_sharpness_rank": 14,
+    "median_triad_err_deg": 64.0,
+    "median_facet_sharpness": 0.0643,
+    "top5_triad_60deg": [
+      {
+        "id": "S022",
+        "lat": 40.56728,
+        "lon": -9.14473,
+        "relief_m": 415.0,
+        "n_ridges": 6,
+        "best_60deg_triad_max_err_deg": 2.0,
+        "facet_sharpness": 0.0375,
+        "ridges_az": [
+          70.0,
+          229.0,
+          169.0,
+          316.0,
+          13.0,
+          287.0
+        ]
+      },
+      {
+        "id": "S025",
+        "lat": 41.47355,
+        "lon": -10.1135,
+        "relief_m": 340.0,
+        "n_ridges": 7,
+        "best_60deg_triad_max_err_deg": 2.0,
+        "facet_sharpness": 0.042,
+        "ridges_az": [
+          86.0,
+          173.0,
+          56.0,
+          211.0,
+          20.0,
+          115.0,
+          238.0
+        ]
+      },
+      {
+        "id": "S048",
+        "lat": 41.30948,
+        "lon": -9.88693,
+        "relief_m": 297.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 4.0,
+        "facet_sharpness": 0.0649,
+        "ridges_az": [
+          305.0,
+          63.0,
+          7.0
+        ]
+      },
+      {
+        "id": "S026",
+        "lat": 40.00477,
+        "lon": -9.82443,
+        "relief_m": 508.0,
+        "n_ridges": 5,
+        "best_60deg_triad_max_err_deg": 7.0,
+        "facet_sharpness": 0.0629,
+        "ridges_az": [
+          354.0,
+          117.0,
+          212.0,
+          299.0,
+          61.0
+        ]
+      },
+      {
+        "id": "S002",
+        "lat": 40.74697,
+        "lon": -9.45723,
+        "relief_m": 349.0,
+        "n_ridges": 6,
+        "best_60deg_triad_max_err_deg": 8.0,
+        "facet_sharpness": 0.0621,
+        "ridges_az": [
+          296.0,
+          230.0,
+          96.0,
+          142.0,
+          53.0,
+          178.0
+        ]
+      }
+    ],
+    "top5_facet_sharpness": [
+      {
+        "id": "S028",
+        "lat": 39.99695,
+        "lon": -9.23848,
+        "relief_m": 814.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.1966,
+        "ridges_az": [
+          154.0,
+          62.0
+        ]
+      },
+      {
+        "id": "S052",
+        "lat": 41.27042,
+        "lon": -9.56661,
+        "relief_m": 221.0,
+        "n_ridges": 1,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.1801,
+        "ridges_az": [
+          225.0
+        ]
+      },
+      {
+        "id": "S050",
+        "lat": 40.53603,
+        "lon": -9.84006,
+        "relief_m": 178.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.154,
+        "ridges_az": [
+          308.0,
+          141.0
+        ]
+      },
+      {
+        "id": "S045",
+        "lat": 40.45009,
+        "lon": -9.72287,
+        "relief_m": 609.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.151,
+        "ridges_az": [
+          302.0,
+          126.0
+        ]
+      },
+      {
+        "id": "S012",
+        "lat": 40.30946,
+        "lon": -9.53536,
+        "relief_m": 516.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 61.0,
+        "facet_sharpness": 0.1211,
+        "ridges_az": [
+          52.0,
+          161.0,
+          282.0
+        ]
+      }
+    ],
+    "ridge_to_3targets_rank_S003_catalog": 39,
+    "ridge_to_3targets_top5": [
+      {
+        "id": "S048",
+        "n_ridges": 3,
+        "max_err_deg": 4.98
+      },
+      {
+        "id": "S022",
+        "n_ridges": 6,
+        "max_err_deg": 7.07
+      },
+      {
+        "id": "S037",
+        "n_ridges": 4,
+        "max_err_deg": 15.98
+      },
+      {
+        "id": "S026",
+        "n_ridges": 5,
+        "max_err_deg": 16.53
+      },
+      {
+        "id": "S006",
+        "n_ridges": 4,
+        "max_err_deg": 29.98
+      }
+    ],
+    "all_sites": [
+      {
+        "id": "S002",
+        "lat": 40.74697,
+        "lon": -9.45723,
+        "relief_m": 349.0,
+        "n_ridges": 6,
+        "best_60deg_triad_max_err_deg": 8.0,
+        "facet_sharpness": 0.0621,
+        "ridges_az": [
+          296.0,
+          230.0,
+          96.0,
+          142.0,
+          53.0,
+          178.0
+        ]
+      },
+      {
+        "id": "S003",
+        "lat": 40.40321,
+        "lon": -9.51974,
+        "relief_m": 890.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.091,
+        "ridges_az": [
+          253.0,
+          97.0
+        ]
+      },
+      {
+        "id": "S004",
+        "lat": 40.62197,
+        "lon": -9.81662,
+        "relief_m": 430.0,
+        "n_ridges": 4,
+        "best_60deg_triad_max_err_deg": 28.0,
+        "facet_sharpness": 0.0416,
+        "ridges_az": [
+          253.0,
+          311.0,
+          159.0,
+          221.0
+        ]
+      },
+      {
+        "id": "S005",
+        "lat": 40.48915,
+        "lon": -9.19942,
+        "relief_m": 327.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 58.0,
+        "facet_sharpness": 0.0408,
+        "ridges_az": [
+          324.0,
+          206.0,
+          103.0
+        ]
+      },
+      {
+        "id": "S006",
+        "lat": 40.50478,
+        "lon": -10.28538,
+        "relief_m": 387.0,
+        "n_ridges": 4,
+        "best_60deg_triad_max_err_deg": 13.0,
+        "facet_sharpness": 0.0586,
+        "ridges_az": [
+          328.0,
+          212.0,
+          38.0,
+          111.0
+        ]
+      },
+      {
+        "id": "S007",
+        "lat": 40.42665,
+        "lon": -10.20725,
+        "relief_m": 607.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.1076,
+        "ridges_az": [
+          310.0,
+          139.0
+        ]
+      },
+      {
+        "id": "S009",
+        "lat": 41.04385,
+        "lon": -10.20725,
+        "relief_m": 306.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.0636,
+        "ridges_az": [
+          354.0,
+          138.0
+        ]
+      },
+      {
+        "id": "S010",
+        "lat": 40.29384,
+        "lon": -9.93381,
+        "relief_m": 359.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.1086,
+        "ridges_az": [
+          307.0,
+          85.0
+        ]
+      },
+      {
+        "id": "S011",
+        "lat": 41.32511,
+        "lon": -9.71505,
+        "relief_m": 449.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.09,
+        "ridges_az": [
+          308.0,
+          87.0
+        ]
+      },
+      {
+        "id": "S012",
+        "lat": 40.30946,
+        "lon": -9.53536,
+        "relief_m": 516.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 61.0,
+        "facet_sharpness": 0.1211,
+        "ridges_az": [
+          52.0,
+          161.0,
+          282.0
+        ]
+      },
+      {
+        "id": "S013",
+        "lat": 41.10635,
+        "lon": -9.55099,
+        "relief_m": 483.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.0772,
+        "ridges_az": [
+          137.0,
+          350.0
+        ]
+      },
+      {
+        "id": "S014",
+        "lat": 41.35636,
+        "lon": -9.23067,
+        "relief_m": 552.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 44.0,
+        "facet_sharpness": 0.0533,
+        "ridges_az": [
+          201.0,
+          305.0,
+          135.0
+        ]
+      },
+      {
+        "id": "S015",
+        "lat": 41.33292,
+        "lon": -9.81662,
+        "relief_m": 528.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 57.0,
+        "facet_sharpness": 0.0257,
+        "ridges_az": [
+          283.0,
+          50.0,
+          167.0
+        ]
+      },
+      {
+        "id": "S016",
+        "lat": 40.00477,
+        "lon": -8.94941,
+        "relief_m": 312.0,
+        "n_ridges": 4,
+        "best_60deg_triad_max_err_deg": 20.0,
+        "facet_sharpness": 0.0603,
+        "ridges_az": [
+          263.0,
+          323.0,
+          43.0,
+          79.0
+        ]
+      },
+      {
+        "id": "S017",
+        "lat": 40.34852,
+        "lon": -9.85568,
+        "relief_m": 756.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.0415,
+        "ridges_az": [
+          15.0,
+          295.0
+        ]
+      },
+      {
+        "id": "S020",
+        "lat": 40.56728,
+        "lon": -9.47286,
+        "relief_m": 465.0,
+        "n_ridges": 1,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.0408,
+        "ridges_az": [
+          35.0
+        ]
+      },
+      {
+        "id": "S021",
+        "lat": 40.35634,
+        "lon": -10.051,
+        "relief_m": 372.0,
+        "n_ridges": 4,
+        "best_60deg_triad_max_err_deg": 21.0,
+        "facet_sharpness": 0.0218,
+        "ridges_az": [
+          159.0,
+          5.0,
+          250.0,
+          78.0
+        ]
+      },
+      {
+        "id": "S022",
+        "lat": 40.56728,
+        "lon": -9.14473,
+        "relief_m": 415.0,
+        "n_ridges": 6,
+        "best_60deg_triad_max_err_deg": 2.0,
+        "facet_sharpness": 0.0375,
+        "ridges_az": [
+          70.0,
+          229.0,
+          169.0,
+          316.0,
+          13.0,
+          287.0
+        ]
+      },
+      {
+        "id": "S023",
+        "lat": 40.35634,
+        "lon": -9.69943,
+        "relief_m": 704.0,
+        "n_ridges": 4,
+        "best_60deg_triad_max_err_deg": 37.0,
+        "facet_sharpness": 0.0799,
+        "ridges_az": [
+          286.0,
+          145.0,
+          47.0,
+          242.0
+        ]
+      },
+      {
+        "id": "S024",
+        "lat": 40.5829,
+        "lon": -9.98068,
+        "relief_m": 357.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 56.0,
+        "facet_sharpness": 0.0534,
+        "ridges_az": [
+          329.0,
+          85.0,
+          196.0
+        ]
+      },
+      {
+        "id": "S025",
+        "lat": 41.47355,
+        "lon": -10.1135,
+        "relief_m": 340.0,
+        "n_ridges": 7,
+        "best_60deg_triad_max_err_deg": 2.0,
+        "facet_sharpness": 0.042,
+        "ridges_az": [
+          86.0,
+          173.0,
+          56.0,
+          211.0,
+          20.0,
+          115.0,
+          238.0
+        ]
+      },
+      {
+        "id": "S026",
+        "lat": 40.00477,
+        "lon": -9.82443,
+        "relief_m": 508.0,
+        "n_ridges": 5,
+        "best_60deg_triad_max_err_deg": 7.0,
+        "facet_sharpness": 0.0629,
+        "ridges_az": [
+          354.0,
+          117.0,
+          212.0,
+          299.0,
+          61.0
+        ]
+      },
+      {
+        "id": "S027",
+        "lat": 41.0751,
+        "lon": -9.24629,
+        "relief_m": 372.0,
+        "n_ridges": 5,
+        "best_60deg_triad_max_err_deg": 16.0,
+        "facet_sharpness": 0.0739,
+        "ridges_az": [
+          260.0,
+          108.0,
+          21.0,
+          184.0,
+          66.0
+        ]
+      },
+      {
+        "id": "S028",
+        "lat": 39.99695,
+        "lon": -9.23848,
+        "relief_m": 814.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.1966,
+        "ridges_az": [
+          154.0,
+          62.0
+        ]
+      },
+      {
+        "id": "S029",
+        "lat": 41.30948,
+        "lon": -10.08225,
+        "relief_m": 441.0,
+        "n_ridges": 1,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.0311,
+        "ridges_az": [
+          327.0
+        ]
+      },
+      {
+        "id": "S030",
+        "lat": 41.39542,
+        "lon": -9.85568,
+        "relief_m": 339.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 74.0,
+        "facet_sharpness": 0.0794,
+        "ridges_az": [
+          41.0,
+          192.0,
+          267.0
+        ]
+      },
+      {
+        "id": "S032",
+        "lat": 41.21573,
+        "lon": -9.41036,
+        "relief_m": 529.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 55.0,
+        "facet_sharpness": 0.107,
+        "ridges_az": [
+          8.0,
+          97.0,
+          253.0
+        ]
+      },
+      {
+        "id": "S033",
+        "lat": 40.46571,
+        "lon": -10.02756,
+        "relief_m": 437.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 34.0,
+        "facet_sharpness": 0.1047,
+        "ridges_az": [
+          44.0,
+          138.0,
+          220.0
+        ]
+      },
+      {
+        "id": "S034",
+        "lat": 41.06729,
+        "lon": -9.0041,
+        "relief_m": 316.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 69.0,
+        "facet_sharpness": 0.0716,
+        "ridges_az": [
+          251.0,
+          20.0,
+          154.0
+        ]
+      },
+      {
+        "id": "S035",
+        "lat": 40.55165,
+        "lon": -10.21506,
+        "relief_m": 349.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.0546,
+        "ridges_az": [
+          282.0,
+          89.0
+        ]
+      },
+      {
+        "id": "S036",
+        "lat": 40.73916,
+        "lon": -8.94941,
+        "relief_m": 421.0,
+        "n_ridges": 4,
+        "best_60deg_triad_max_err_deg": 30.0,
+        "facet_sharpness": 0.0767,
+        "ridges_az": [
+          45.0,
+          352.0,
+          232.0,
+          75.0
+        ]
+      },
+      {
+        "id": "S037",
+        "lat": 40.56728,
+        "lon": -10.15256,
+        "relief_m": 523.0,
+        "n_ridges": 4,
+        "best_60deg_triad_max_err_deg": 24.0,
+        "facet_sharpness": 0.0651,
+        "ridges_az": [
+          315.0,
+          52.0,
+          223.0,
+          16.0
+        ]
+      },
+      {
+        "id": "S038",
+        "lat": 41.35636,
+        "lon": -10.01975,
+        "relief_m": 475.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 78.0,
+        "facet_sharpness": 0.0445,
+        "ridges_az": [
+          308.0,
+          167.0,
+          29.0
+        ]
+      },
+      {
+        "id": "S039",
+        "lat": 40.09852,
+        "lon": -9.20723,
+        "relief_m": 302.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 65.0,
+        "facet_sharpness": 0.0528,
+        "ridges_az": [
+          89.0,
+          324.0,
+          164.0
+        ]
+      },
+      {
+        "id": "S040",
+        "lat": 40.28602,
+        "lon": -10.22288,
+        "relief_m": 637.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.1095,
+        "ridges_az": [
+          18.0,
+          178.0
+        ]
+      },
+      {
+        "id": "S042",
+        "lat": 40.57509,
+        "lon": -9.91818,
+        "relief_m": 445.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.0455,
+        "ridges_az": [
+          145.0,
+          306.0
+        ]
+      },
+      {
+        "id": "S043",
+        "lat": 40.66103,
+        "lon": -9.75412,
+        "relief_m": 280.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 59.0,
+        "facet_sharpness": 0.047,
+        "ridges_az": [
+          233.0,
+          348.0,
+          107.0
+        ]
+      },
+      {
+        "id": "S044",
+        "lat": 41.20792,
+        "lon": -9.56661,
+        "relief_m": 303.5,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 63.0,
+        "facet_sharpness": 0.0529,
+        "ridges_az": [
+          21.0,
+          258.0,
+          87.0
+        ]
+      },
+      {
+        "id": "S045",
+        "lat": 40.45009,
+        "lon": -9.72287,
+        "relief_m": 609.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.151,
+        "ridges_az": [
+          302.0,
+          126.0
+        ]
+      },
+      {
+        "id": "S046",
+        "lat": 40.2079,
+        "lon": -9.87912,
+        "relief_m": 527.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.1091,
+        "ridges_az": [
+          324.0,
+          184.0
+        ]
+      },
+      {
+        "id": "S047",
+        "lat": 40.02039,
+        "lon": -9.09004,
+        "relief_m": 578.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.0861,
+        "ridges_az": [
+          244.0,
+          315.0
+        ]
+      },
+      {
+        "id": "S048",
+        "lat": 41.30948,
+        "lon": -9.88693,
+        "relief_m": 297.0,
+        "n_ridges": 3,
+        "best_60deg_triad_max_err_deg": 4.0,
+        "facet_sharpness": 0.0649,
+        "ridges_az": [
+          305.0,
+          63.0,
+          7.0
+        ]
+      },
+      {
+        "id": "S049",
+        "lat": 40.15321,
+        "lon": -9.98068,
+        "relief_m": 193.0,
+        "n_ridges": 4,
+        "best_60deg_triad_max_err_deg": 42.0,
+        "facet_sharpness": 0.039,
+        "ridges_az": [
+          359.0,
+          205.0,
+          257.0,
+          47.0
+        ]
+      },
+      {
+        "id": "S050",
+        "lat": 40.53603,
+        "lon": -9.84006,
+        "relief_m": 178.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.154,
+        "ridges_az": [
+          308.0,
+          141.0
+        ]
+      },
+      {
+        "id": "S051",
+        "lat": 40.41884,
+        "lon": -9.96506,
+        "relief_m": 616.0,
+        "n_ridges": 2,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.1012,
+        "ridges_az": [
+          281.0,
+          36.0
+        ]
+      },
+      {
+        "id": "S052",
+        "lat": 41.27042,
+        "lon": -9.56661,
+        "relief_m": 221.0,
+        "n_ridges": 1,
+        "best_60deg_triad_max_err_deg": 180.0,
+        "facet_sharpness": 0.1801,
+        "ridges_az": [
+          225.0
+        ]
+      }
+    ]
+  }
+}

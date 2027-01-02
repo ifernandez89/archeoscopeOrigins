@@ -1,0 +1,246 @@
+{
+  "experiment": "MARS-005B",
+  "sensor": "Mars Express HRSC ND4 orthoimage (12.5 m/px), true orthographic projection",
+  "mounds_hrsc_12m": {
+    "D": {
+      "da4_j": 766.84,
+      "da4_i": 3639.96,
+      "lat": 40.48103989596974,
+      "lon": -9.680540521353489
+    },
+    "B": {
+      "da4_j": 808.45,
+      "da4_i": 3611.84,
+      "lat": 40.504762459768905,
+      "lon": -9.634267757296296
+    },
+    "E": {
+      "da4_j": 687.15,
+      "da4_i": 3611.92,
+      "lat": 40.504694325759274,
+      "lon": -9.768847330436595
+    },
+    "A": {
+      "da4_j": 767.52,
+      "da4_i": 3554.57,
+      "lat": 40.55306844476418,
+      "lon": -9.679446810313017
+    },
+    "G": {
+      "da4_j": 649.78,
+      "da4_i": 3554.96,
+      "lat": 40.55274167844737,
+      "lon": -9.810173560350346
+    },
+    "P": {
+      "da4_j": 559.57,
+      "da4_i": 3612.58,
+      "lat": 40.50413572955466,
+      "lon": -9.910386774271364
+    },
+    "O": {
+      "da4_j": 553.5,
+      "da4_i": 3501.0,
+      "lat": 40.5982614931863,
+      "lon": -9.917007799125836
+    }
+  },
+  "auto_detected_bright_mounds_in_city_basin": 35,
+  "triangle_EAD": {
+    "hrsc_angles_deg": {
+      "E": 54.89,
+      "A": 54.04,
+      "D": 71.07
+    },
+    "crater_published_deg": {
+      "E": 53.5,
+      "A": 54.3,
+      "D": 70.9
+    },
+    "ideal_tetrahedral_deg": {
+      "E": 54.74,
+      "A": 54.74,
+      "D": 70.53
+    },
+    "max_err_from_ideal_tetra_deg": 0.7,
+    "sides_km": {
+      "EA_km": 4.937,
+      "ED_km": 4.224,
+      "AD_km": 4.269
+    },
+    "positional_uncertainty": {
+      "sigma_25m": {
+        "angle_E_std_deg": 0.53,
+        "angle_A_std_deg": 0.53,
+        "angle_D_std_deg": 0.62
+      },
+      "sigma_50m": {
+        "angle_E_std_deg": 1.07,
+        "angle_A_std_deg": 1.06,
+        "angle_D_std_deg": 1.26
+      }
+    }
+  },
+  "other_crater_triangles": {
+    "G-E-A_deg": [
+      56.92,
+      87.76,
+      35.32
+    ],
+    "A-D-B_deg": [
+      36.01,
+      55.49,
+      88.5
+    ],
+    "P-G-E_deg": [
+      32.27,
+      90.7,
+      57.03
+    ],
+    "P-O-G_deg": [
+      60.55,
+      57.62,
+      61.84
+    ],
+    "top5_closest_to_tetra_of_35": [
+      {
+        "tri": "A-D-E",
+        "angles_deg": [
+          54.04,
+          71.07,
+          54.89
+        ],
+        "max_err_from_tetra_deg": 0.7
+      },
+      {
+        "tri": "G-O-P",
+        "angles_deg": [
+          61.84,
+          57.62,
+          60.55
+        ],
+        "max_err_from_tetra_deg": 8.69
+      },
+      {
+        "tri": "A-B-D",
+        "angles_deg": [
+          36.01,
+          88.5,
+          55.49
+        ],
+        "max_err_from_tetra_deg": 18.73
+      },
+      {
+        "tri": "A-D-G",
+        "angles_deg": [
+          89.36,
+          54.47,
+          36.17
+        ],
+        "max_err_from_tetra_deg": 18.83
+      },
+      {
+        "tri": "A-E-G",
+        "angles_deg": [
+          35.32,
+          87.76,
+          56.92
+        ],
+        "max_err_from_tetra_deg": 19.42
+      }
+    ]
+  },
+  "mcdaniel_sqrt2_ratios": {
+    "EA_km (grid=2)": 4.937,
+    "PG_km (grid=2)": 5.352,
+    "GE_km (grid=sqrt2)": 3.406,
+    "AB_km (grid=sqrt2)": 3.519,
+    "DB_km (grid=1)": 2.511,
+    "ratio_EA_over_GE (ideal_sqrt2=1.414)": 1.449,
+    "ratio_EA_over_AB (ideal_sqrt2=1.414)": 1.403,
+    "ratio_AB_over_DB (ideal_sqrt2=1.414)": 1.402,
+    "ratio_EA_over_PG (ideal=1.000)": 0.922,
+    "angle_GEA_deg (ideal=90.0)": 87.76,
+    "angle_EAB_deg (ideal=90.0)": 90.05,
+    "angle_PGE_deg (ideal=90.0)": 90.7
+  },
+  "mcdaniel_sqrt2_grid_fit_and_null": {
+    "observed_6pt_core_PGEDAB": {
+      "grid_unit_km": 2.506,
+      "rms_m": 129.0,
+      "max_err_m": 230.6,
+      "rms_pct_of_unit": 5.15,
+      "p_fixed_order_mc20k": 0.0,
+      "p_look_elsewhere_M16_mc1k": 0.0,
+      "median_le16_rms_pct": 30.8,
+      "p_look_elsewhere_M35_mc300": 0.0033,
+      "median_le35_rms_pct": 14.81
+    },
+    "observed_7pt_with_O": {
+      "grid_unit_km": 2.447,
+      "rms_m": 197.9,
+      "max_err_m": 400.6,
+      "rms_pct_of_unit": 8.09,
+      "per_mound_err_m": {
+        "D": 42.9,
+        "B": 70.5,
+        "E": 16.2,
+        "A": 69.3,
+        "G": 105.7,
+        "P": 400.6,
+        "O": 301.1
+      },
+      "p_fixed_order_mc20k": 0.0,
+      "p_look_elsewhere_M16_mc1k": 0.0,
+      "median_le16_rms_pct": 44.99,
+      "p_look_elsewhere_M35_mc300": 0.0,
+      "median_le35_rms_pct": 23.2
+    }
+  },
+  "monte_carlo_EAD_fixed_no_look_elsewhere": {
+    "p_le_1deg": 0.00044,
+    "p_le_2deg": 0.002,
+    "p_le_3deg": 0.004,
+    "p_le_5deg": 0.01216,
+    "p_le_obs_EAD": 0.0002,
+    "median_err_deg": 47.42
+  },
+  "monte_carlo_EAD_look_elsewhere": {
+    "M=7": {
+      "p_le_1deg": 0.0126,
+      "p_le_2deg": 0.0602,
+      "p_le_3deg": 0.132,
+      "p_le_5deg": 0.3082,
+      "p_le_obs_EAD": 0.0056,
+      "n_triangles_per_trial": 35,
+      "median_best_err_deg": 7.04
+    },
+    "M=13": {
+      "p_le_1deg": 0.1292,
+      "p_le_2deg": 0.4052,
+      "p_le_3deg": 0.6704,
+      "p_le_5deg": 0.926,
+      "p_le_obs_EAD": 0.064,
+      "n_triangles_per_trial": 286,
+      "median_best_err_deg": 2.34
+    },
+    "M=16": {
+      "p_le_1deg": 0.222,
+      "p_le_2deg": 0.6222,
+      "p_le_3deg": 0.8708,
+      "p_le_5deg": 0.9904,
+      "p_le_obs_EAD": 0.1154,
+      "n_triangles_per_trial": 560,
+      "median_best_err_deg": 1.67
+    },
+    "M=35": {
+      "p_le_1deg": 0.94533,
+      "p_le_2deg": 1.0,
+      "p_le_3deg": 1.0,
+      "p_le_5deg": 1.0,
+      "p_le_obs_EAD": 0.76467,
+      "n_triangles_per_trial": 6545,
+      "median_best_err_deg": 0.49
+    }
+  }
+}

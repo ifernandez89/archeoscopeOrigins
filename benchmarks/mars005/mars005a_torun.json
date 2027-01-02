@@ -1,0 +1,345 @@
+{
+  "experiment": "MARS-005A",
+  "source_diagram": "The Mars Mystery (doc 309), p. 211 (Erol Torun reconstructed D&M model)",
+  "p211_parallel_line_tilt_deg": 0.78,
+  "torun_digitized_pixels_p211": {
+    "Apex": [
+      205.0,
+      258.0
+    ],
+    "V1_North": [
+      231.0,
+      83.0
+    ],
+    "V2_East": [
+      359.0,
+      189.0
+    ],
+    "V3_SE": [
+      279.0,
+      400.0
+    ],
+    "V4_SW": [
+      105.0,
+      383.0
+    ],
+    "V5_NW": [
+      85.0,
+      146.0
+    ]
+  },
+  "hrsc_12m_anchor_da4_ji": {
+    "Apex": [
+      897.0,
+      3732.0
+    ],
+    "V4_SW": [
+      863.0,
+      3770.0
+    ],
+    "V3_SE": [
+      913.0,
+      3772.0
+    ],
+    "V1_North": [
+      901.0,
+      3684.0
+    ]
+  },
+  "rigid_similarity_fits": {
+    "rigid_3pt_SW_face": {
+      "rms_m": 132.4,
+      "per_anchor_err_m": [
+        140.2,
+        128.4,
+        128.3
+      ],
+      "rotation_deg": 1.53,
+      "scale_m_per_px": 14.516,
+      "projected_vertices_da4_ji": {
+        "Apex": [
+          894.21,
+          3732.24
+        ],
+        "V1_North": [
+          903.11,
+          3681.65
+        ],
+        "V2_East": [
+          939.44,
+          3713.41
+        ],
+        "V3_SE": [
+          914.58,
+          3774.02
+        ],
+        "V4_SW": [
+          864.21,
+          3767.74
+        ],
+        "V5_NW": [
+          860.25,
+          3698.8
+        ]
+      },
+      "projected_vertices_latlon": {
+        "Apex": {
+          "lat": 40.40319387217511,
+          "lon": -9.539820242563724
+        },
+        "V1_North": {
+          "lat": 40.44586617002444,
+          "lon": -9.529656461399568
+        },
+        "V2_East": {
+          "lat": 40.41907646761319,
+          "lon": -9.48959615705979
+        },
+        "V3_SE": {
+          "lat": 40.36794484971895,
+          "lon": -9.517505108269448
+        },
+        "V4_SW": {
+          "lat": 40.37324754273356,
+          "lon": -9.573235339129157
+        },
+        "V5_NW": {
+          "lat": 40.4314000177222,
+          "lon": -9.577257618858047
+        }
+      },
+      "polygon_length_km": 4.576,
+      "polygon_width_km": 4.026,
+      "polygon_aspect_ratio": 1.137,
+      "internal_angles": {
+        "angle_A_V1_O_V2_deg": 57.41,
+        "angle_left_V1_O_V5_deg": 55.43,
+        "angle_B_V5_O_V2_deg": 112.84,
+        "angle_C_V2_O_V3_deg": 86.61,
+        "angle_D_V4_O_V5_deg": 94.37,
+        "angle_E_V4_O_V3_deg": 66.19,
+        "angle_F_V1_V2_V3_deg": 108.86,
+        "angle_G_V5_V4_O_deg": 43.48,
+        "angle_H_O_V4_V3_deg": 56.92
+      },
+      "ridge_bearings": {
+        "V1_North": {
+          "bearing_deg": 10.27,
+          "length_km": 2.57
+        },
+        "V2_East": {
+          "bearing_deg": 67.43,
+          "length_km": 2.454
+        },
+        "V3_SE": {
+          "bearing_deg": 154.25,
+          "length_km": 2.319
+        },
+        "V4_SW": {
+          "bearing_deg": 220.37,
+          "length_km": 2.329
+        },
+        "V5_NW": {
+          "bearing_deg": 314.71,
+          "length_km": 2.377
+        }
+      },
+      "one_to_one_alignment": {
+        "V1_North_to_Face_summit": {
+          "torun_ridge_deg": 10.27,
+          "target_bearing_deg": 10.34,
+          "signed_err_deg": -0.07,
+          "abs_err_deg": 0.07
+        },
+        "V1_North_to_Face_teardrop": {
+          "torun_ridge_deg": 10.27,
+          "target_bearing_deg": 11.72,
+          "signed_err_deg": -1.45,
+          "abs_err_deg": 1.45
+        },
+        "V5_NW_to_CitySquare": {
+          "torun_ridge_deg": 314.71,
+          "target_bearing_deg": 308.08,
+          "signed_err_deg": 6.63,
+          "abs_err_deg": 6.63
+        },
+        "V2_East_to_Tholus": {
+          "torun_ridge_deg": 67.43,
+          "target_bearing_deg": 68.24,
+          "signed_err_deg": -0.81,
+          "abs_err_deg": 0.81
+        }
+      },
+      "max_3edge_err_to_targets_deg": 6.63,
+      "cardinal_offset_V1_axis_deg": 10.27
+    },
+    "rigid_4pt_with_North": {
+      "rms_m": 121.4,
+      "per_anchor_err_m": [
+        178.0,
+        130.0,
+        93.6,
+        40.1
+      ],
+      "rotation_deg": 0.67,
+      "scale_m_per_px": 14.189,
+      "projected_vertices_da4_ji": {
+        "Apex": [
+          893.58,
+          3732.97
+        ],
+        "V1_North": [
+          901.54,
+          3683.4
+        ],
+        "V2_East": [
+          937.5,
+          3713.91
+        ],
+        "V3_SE": [
+          914.1,
+          3773.51
+        ],
+        "V4_SW": [
+          864.78,
+          3768.11
+        ],
+        "V5_NW": [
+          859.9,
+          3700.79
+        ]
+      },
+      "projected_vertices_latlon": {
+        "Apex": {
+          "lat": 40.402573743765345,
+          "lon": -9.54052268006343
+        },
+        "V1_North": {
+          "lat": 40.4443901454112,
+          "lon": -9.531412984997571
+        },
+        "V2_East": {
+          "lat": 40.41865739459704,
+          "lon": -9.49173912803655
+        },
+        "V3_SE": {
+          "lat": 40.36837548089151,
+          "lon": -9.518030734794033
+        },
+        "V4_SW": {
+          "lat": 40.372933714162954,
+          "lon": -9.572605512798189
+        },
+        "V5_NW": {
+          "lat": 40.42972022343334,
+          "lon": -9.577659108673144
+        }
+      },
+      "polygon_length_km": 4.473,
+      "polygon_width_km": 3.935,
+      "polygon_aspect_ratio": 1.137,
+      "internal_angles": {
+        "angle_A_V1_O_V2_deg": 57.41,
+        "angle_left_V1_O_V5_deg": 55.43,
+        "angle_B_V5_O_V2_deg": 112.84,
+        "angle_C_V2_O_V3_deg": 86.61,
+        "angle_D_V4_O_V5_deg": 94.37,
+        "angle_E_V4_O_V3_deg": 66.19,
+        "angle_F_V1_V2_V3_deg": 108.86,
+        "angle_G_V5_V4_O_deg": 43.48,
+        "angle_H_O_V4_V3_deg": 56.92
+      },
+      "ridge_bearings": {
+        "V1_North": {
+          "bearing_deg": 9.41,
+          "length_km": 2.512
+        },
+        "V2_East": {
+          "bearing_deg": 66.57,
+          "length_km": 2.399
+        },
+        "V3_SE": {
+          "bearing_deg": 153.38,
+          "length_km": 2.267
+        },
+        "V4_SW": {
+          "bearing_deg": 219.51,
+          "length_km": 2.277
+        },
+        "V5_NW": {
+          "bearing_deg": 313.85,
+          "length_km": 2.323
+        }
+      },
+      "one_to_one_alignment": {
+        "V1_North_to_Face_summit": {
+          "torun_ridge_deg": 9.41,
+          "target_bearing_deg": 10.41,
+          "signed_err_deg": -1.0,
+          "abs_err_deg": 1.0
+        },
+        "V1_North_to_Face_teardrop": {
+          "torun_ridge_deg": 9.41,
+          "target_bearing_deg": 11.79,
+          "signed_err_deg": -2.38,
+          "abs_err_deg": 2.38
+        },
+        "V5_NW_to_CitySquare": {
+          "torun_ridge_deg": 313.85,
+          "target_bearing_deg": 308.24,
+          "signed_err_deg": 5.61,
+          "abs_err_deg": 5.61
+        },
+        "V2_East_to_Tholus": {
+          "torun_ridge_deg": 66.57,
+          "target_bearing_deg": 68.21,
+          "signed_err_deg": -1.64,
+          "abs_err_deg": 1.64
+        }
+      },
+      "max_3edge_err_to_targets_deg": 5.61,
+      "cardinal_offset_V1_axis_deg": 9.41
+    }
+  },
+  "hrsc_50m_dem_validation": {
+    "per_ridge_radial_excess_zscore": {
+      "V1_North": 0.38,
+      "V2_East": 0.571,
+      "V3_SE": -0.34,
+      "V4_SW": 0.939,
+      "V5_NW": 0.158
+    },
+    "sw_2_ridges_mean_z": 0.299,
+    "front_3_ridges_mean_z": 0.37,
+    "all_5_ridges_mean_z_at_0deg": 0.339,
+    "rotation_360_ridges_rank": 16,
+    "rotation_360_ridges_p": 0.0444,
+    "rotation_360_ridges_best_deg": 211,
+    "per_base_edge_mean_slope": {
+      "V1_North->V2_East": 0.3149,
+      "V2_East->V3_SE": 0.3632,
+      "V3_SE->V4_SW": 0.4071,
+      "V4_SW->V5_NW": 0.3962,
+      "V5_NW->V1_North": 0.2335
+    },
+    "all_5_base_edges_mean_slope_at_0deg": 0.3427,
+    "rotation_360_base_rank": 32,
+    "rotation_360_base_p": 0.0889,
+    "note": "Positive ridge z-score means the line follows elevated terrain above its radial ring; negative means it crosses eroded lows/depressions."
+  },
+  "clm12_teardrop_recalibration": {
+    "face_teardrop_hrsc_12m": {
+      "lat": 40.74420039225648,
+      "lon": -9.446397152829865
+    },
+    "teardrop_to_CitySquare_km": 20.202,
+    "teardrop_to_Torun_DM_Apex_km": 20.645,
+    "teardrop_to_Torun_DM_V1_buttress_km": 18.075,
+    "claimed_19_5_arcmin_km": 19.264,
+    "claimed_1_360_polar_diam_km": 18.757,
+    "err_CitySquare_vs_19_5_arcmin_pct": 4.87,
+    "err_DM_Apex_vs_19_5_arcmin_pct": 7.17,
+    "err_DM_V1_buttress_vs_1_360_polar_pct": -3.63,
+    "equidistance_diff_km": 0.443
+  }
+}

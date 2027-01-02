@@ -1,0 +1,266 @@
+{
+  "experiment": "MARS-005C",
+  "sensor": "USGS MGS MOLA Global DEM 463 m (identical 2.24\u00b0 x 1.69\u00b0 footprint)",
+  "cydonia_ranks_among_7_regions": {
+    "n_peaks_ge150m_rank_of_7 (1=densest)": 2,
+    "best_sym_2km_rank_of_7 (1=most symmetric)": 3,
+    "median_sym_2km_rank_of_7 (1=most symmetric)": 1,
+    "north_60deg_le3_rank_of_7 (1=highest pct)": 3,
+    "equidist_pct_rank_of_7 (1=highest pct)": 2,
+    "tetra_le2deg_count_rank_of_7 (1=most)": 2
+  },
+  "regions": [
+    {
+      "id": "cydonia",
+      "label": "Cydonia Mensae (Objetivo)",
+      "lat": 40.745,
+      "lon": -9.46,
+      "is_target": true,
+      "tif_sha256": "25996d308ac43f1463ea0c3e1bcf08397798a738073983d34dbc30fc1b548c88",
+      "raster_shape": [
+        216,
+        287
+      ],
+      "symmetry": {
+        "n_peaks_ge150m": 52,
+        "n_peaks_ge100m": 62,
+        "max_relief_m": 685.0,
+        "best_sym_2km": 0.0294,
+        "top3_mean_sym_2km": 0.0317,
+        "p10_sym_2km": 0.045,
+        "median_sym_2km": 0.0665
+      },
+      "geometry_controls": {
+        "n_interior_anchors": 26,
+        "n_north_eligible": 23,
+        "north_pct_le_2_55deg": 30.4,
+        "north_pct_le_3deg": 39.1,
+        "north_pct_le_5deg": 52.2,
+        "north_median_err_deg": 4.1,
+        "any_pct_le_2_55deg": 92.3,
+        "any_pct_le_3deg": 92.3,
+        "equidist_pct_anchors_le2pct": 84.6,
+        "equidist_pairs_total": 106,
+        "tetra_triangles_le_2deg": 1,
+        "tetra_triangles_le_3deg": 2,
+        "best_tetra_err_deg": 1.51
+      }
+    },
+    {
+      "id": "deuteronilus_w",
+      "label": "Deuteronilus Mensae O",
+      "lat": 43.5,
+      "lon": 21.5,
+      "is_target": false,
+      "tif_sha256": "442eace03649f67a1b4798138726f8626e94c3ad1b8ba9cdee82a31c7b814236",
+      "raster_shape": [
+        216,
+        287
+      ],
+      "symmetry": {
+        "n_peaks_ge150m": 6,
+        "n_peaks_ge100m": 12,
+        "max_relief_m": 459.0,
+        "best_sym_2km": 0.0404,
+        "top3_mean_sym_2km": 0.0554,
+        "p10_sym_2km": 0.0459,
+        "median_sym_2km": 0.0794
+      },
+      "geometry_controls": {
+        "n_interior_anchors": 2,
+        "n_north_eligible": 2,
+        "north_pct_le_2_55deg": 0.0,
+        "north_pct_le_3deg": 0.0,
+        "north_pct_le_5deg": 0.0,
+        "north_median_err_deg": 59.15,
+        "any_pct_le_2_55deg": 0.0,
+        "any_pct_le_3deg": 0.0,
+        "equidist_pct_anchors_le2pct": 0.0,
+        "equidist_pairs_total": 0,
+        "tetra_triangles_le_2deg": 0,
+        "tetra_triangles_le_3deg": 0,
+        "best_tetra_err_deg": null
+      }
+    },
+    {
+      "id": "deuteronilus_e",
+      "label": "Deuteronilus Mensae E",
+      "lat": 42.5,
+      "lon": 28.0,
+      "is_target": false,
+      "tif_sha256": "0f2c2258122ea0765dce78eeb6d00c9bff62871f85c6a1c406ee7e03c75d3ea6",
+      "raster_shape": [
+        216,
+        287
+      ],
+      "symmetry": {
+        "n_peaks_ge150m": 50,
+        "n_peaks_ge100m": 65,
+        "max_relief_m": 674.0,
+        "best_sym_2km": 0.0294,
+        "top3_mean_sym_2km": 0.0341,
+        "p10_sym_2km": 0.0453,
+        "median_sym_2km": 0.0784
+      },
+      "geometry_controls": {
+        "n_interior_anchors": 28,
+        "n_north_eligible": 26,
+        "north_pct_le_2_55deg": 34.6,
+        "north_pct_le_3deg": 53.8,
+        "north_pct_le_5deg": 65.4,
+        "north_median_err_deg": 2.9,
+        "any_pct_le_2_55deg": 89.3,
+        "any_pct_le_3deg": 92.9,
+        "equidist_pct_anchors_le2pct": 78.6,
+        "equidist_pairs_total": 88,
+        "tetra_triangles_le_2deg": 4,
+        "tetra_triangles_le_3deg": 5,
+        "best_tetra_err_deg": 0.41
+      }
+    },
+    {
+      "id": "protonilus_w",
+      "label": "Protonilus Mensae O",
+      "lat": 43.5,
+      "lon": 43.0,
+      "is_target": false,
+      "tif_sha256": "60c6267c152ba9a603e122938598c8dfdd34b08540b0c86378b0ebf1aec239f2",
+      "raster_shape": [
+        216,
+        287
+      ],
+      "symmetry": {
+        "n_peaks_ge150m": 30,
+        "n_peaks_ge100m": 37,
+        "max_relief_m": 847.5,
+        "best_sym_2km": 0.0331,
+        "top3_mean_sym_2km": 0.0372,
+        "p10_sym_2km": 0.041,
+        "median_sym_2km": 0.072
+      },
+      "geometry_controls": {
+        "n_interior_anchors": 10,
+        "n_north_eligible": 8,
+        "north_pct_le_2_55deg": 0.0,
+        "north_pct_le_3deg": 0.0,
+        "north_pct_le_5deg": 37.5,
+        "north_median_err_deg": 12.19,
+        "any_pct_le_2_55deg": 10.0,
+        "any_pct_le_3deg": 20.0,
+        "equidist_pct_anchors_le2pct": 40.0,
+        "equidist_pairs_total": 7,
+        "tetra_triangles_le_2deg": 0,
+        "tetra_triangles_le_3deg": 0,
+        "best_tetra_err_deg": 3.36
+      }
+    },
+    {
+      "id": "protonilus_e",
+      "label": "Protonilus Mensae E",
+      "lat": 42.5,
+      "lon": 50.5,
+      "is_target": false,
+      "tif_sha256": "591d30fa6a1e7102a54b73c8025e0f8eb3ed83013f1fbdebe84eac59d13dcb8d",
+      "raster_shape": [
+        216,
+        287
+      ],
+      "symmetry": {
+        "n_peaks_ge150m": 48,
+        "n_peaks_ge100m": 58,
+        "max_relief_m": 719.0,
+        "best_sym_2km": 0.0288,
+        "top3_mean_sym_2km": 0.0328,
+        "p10_sym_2km": 0.0532,
+        "median_sym_2km": 0.0846
+      },
+      "geometry_controls": {
+        "n_interior_anchors": 17,
+        "n_north_eligible": 16,
+        "north_pct_le_2_55deg": 6.2,
+        "north_pct_le_3deg": 18.8,
+        "north_pct_le_5deg": 56.2,
+        "north_median_err_deg": 4.07,
+        "any_pct_le_2_55deg": 52.9,
+        "any_pct_le_3deg": 64.7,
+        "equidist_pct_anchors_le2pct": 76.5,
+        "equidist_pairs_total": 40,
+        "tetra_triangles_le_2deg": 0,
+        "tetra_triangles_le_3deg": 1,
+        "best_tetra_err_deg": 2.68
+      }
+    },
+    {
+      "id": "nilosyrtis",
+      "label": "Nilosyrtis Mensae",
+      "lat": 34.5,
+      "lon": 67.5,
+      "is_target": false,
+      "tif_sha256": "a6abde67f0f7b2b5ef14f8d3cea6ba07543e12ba56eda921185d7024ecd27ebc",
+      "raster_shape": [
+        216,
+        287
+      ],
+      "symmetry": {
+        "n_peaks_ge150m": 75,
+        "n_peaks_ge100m": 86,
+        "max_relief_m": 694.0,
+        "best_sym_2km": 0.0355,
+        "top3_mean_sym_2km": 0.0369,
+        "p10_sym_2km": 0.0485,
+        "median_sym_2km": 0.0857
+      },
+      "geometry_controls": {
+        "n_interior_anchors": 29,
+        "n_north_eligible": 29,
+        "north_pct_le_2_55deg": 51.7,
+        "north_pct_le_3deg": 58.6,
+        "north_pct_le_5deg": 82.8,
+        "north_median_err_deg": 1.91,
+        "any_pct_le_2_55deg": 100.0,
+        "any_pct_le_3deg": 100.0,
+        "equidist_pct_anchors_le2pct": 86.2,
+        "equidist_pairs_total": 89,
+        "tetra_triangles_le_2deg": 0,
+        "tetra_triangles_le_3deg": 0,
+        "best_tetra_err_deg": 3.55
+      }
+    },
+    {
+      "id": "phlegra_erebus",
+      "label": "Erebus / Phlegra Montes",
+      "lat": 38.5,
+      "lon": 163.5,
+      "is_target": false,
+      "tif_sha256": "8cec3ae96902017e19eadee06578a146461770271c3b1db58fcc641087661377",
+      "raster_shape": [
+        216,
+        287
+      ],
+      "symmetry": {
+        "n_peaks_ge150m": 28,
+        "n_peaks_ge100m": 35,
+        "max_relief_m": 662.5,
+        "best_sym_2km": 0.0164,
+        "top3_mean_sym_2km": 0.0239,
+        "p10_sym_2km": 0.0426,
+        "median_sym_2km": 0.0741
+      },
+      "geometry_controls": {
+        "n_interior_anchors": 13,
+        "n_north_eligible": 5,
+        "north_pct_le_2_55deg": 20.0,
+        "north_pct_le_3deg": 20.0,
+        "north_pct_le_5deg": 40.0,
+        "north_median_err_deg": 5.25,
+        "any_pct_le_2_55deg": 23.1,
+        "any_pct_le_3deg": 23.1,
+        "equidist_pct_anchors_le2pct": 38.5,
+        "equidist_pairs_total": 14,
+        "tetra_triangles_le_2deg": 0,
+        "tetra_triangles_le_3deg": 0,
+        "best_tetra_err_deg": 5.35
+      }
+    }
+  ]
+}
